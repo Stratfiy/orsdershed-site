@@ -19,7 +19,8 @@ const T = {
   PORTAL_ACCESS: PORTAL + '/contactus?for=buyer-portal',
   FLOOR_APPLY: PORTAL + '/manufacturers',
   CAREERS: PORTAL + '/jobs',
-  CAL: 'https://calendly.com/nautomationlabs/nautomationlabs-discovery-call',
+  // The Odoo booking page. Each booking creates a CRM opportunity.
+  CAL: PORTAL + '/appointment/1',
   FLOOR: 'OrderShed Floor',
   FLOOR_LOGIN: 'https://floor.ordershed.com',
   EMAIL: 'office@nautomationlabs.com',
@@ -49,6 +50,9 @@ const slots = {
   screen_media: has('screen.jpg') ? `<figure class="duo"><img src="/media/screen.jpg" alt="" loading="lazy"></figure>` : `<div class="fill"></div>`,
   cta_media: has('cta.jpg') ? `<div class="bg duo deep"><img src="/media/cta.jpg" alt="" loading="lazy"></div>` : `<div class="bg"></div>`,
 };
+// Every link to an Odoo form carries ?from=<this page>, which the Odoo site writes into the lead's notes.
+const tagForms = (html, path) => html.replace(/href="(https:\/\/[^"]*\/(?:contactus|manufacturers)[^"]*)"/g,
+  (m, u) => `href="${u}${u.includes('?') ? '&amp;' : '?'}from=${encodeURIComponent(path)}"`);
 const fill = s => s.replace(/\{\{(\w+)\}\}/g, (m, k) => {
   if (k in T) return T[k];
   if (k in slots) return slots[k];
@@ -130,6 +134,8 @@ ${close[m.close ?? 'buyer']}
 <div class="base"><span>© ${new Date().getFullYear()} OrderShed, a product of NAutomation Labs Private Limited. Sourced locally from India.</span><span><a href="mailto:${T.EMAIL}">${T.EMAIL}</a> · <a href="tel:${T.PHONE_HREF}">${T.PHONE}</a></span></div>
 </div></footer>
 <script src="/site.js" defer></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 `;
@@ -143,7 +149,7 @@ for (const f of D(join(here, 'pages')).filter(f => f.endsWith('.html')).sort()) 
   const head = src.match(/^<!--(\{.*\})-->\n/);
   if (!head) throw new Error(f + ': first line must be <!--{...}-->');
   const m = JSON.parse(head[1]);
-  const html = fill(page(m, src.slice(head[0].length).trim()));
+  const html = tagForms(fill(page(m, src.slice(head[0].length).trim())), m.path);
   if (m.path === '/404') { W(join(out, '404.html'), html); continue; }
   const dir = join(out, m.path);
   M(dir, { recursive: true });
