@@ -1,0 +1,159 @@
+// Builds the OrderShed website into dist/. No dependencies: `node build.mjs`.
+// Pages live in pages/*.html. Each starts with one comment line of JSON:
+//   path, title, description, nav (which menu item is current), close (which closing band to use).
+import { readFileSync as R, writeFileSync as W, mkdirSync as M, readdirSync as D, copyFileSync as C, existsSync as E, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const out = join(here, 'dist');
+
+// ---- addresses and names used across the site: change them here only -------------------
+const SITE = 'https://www.ordershed.com';
+// The Odoo site that holds the quote form, the shop application form and careers.
+// Becomes https://portal.ordershed.com once that address points at Odoo (also update vercel.json).
+const PORTAL = 'https://nautomation-labs-private-limited1.odoo.com';
+const T = {
+  QUOTE: PORTAL + '/contactus',
+  FLOOR_APPLY: PORTAL + '/manufacturers',
+  CAREERS: PORTAL + '/jobs',
+  CAL: 'https://calendly.com/nautomationlabs/nautomationlabs-discovery-call',
+  FLOOR: 'OrderShed Floor',
+  FLOOR_LOGIN: 'https://floor.ordershed.com',
+  EMAIL: 'office@nautomationlabs.com',
+  PHONE: '+91 73388 71878',
+  PHONE_HREF: '+917338871878',
+};
+
+const nav = [['/floor/', 'Floor', 'floor'], ['/capabilities/', 'What we make', 'capabilities'], ['/quality-compliance/', 'Quality', 'quality'], ['/factories-as-a-service/', 'Factories', 'faas'], ['/about/', 'About', 'about']];
+const menu = [...nav, ['/for-manufacturers/', 'For machine shops', 'shops'], ['/contact/', 'Contact', 'contact']];
+const links = (list, cur) => list.map(([h, t, k]) => `<a href="${h}"${k && k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+
+// ---- footage slots -----------------------------------------------------------------------
+// Put licensed files in media/ and the build uses them; without them each slot falls back to
+// a blue field with line drawings.  hero.mp4 (+ hero.jpg as its poster), parts.jpg, floor.jpg,
+// screen.jpg, cta.jpg.  Every picture is toned blue by the .duo treatment in site.css.
+const has = f => E(join(here, 'media', f));
+const gear = cls => `<svg class="art ${cls}" viewBox="0 0 320 320" aria-hidden="true"><use href="#d-gear"/></svg>`;
+const flange = cls => `<svg class="art ${cls}" viewBox="0 0 430 330" aria-hidden="true"><use href="#d-flange"/></svg>`;
+const slots = {
+  hero_open: has('hero.mp4')
+    ? `<div class="bgv duo"><video id="heroVid" autoplay muted loop playsinline preload="metadata"${has('hero.jpg') ? ' poster="/media/hero.jpg"' : ''} aria-hidden="true"><source src="/media/hero.mp4" type="video/mp4"></video>`
+    : has('hero.jpg') ? `<div class="bgv duo"><img src="/media/hero.jpg" alt="">`
+    : `<div class="bgv">${flange('a1')}${gear('a2')}`,
+  parts_cls: has('parts.jpg') ? '' : ' nofig',
+  parts_media: has('parts.jpg') ? `<figure class="duo"><img src="/media/parts.jpg" alt="" loading="lazy"></figure>\n` : '',
+  band_media: has('floor.jpg') ? `<div class="bg duo deep"><img src="/media/floor.jpg" alt="" loading="lazy"></div>` : `<div class="bg">${gear('a2')}</div>`,
+  screen_media: has('screen.jpg') ? `<figure class="duo"><img src="/media/screen.jpg" alt="" loading="lazy"></figure>` : `<div class="fill"></div>`,
+  cta_media: has('cta.jpg') ? `<div class="bg duo deep"><img src="/media/cta.jpg" alt="" loading="lazy"></div>` : `<div class="bg"></div>`,
+};
+const fill = s => s.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+  if (k in T) return T[k];
+  if (k in slots) return slots[k];
+  throw new Error('Unknown token ' + m);
+});
+
+// ---- shared parts ------------------------------------------------------------------------
+const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="d-flange" viewBox="0 0 430 330"><circle cx="200" cy="150" r="118"/><circle cx="200" cy="150" r="46"/><circle cx="200" cy="150" r="84" stroke-dasharray="10 4 2 4"/><circle cx="284" cy="150" r="10"/><circle cx="242" cy="222.7" r="10"/><circle cx="158" cy="222.7" r="10"/><circle cx="116" cy="150" r="10"/><circle cx="158" cy="77.3" r="10"/><circle cx="242" cy="77.3" r="10"/><path d="M62 150H338M200 12V288" stroke-dasharray="16 4 3 4"/><path d="M82 150V304M318 150V304M82 298H318M82 298l9-4M82 298l9 4M318 298l-9-4M318 298l-9 4"/><path d="M249 70 L300 30 H356"/><path d="M232 117 L300 96 H356"/></symbol>
+<symbol id="d-gear" viewBox="0 0 320 320"><circle cx="160" cy="160" r="132" stroke-width="16" stroke-dasharray="15.4 12.2"/><circle cx="160" cy="160" r="122"/><circle cx="160" cy="160" r="96"/><circle cx="160" cy="160" r="34"/><circle cx="160" cy="160" r="18"/><path d="M160 64v62M160 194v62M64 160h62M194 160h62M92 92l44 44M184 184l44 44M228 92l-44 44M136 184l-44 44"/><path d="M10 160H310M160 10V310" stroke-dasharray="16 4 3 4"/></symbol>
+</defs></svg>`;
+
+const dwg = `<svg class="dwg" viewBox="0 0 430 330" aria-hidden="true"><use href="#d-flange"/><text x="178" y="320">Ø 240</text><text x="302" y="24">6 × Ø 20</text><text x="302" y="90">Ø 92 H7</text></svg>`;
+const band = (eyebrow, h2, p, buttons) => `<section class="imgband cta">
+{{cta_media}}<div class="shade"></div>
+${dwg}
+<div class="wrap"><div class="eyebrow">${eyebrow}</div><h2>${h2}</h2>${p ? `<p>${p}</p>` : ''}
+<div class="ctas">${buttons}</div></div>
+</section>`;
+const close = {
+  none: '',
+  home: band('Start here', 'Have a part in mind?', 'Send the drawing. We will take it from there.', `<a class="btn" href="{{QUOTE}}">Get a quote</a><a class="btn alt" href="/for-manufacturers/">I run a machine shop</a>`),
+  buyer: band('Start here', 'Send a drawing. Get a quote in 48 hours.', '', `<a class="btn" href="{{QUOTE}}">Upload a drawing</a><a class="btn alt" href="/contact/">Talk to us</a>`),
+  shop: band('For machine shops', "Spare machine hours? Let's talk.", '', `<a class="btn" href="{{FLOOR_APPLY}}">Apply to join</a><a class="btn alt" href="{{CAL}}">Book a call</a>`),
+  floor: band('See it running', 'See Floor running a real shop.', '', `<a class="btn" href="{{CAL}}">Book a demo</a><a class="btn alt" href="{{FLOOR_LOGIN}}">Open the demo login</a>`),
+};
+
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Organization', name: 'OrderShed', url: SITE + '/',
+  email: T.EMAIL, telephone: T.PHONE,
+  address: { '@type': 'PostalAddress', addressLocality: 'Hosur', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+  parentOrganization: { '@type': 'Organization', name: 'NAutomation Labs Private Limited', url: 'https://nautomationlabs.com/' },
+});
+
+const page = (m, body) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${m.title}</title>
+<meta name="description" content="${m.description}">
+<meta name="theme-color" content="#EDF3FA">
+${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${m.path}">`}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OrderShed">
+<meta property="og:title" content="${m.title}">
+<meta property="og:description" content="${m.description}">
+<meta property="og:url" content="${SITE}${m.path}">${has('social-card.png') ? `
+<meta property="og:image" content="${SITE}/media/social-card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">` : ''}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/site.css">${m.path === '/' ? `
+<script type="application/ld+json">${ld}</script>` : ''}
+</head>
+<body>
+${sprite}
+<div class="util"><div class="wrap"><span class="l">A business of NAutomation Labs Private Limited</span><a href="/for-manufacturers/">Machine shops: make parts for OrderShed</a></div></div>
+<header class="top"><div class="wrap">
+<a class="logo" href="/" aria-label="OrderShed home"><span aria-hidden="true">OS</span>OrderShed</a>
+<nav aria-label="Main">${links(nav, m.nav)}</nav>
+<div class="right"><a class="btn sm" href="${T.QUOTE}">Get a quote</a></div>
+<details class="menu"><summary>Menu</summary><div>${links(menu, m.nav)}<a href="${T.QUOTE}">Get a quote</a></div></details>
+</div></header>
+<main id="top">
+${body}
+${close[m.close ?? 'buyer']}
+</main>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/"><span aria-hidden="true">OS</span>OrderShed</a><p class="about">Custom parts, made to drawing, through a qualified network of factories across India. Based in Hosur, Tamil Nadu.</p></div>
+<div><h4>Buyers</h4><ul><li><a href="/capabilities/">What we make</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/factories-as-a-service/">Factories as a service</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
+<div><h4>Machine shops</h4><ul><li><a href="/floor/">${T.FLOOR}</a></li><li><a href="/for-manufacturers/">Make parts for OrderShed</a></li><li><a href="${T.FLOOR_APPLY}">Apply to join</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
+</div>
+<div class="base"><span>© ${new Date().getFullYear()} OrderShed, a product of NAutomation Labs Private Limited. Sourced locally from India.</span><span><a href="mailto:${T.EMAIL}">${T.EMAIL}</a> · <a href="tel:${T.PHONE_HREF}">${T.PHONE}</a></span></div>
+</div></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
+`;
+
+// ---- build -------------------------------------------------------------------------------
+rmSync(out, { recursive: true, force: true });
+M(out, { recursive: true });
+const made = [];
+for (const f of D(join(here, 'pages')).filter(f => f.endsWith('.html')).sort()) {
+  const src = R(join(here, 'pages', f), 'utf8');
+  const head = src.match(/^<!--(\{.*\})-->\n/);
+  if (!head) throw new Error(f + ': first line must be <!--{...}-->');
+  const m = JSON.parse(head[1]);
+  const html = fill(page(m, src.slice(head[0].length).trim()));
+  if (m.path === '/404') { W(join(out, '404.html'), html); continue; }
+  const dir = join(out, m.path);
+  M(dir, { recursive: true });
+  W(join(dir, 'index.html'), html);
+  if (!m.noindex) made.push(m.path);
+}
+for (const f of ['site.css', 'site.js', 'favicon.svg']) C(join(here, f), join(out, f));
+if (E(join(here, 'media'))) {
+  const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg)$/i.test(f));
+  if (files.length) { M(join(out, 'media'), { recursive: true }); for (const f of files) C(join(here, 'media', f), join(out, 'media', f)); }
+}
+made.sort((a, b) => a.length - b.length || a.localeCompare(b));
+W(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${made.map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+W(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`Built ${made.length} pages + 404 into dist/`);

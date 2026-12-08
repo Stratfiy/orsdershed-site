@@ -1,0 +1,3 @@
+src/dist/
+.vercel/
+node_modules/

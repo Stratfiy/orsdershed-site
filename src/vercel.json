@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {"source": "/:path*", "has": [{"type": "host", "value": "ordershed.vercel.app"}], "destination": "https://www.ordershed.com/:path*", "permanent": true},
+    {"source": "/request-a-quote/", "destination": "https://nautomation-labs-private-limited1.odoo.com/contactus", "permanent": false},
+    {"source": "/quote/", "destination": "https://nautomation-labs-private-limited1.odoo.com/contactus", "permanent": false},
+    {"source": "/industries/:path(.*)", "destination": "/capabilities/", "permanent": false},
+    {"source": "/capabilities/:path(.+)", "destination": "/capabilities/", "permanent": false},
+    {"source": "/how-it-works/", "destination": "/#how", "permanent": false},
+    {"source": "/buying-models/", "destination": "/factories-as-a-service/", "permanent": false},
+    {"source": "/supplier-standards/", "destination": "/for-manufacturers/", "permanent": false},
+    {"source": "/responsible-sourcing/", "destination": "/for-manufacturers/", "permanent": false}
+  ]
+}
