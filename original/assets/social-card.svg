@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f5f7f2"/>
+  <path d="M0 0h1200v18H0z" fill="#1c302a"/>
+  <g fill="#172824" font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(72 73)"><path d="M0 9 20 2l20 7v18l-20 7L0 27V9Z" fill="none" stroke="#172824" stroke-width="3"/><path d="m0 27 20 7 20-7v17l-20 7L0 44V27Z" fill="#172824"/><text x="57" y="32" font-size="33" font-weight="700" letter-spacing="-1.5">OrderShed</text><text x="58" y="51" font-size="9" fill="#637d6b" letter-spacing="2">MANAGED MANUFACTURING</text></g>
+    <text x="70" y="216" font-size="16" font-family="monospace" fill="#65816b" letter-spacing="2">THE PRODUCTION PARTNER BEHIND YOUR NEXT ORDER</text>
+    <text x="66" y="320" font-size="73" font-weight="700" letter-spacing="-4">From RFQ to</text>
+    <text x="66" y="409" font-size="73" font-weight="400" fill="#5a7763" letter-spacing="-4">finished parts.</text>
+    <text x="67" y="497" font-size="64" font-weight="700" letter-spacing="-3.5">One accountable partner.</text>
+    <text x="70" y="573" font-size="17" fill="#647d6b">Hosur, India   /   CNC   /   Fabrication   /   Assemblies   /   EV &amp; Energy</text>
+  </g>
+  <rect x="873" y="54" width="272" height="468" fill="#1b302a"/>
+  <g stroke="#d5e8d6" stroke-width="2" fill="none" transform="translate(840 113)">
+    <path d="m66 171 108-43 117 48-108 43zM66 171v60l117 48v-60M291 176v60l-108 43"/>
+    <path d="m103 189 75-27 75 28-70 28zM103 189v27l80 32v-30M253 190v28l-70 30"/>
+    <ellipse cx="182" cy="192" rx="24" ry="10"/><path d="M158 192v22c0 11 48 11 48 0v-22"/>
+    <path d="m52 149 124-52 131 54M52 250l131 55 124-51" opacity=".4" stroke-dasharray="5 9"/>
+  </g>
+  <text x="901" y="486" fill="#d5f18c" font-family="monospace" font-size="11" letter-spacing="2">RFQ  →  PRODUCTION  →  QA</text>
+  <path d="M65 600h1070" stroke="#d2ddd0"/>
+</svg>
