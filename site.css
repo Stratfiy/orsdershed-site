@@ -38,7 +38,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;gap:36px;height:68px}
 .logo{font:600 23px var(--display);text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
-.logo span{width:28px;height:28px;border-radius:3px;background:var(--primary);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:13px}
+.logo img{display:block;height:40px;width:auto}
 .top nav{display:flex;gap:26px;font-size:15px;font-weight:600}.top nav a{text-decoration:none;color:var(--ink)}.top nav a:hover{color:var(--primary)}
 .top .right{margin-left:auto}
 @media (max-width:1020px){.top nav{display:none}.util .l{display:none}.util .wrap{justify-content:flex-end}}
@@ -202,7 +202,7 @@ footer .about{margin-top:14px;max-width:27em}
 .menu>div a{padding:14px 18px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
 .menu>div a:last-child{border-bottom:0}.menu>div a:hover{color:var(--primary)}
 @media (max-width:1020px){.menu{display:block}.top .wrap{gap:12px}}
-@media (max-width:520px){.top .right{display:none}.menu{margin-left:auto}}
+@media (max-width:520px){.top .right{display:none}.menu{margin-left:auto}.logo img{height:34px}}
 
 /* no-footage versions of the picture slots: blue field, drafting grid, line drawings */
 .art{position:absolute;fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.2;pointer-events:none}.art *{vector-effect:non-scaling-stroke}

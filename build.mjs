@@ -110,7 +110,7 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 ${sprite}
 <div class="util"><div class="wrap"><span class="l">A business of NAutomation Labs Private Limited</span><a href="/for-manufacturers/">Machine shops: make parts for OrderShed</a></div></div>
 <header class="top"><div class="wrap">
-<a class="logo" href="/" aria-label="OrderShed home"><span aria-hidden="true">OS</span>OrderShed</a>
+<a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a>
 <nav aria-label="Main">${links(nav, m.nav)}</nav>
 <div class="right"><a class="btn sm" href="${T.QUOTE}">Get a quote</a></div>
 <details class="menu"><summary>Menu</summary><div>${links(menu, m.nav)}<a href="${T.QUOTE}">Get a quote</a></div></details>
@@ -120,7 +120,7 @@ ${body}
 ${close[m.close ?? 'buyer']}
 </main>
 <footer><div class="wrap"><div class="cols">
-<div><a class="logo" href="/"><span aria-hidden="true">OS</span>OrderShed</a><p class="about">Custom parts, made to drawing, through a qualified network of factories across India. Based in Hosur, Tamil Nadu.</p></div>
+<div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo-on-dark.svg" alt="" width="174" height="40"></a><p class="about">Custom parts, made to drawing, through a qualified network of factories across India. Based in Hosur, Tamil Nadu.</p></div>
 <div><h4>Buyers</h4><ul><li><a href="/capabilities/">What we make</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/factories-as-a-service/">Factories as a service</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
 <div><h4>Machine shops</h4><ul><li><a href="/floor/">${T.FLOOR}</a></li><li><a href="/for-manufacturers/">Make parts for OrderShed</a></li><li><a href="${T.FLOOR_APPLY}">Apply to join</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
@@ -148,7 +148,7 @@ for (const f of D(join(here, 'pages')).filter(f => f.endsWith('.html')).sort()) 
   W(join(dir, 'index.html'), html);
   if (!m.noindex) made.push(m.path);
 }
-for (const f of ['site.css', 'site.js', 'favicon.svg']) C(join(here, f), join(out, f));
+for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {
   const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg)$/i.test(f));
   if (files.length) { M(join(out, 'media'), { recursive: true }); for (const f of files) C(join(here, 'media', f), join(out, 'media', f)); }

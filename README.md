@@ -9,6 +9,7 @@ The public site for www.ordershed.com: static pages, built by one Node script, h
 | `pages/*.html` | One file per page. The first line is a JSON comment: `path`, `title`, `description`, `nav`, `close`. |
 | `build.mjs` | Wraps each page in the shared header and footer and writes `dist/`. Addresses and names used across the site are constants at the top. |
 | `site.css`, `site.js` | Styles and the small script (tabs, phone menu, hero video). |
+| `logo.svg`, `logo-on-dark.svg`, `favicon.svg` | The logo for the header (light) and footer (dark), and the browser tab icon. |
 | `media/` | Optional footage. See `media/README.md`. |
 | `vercel.json` | Build command, clean URLs and redirects from old page addresses. |
 | `original/` | Snapshot of the site that was live before this version, kept for reference. |
