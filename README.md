@@ -6,25 +6,24 @@ The public site for www.ordershed.com: static pages, built by one Node script, h
 
 | Path | What it is |
 | --- | --- |
-| `src/pages/*.html` | One file per page. The first line is a JSON comment: `path`, `title`, `description`, `nav`, `close`. |
-| `src/build.mjs` | Wraps each page in the shared header and footer and writes `src/dist/`. Addresses and names used across the site are constants at the top. |
-| `src/site.css`, `src/site.js` | Styles and the small script (tabs, phone menu, hero video). |
-| `src/media/` | Optional footage. See `src/media/README.md`. |
-| `src/vercel.json` | Build command, clean URLs and redirects from old page addresses. |
+| `pages/*.html` | One file per page. The first line is a JSON comment: `path`, `title`, `description`, `nav`, `close`. |
+| `build.mjs` | Wraps each page in the shared header and footer and writes `dist/`. Addresses and names used across the site are constants at the top. |
+| `site.css`, `site.js` | Styles and the small script (tabs, phone menu, hero video). |
+| `media/` | Optional footage. See `media/README.md`. |
+| `vercel.json` | Build command, clean URLs and redirects from old page addresses. |
 | `original/` | Snapshot of the site that was live before this version, kept for reference. |
 | `tools/`, `.github/workflows/snapshot.yml` | The script that took that snapshot. |
 
 ## Build and preview
 
-    cd src
-    node build.mjs          # writes src/dist/
+    node build.mjs          # writes dist/
     npx serve dist          # or any static file server
 
 No packages to install. Node 18 or later.
 
 ## Deploy
 
-The Vercel project is `ordershed` with Root Directory `src`. Vercel runs `node build.mjs` and serves `dist`.
+The Vercel project is `ordershed`, with the repository root as its root directory. Vercel runs `node build.mjs` and serves `dist`.
 A push to any branch other than the production branch gives a preview address; production changes only
 when the production branch changes or a preview is promoted.
 
