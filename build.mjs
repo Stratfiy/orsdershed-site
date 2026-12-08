@@ -15,6 +15,8 @@ const SITE = 'https://www.ordershed.com';
 const PORTAL = 'https://nautomation-labs-private-limited1.odoo.com';
 const T = {
   QUOTE: PORTAL + '/contactus',
+  // Same form; the Odoo site sees ?for=buyer-portal and files the lead under the CRM tag "Buyer portal".
+  PORTAL_ACCESS: PORTAL + '/contactus?for=buyer-portal',
   FLOOR_APPLY: PORTAL + '/manufacturers',
   CAREERS: PORTAL + '/jobs',
   CAL: 'https://calendly.com/nautomationlabs/nautomationlabs-discovery-call',
