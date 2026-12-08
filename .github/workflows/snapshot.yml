@@ -1,0 +1,24 @@
+name: Snapshot live site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/snapshot.yml"
+      - "tools/snapshot.sh"
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the live pages
+        run: bash tools/snapshot.sh
+      - name: Commit the snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A original
+          git diff --cached --quiet || git commit -m "Snapshot of www.ordershed.com as deployed"
+          git push
