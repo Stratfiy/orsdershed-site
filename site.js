@@ -57,6 +57,7 @@
         if (!ok && !bad) bad = f;
       });
       if (bad){ msg.textContent = 'Please fill in the highlighted fields.'; bad.focus(); return; }
+      if (form.getAttribute('data-floor') === 'book' && !form.elements.start.value){ msg.textContent = 'Please choose a day and a time.'; return; }
       var file = form.querySelector('input[type="file"]');
       if (file && file.files[0] && file.files[0].size > MAX){ msg.textContent = 'That file is larger than 4 MB. Please send a smaller one.'; return; }
       var data = new FormData();
@@ -80,6 +81,14 @@
             var done = document.createElement('div');
             done.className = 'fform fdone'; done.setAttribute('role', 'status'); done.tabIndex = -1;
             var isJob = form.getAttribute('data-floor') === 'apply';
+            if (form.getAttribute('data-floor') === 'book'){
+              done.innerHTML = '<h3></h3><p></p>';
+              done.firstChild.textContent = 'Your call is booked';
+              done.lastChild.textContent = (res.when ? res.when + '. ' : '') + 'A confirmation is on its way to your email.';
+              form.replaceWith(done); done.focus();
+              if (window.va) window.va('event', { name: 'form_sent', data: { form: 'booking' } });
+              return;
+            }
             done.innerHTML = '<h3></h3><p></p>';
             done.firstChild.textContent = isJob ? (res.already ? 'We already have your application' : 'Application received') : 'Thank you. We have it.';
             done.lastChild.textContent = isJob ? 'Someone from the team will read it and write to you if there is a fit.'
@@ -129,6 +138,53 @@
       });
     }).catch(function(){
       roles.innerHTML = '<p class="note">The list of roles did not load. Please refresh, or write to us at office@nautomationlabs.com.</p>';
+    });
+  }
+  // ---- booking: free slots come live from the Floor calendar -----------------------------
+  var bookDays = document.getElementById('bookDays');
+  if (bookDays){
+    var bform = bookDays.closest('form'), bookTimes = document.getElementById('bookTimes');
+    if (/[?&]for=demo\b/.test(location.search)){
+      bform.elements.kind.value = 'demo';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-demo]'), function(el){ el.textContent = el.getAttribute('data-demo'); });
+      document.title = 'Book a Floor demo | OrderShed';
+    }
+    var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    document.getElementById('bookZone').textContent = zone ? 'shown in your time, ' + zone.replace(/_/g, ' ') : '';
+    var chip = function(label, small, on){
+      var c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.setAttribute('role', 'radio'); c.setAttribute('aria-checked', 'false');
+      if (small){ var sm = document.createElement('small'); sm.textContent = small; c.appendChild(sm); }
+      c.appendChild(document.createTextNode(label));
+      c.addEventListener('click', function(){
+        Array.prototype.forEach.call(c.parentNode.children, function(x){ x.setAttribute('aria-checked', String(x === c)); });
+        on();
+      });
+      return c;
+    };
+    var showTimes = function(list){
+      bookTimes.textContent = ''; bform.elements.start.value = '';
+      list.forEach(function(iso){
+        var d = new Date(iso);
+        bookTimes.appendChild(chip(d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), '', function(){ bform.elements.start.value = iso; }));
+      });
+    };
+    fetch(API + 'slots/').then(function(r){ return r.json(); }).then(function(res){
+      if (!res.ok || !res.slots.length) throw new Error();
+      var byDay = {}, order = [];
+      res.slots.forEach(function(iso){
+        var d = new Date(iso), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+        if (!byDay[k]){ byDay[k] = []; order.push(k); }
+        byDay[k].push(iso);
+      });
+      bookDays.textContent = '';
+      order.forEach(function(k, i){
+        var d = new Date(byDay[k][0]);
+        var c = chip(d.toLocaleDateString([], { day: 'numeric', month: 'short' }), d.toLocaleDateString([], { weekday: 'short' }), function(){ showTimes(byDay[k]); });
+        bookDays.appendChild(c);
+        if (i === 0) c.click();
+      });
+    }).catch(function(){
+      bookDays.innerHTML = '<p class="note">Free times did not load. Please refresh, or email office@nautomationlabs.com to arrange a call.</p>';
     });
   }
 })();

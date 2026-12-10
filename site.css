@@ -294,7 +294,7 @@ footer{padding-bottom:40px}
 .fform{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:32px;display:grid;gap:20px}
 .fform h2{font-size:28px}
 .fform label,.fform legend{display:block;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.fform label i{font:400 12.5px var(--body);letter-spacing:0;text-transform:none;color:#7386A0}
+.fform label i,.fform legend i{font:400 12.5px var(--body);letter-spacing:0;text-transform:none;color:#7386A0}
 .fform input:not([type=checkbox]),.fform select,.fform textarea{font:400 16px var(--body);letter-spacing:0;text-transform:none;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:3px;padding:12px 13px;width:100%}
 .fform input:not([type=checkbox]),.fform select,.fform textarea{display:block;margin-top:8px}
 .fform textarea{resize:vertical;min-height:110px}
@@ -326,3 +326,10 @@ body:not(.portal) .p-only,body.portal .q-only{display:none}
 .role .body .btn{margin-top:22px}
 @media (max-width:900px){.fgrid{grid-template-columns:1fr;gap:40px}}
 @media (max-width:560px){.f2{grid-template-columns:1fr}.fform{padding:22px 18px}.role summary{flex-direction:column;align-items:flex-start;gap:6px}}
+/* booking: day and time chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14px var(--body);color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:3px;padding:9px 13px;cursor:pointer;line-height:1.25;text-align:center}
+.chip small{display:block;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chip:hover{border-color:var(--primary)}
+.chip[aria-checked="true"]{background:var(--primary);border-color:var(--primary);color:#fff}.chip[aria-checked="true"] small{color:#D6E4F5}
+.chips .note{margin:0}

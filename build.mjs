@@ -19,8 +19,9 @@ const T = {
   PORTAL_ACCESS: '/quote/?for=buyer-portal',
   FLOOR_APPLY: '/apply/',
   CAREERS: '/careers/',
-  // Call booking is still the Odoo Online booking page: Floor has no booking page yet.
-  CAL: 'https://nautomation-labs-private-limited1.odoo.com/appointment/1',
+  // Call booking: free slots come from the Floor calendar; a booking creates the meeting and an enquiry.
+  CAL: '/book/',
+  DEMO: '/book/?for=demo',
   FLOOR: 'OrderShed Floor',
   FLOOR_LOGIN: 'https://floor.ordershed.com',
   EMAIL: 'office@nautomationlabs.com',
@@ -75,7 +76,7 @@ const close = {
   home: band('Start here', 'Have a part in mind?', 'Send the drawing. We will take it from there.', `<a class="btn" href="{{QUOTE}}">Get a quote</a><a class="btn alt" href="/for-manufacturers/">I run a machine shop</a>`),
   buyer: band('Start here', 'Send a drawing. Get a quote in 48 hours.', '', `<a class="btn" href="{{QUOTE}}">Upload a drawing</a><a class="btn alt" href="/contact/">Talk to us</a>`),
   shop: band('For machine shops', "Spare machine hours? Let's talk.", '', `<a class="btn" href="{{FLOOR_APPLY}}">Apply to join</a><a class="btn alt" href="{{CAL}}">Book a call</a>`),
-  floor: band('See it running', 'See Floor running a real shop.', '', `<a class="btn" href="{{CAL}}">Book a demo</a><a class="btn alt" href="{{FLOOR_LOGIN}}">Open the demo login</a>`),
+  floor: band('See it running', 'See Floor running a real shop.', '', `<a class="btn" href="{{DEMO}}">Book a demo</a><a class="btn alt" href="{{FLOOR_LOGIN}}">Open the demo login</a>`),
 };
 
 const ld = JSON.stringify({

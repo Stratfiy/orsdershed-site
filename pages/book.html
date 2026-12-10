@@ -1,0 +1,34 @@
+<!--{"path":"/book/","nav":"contact","title":"Book a call | OrderShed","description":"Pick a time for a 30-minute call with the OrderShed team.","close":"none"}-->
+<section class="phead"><svg class="bgdraw" viewBox="0 0 430 330" aria-hidden="true"><use href="#d-flange"/></svg><div class="wrap">
+<div class="eyebrow" data-demo="OrderShed Floor">Book a call</div>
+<h1 data-demo="Book a Floor demo">Pick a time</h1>
+<p class="lede" data-demo="Thirty minutes on a call, with Floor running a real shop on screen.">Thirty minutes about a part, a pilot batch or a supply problem.</p>
+</div></section>
+
+<section class="band"><div class="wrap fgrid">
+<form class="fform" data-floor="book" novalidate>
+<input type="hidden" name="kind" value="call">
+<input type="hidden" name="start" value="">
+<p class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+<fieldset><legend>Day</legend><div id="bookDays" class="chips" role="radiogroup" aria-label="Day"><p class="note">Loading free times…</p></div></fieldset>
+<fieldset><legend>Time <i id="bookZone"></i></legend><div id="bookTimes" class="chips" role="radiogroup" aria-label="Time"></div></fieldset>
+<div class="f2">
+<label>Your name<input type="text" name="name" required autocomplete="name" maxlength="120"></label>
+<label>Company<input type="text" name="company" required autocomplete="organization" maxlength="120"></label>
+<label>Work email<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
+<label>Phone<input type="tel" name="phone" required autocomplete="tel" maxlength="30"></label>
+</div>
+<label>What would you like to cover? <i>optional</i><textarea name="details" rows="3" maxlength="2000"></textarea></label>
+<div class="fend"><button class="btn" type="submit">Book this time</button><p class="fmsg" role="status" aria-live="polite"></p></div>
+<p class="note">We use your details to hold the call. See the <a href="/privacy/">privacy notice</a>.</p>
+</form>
+<aside class="fside">
+<h3>How it works</h3>
+<ol class="seq">
+<li><b>Pick a time</b>Monday to Saturday, 10 am to 6 pm India time.</li>
+<li><b>Get a confirmation</b>By email, straight away.</li>
+<li><b>We call you</b>On the number you give, or with a meeting link.</li>
+</ol>
+<p class="note">Nothing suits? Write to <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> or ring <a href="tel:{{PHONE_HREF}}">{{PHONE}}</a>.</p>
+</aside>
+</div></section>
