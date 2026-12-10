@@ -23,7 +23,12 @@
       "permanent": false
     },
     {
-      "source": "/jobs/:path*",
+      "source": "/jobs/",
+      "destination": "/careers/",
+      "permanent": false
+    },
+    {
+      "source": "/jobs/:path(.+)",
       "destination": "/careers/",
       "permanent": false
     },
