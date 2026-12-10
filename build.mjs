@@ -23,7 +23,9 @@ const T = {
   CAL: '/book/',
   DEMO: '/book/?for=demo',
   FLOOR: 'OrderShed Floor',
+  // One sign-in page for every company on Floor; the demo factory has its own address.
   FLOOR_LOGIN: 'https://floor.ordershed.com',
+  FLOOR_DEMO: 'https://shop.floor.ordershed.com',
   EMAIL: 'office@nautomationlabs.com',
   PHONE: '+91 73388 71878',
   PHONE_HREF: '+917338871878',
@@ -76,7 +78,7 @@ const close = {
   home: band('Start here', 'Have a part in mind?', 'Send the drawing. We will take it from there.', `<a class="btn" href="{{QUOTE}}">Get a quote</a><a class="btn alt" href="/for-manufacturers/">I run a machine shop</a>`),
   buyer: band('Start here', 'Send a drawing. Get a quote in 48 hours.', '', `<a class="btn" href="{{QUOTE}}">Upload a drawing</a><a class="btn alt" href="/contact/">Talk to us</a>`),
   shop: band('For machine shops', "Spare machine hours? Let's talk.", '', `<a class="btn" href="{{FLOOR_APPLY}}">Apply to join</a><a class="btn alt" href="{{CAL}}">Book a call</a>`),
-  floor: band('See it running', 'See Floor running a real shop.', '', `<a class="btn" href="{{DEMO}}">Book a demo</a><a class="btn alt" href="{{FLOOR_LOGIN}}">Open the demo login</a>`),
+  floor: band('See it running', 'See Floor running a real shop.', '', `<a class="btn" href="{{DEMO}}">Book a demo</a><a class="btn alt" href="{{FLOOR_DEMO}}">Open the demo login</a>`),
 };
 
 const ld = JSON.stringify({
@@ -126,7 +128,7 @@ ${close[m.close ?? 'buyer']}
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo-on-dark.svg" alt="" width="174" height="40"></a><p class="about">Custom parts, made to drawing, through a qualified network of factories across India. Based in Hosur, Tamil Nadu.</p></div>
 <div><h4>Buyers</h4><ul><li><a href="/capabilities/">What we make</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/factories-as-a-service/">Factories as a service</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
-<div><h4>Machine shops</h4><ul><li><a href="/floor/">${T.FLOOR}</a></li><li><a href="/for-manufacturers/">Make parts for OrderShed</a></li><li><a href="${T.FLOOR_APPLY}">Apply to join</a></li></ul></div>
+<div><h4>Machine shops</h4><ul><li><a href="/floor/">${T.FLOOR}</a></li><li><a href="/for-manufacturers/">Make parts for OrderShed</a></li><li><a href="${T.FLOOR_APPLY}">Apply to join</a></li><li><a href="${T.FLOOR_LOGIN}">Sign in to Floor</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="${T.CAREERS}">Careers</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
 </div>
 <div class="base"><span>© ${new Date().getFullYear()} OrderShed, a product of NAutomation Labs Private Limited. Sourced locally from India.</span><span><a href="mailto:${T.EMAIL}">${T.EMAIL}</a> · <a href="tel:${T.PHONE_HREF}">${T.PHONE}</a></span></div>
