@@ -10,17 +10,17 @@ const out = join(here, 'dist');
 
 // ---- addresses and names used across the site: change them here only -------------------
 const SITE = 'https://www.ordershed.com';
-// The Odoo site that holds the quote form, the shop application form and careers.
-// Becomes https://portal.ordershed.com once that address points at Odoo (also update vercel.json).
-const PORTAL = 'https://nautomation-labs-private-limited1.odoo.com';
+// Forms live on this site and post to the company's own OrderShed Floor through /api/floor/
+// (a rewrite in vercel.json). Quote requests and shop applications become enquiries in Floor;
+// job applications become applicants in Floor's Recruitment.
 const T = {
-  QUOTE: PORTAL + '/contactus',
-  // Same form; the Odoo site sees ?for=buyer-portal and files the lead under the CRM tag "Buyer portal".
-  PORTAL_ACCESS: PORTAL + '/contactus?for=buyer-portal',
-  FLOOR_APPLY: PORTAL + '/manufacturers',
-  CAREERS: PORTAL + '/jobs',
-  // The Odoo booking page. Each booking creates a CRM opportunity.
-  CAL: PORTAL + '/appointment/1',
+  QUOTE: '/quote/',
+  // Same form; ?for=buyer-portal files the enquiry under the tag "Buyer portal".
+  PORTAL_ACCESS: '/quote/?for=buyer-portal',
+  FLOOR_APPLY: '/apply/',
+  CAREERS: '/careers/',
+  // Call booking is still the Odoo Online booking page: Floor has no booking page yet.
+  CAL: 'https://nautomation-labs-private-limited1.odoo.com/appointment/1',
   FLOOR: 'OrderShed Floor',
   FLOOR_LOGIN: 'https://floor.ordershed.com',
   EMAIL: 'office@nautomationlabs.com',
@@ -50,9 +50,6 @@ const slots = {
   screen_media: has('screen.jpg') ? `<figure class="duo"><img src="/media/screen.jpg" alt="" loading="lazy"></figure>` : `<div class="fill"></div>`,
   cta_media: has('cta.jpg') ? `<div class="bg duo deep"><img src="/media/cta.jpg" alt="" loading="lazy"></div>` : `<div class="bg"></div>`,
 };
-// Every link to an Odoo form carries ?from=<this page>, which the Odoo site writes into the lead's notes.
-const tagForms = (html, path) => html.replace(/href="(https:\/\/[^"]*\/(?:contactus|manufacturers)[^"]*)"/g,
-  (m, u) => `href="${u}${u.includes('?') ? '&amp;' : '?'}from=${encodeURIComponent(path)}"`);
 const fill = s => s.replace(/\{\{(\w+)\}\}/g, (m, k) => {
   if (k in T) return T[k];
   if (k in slots) return slots[k];
@@ -129,7 +126,7 @@ ${close[m.close ?? 'buyer']}
 <div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo-on-dark.svg" alt="" width="174" height="40"></a><p class="about">Custom parts, made to drawing, through a qualified network of factories across India. Based in Hosur, Tamil Nadu.</p></div>
 <div><h4>Buyers</h4><ul><li><a href="/capabilities/">What we make</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/factories-as-a-service/">Factories as a service</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
 <div><h4>Machine shops</h4><ul><li><a href="/floor/">${T.FLOOR}</a></li><li><a href="/for-manufacturers/">Make parts for OrderShed</a></li><li><a href="${T.FLOOR_APPLY}">Apply to join</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="${T.CAREERS}">Careers</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
 </div>
 <div class="base"><span>© ${new Date().getFullYear()} OrderShed, a product of NAutomation Labs Private Limited. Sourced locally from India.</span><span><a href="mailto:${T.EMAIL}">${T.EMAIL}</a> · <a href="tel:${T.PHONE_HREF}">${T.PHONE}</a></span></div>
 </div></footer>
@@ -149,7 +146,7 @@ for (const f of D(join(here, 'pages')).filter(f => f.endsWith('.html')).sort()) 
   const head = src.match(/^<!--(\{.*\})-->\n/);
   if (!head) throw new Error(f + ': first line must be <!--{...}-->');
   const m = JSON.parse(head[1]);
-  const html = tagForms(fill(page(m, src.slice(head[0].length).trim())), m.path);
+  const html = fill(page(m, src.slice(head[0].length).trim()));
   if (m.path === '/404') { W(join(out, '404.html'), html); continue; }
   const dir = join(out, m.path);
   M(dir, { recursive: true });

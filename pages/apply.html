@@ -1,0 +1,43 @@
+<!--{"path":"/apply/","nav":"shops","title":"Apply to join | OrderShed for machine shops","description":"Tell us about your shop. Partner shops get priced job offers from OrderShed and a free OrderShed Floor login.","close":"none"}-->
+<section class="phead"><svg class="bgdraw" viewBox="0 0 320 320" aria-hidden="true"><use href="#d-gear"/></svg><div class="wrap">
+<div class="eyebrow">For machine shops</div>
+<h1>Tell us about your shop</h1>
+<p class="lede">Five minutes. We call you back to arrange a visit.</p>
+</div></section>
+
+<section class="band"><div class="wrap fgrid">
+<form class="fform" data-floor="lead" novalidate>
+<input type="hidden" name="kind" value="floor">
+<p class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+<div class="f2">
+<label>Shop or company name<input type="text" name="company" required autocomplete="organization" maxlength="120"></label>
+<label>Your name<input type="text" name="name" required autocomplete="name" maxlength="120"></label>
+<label>Phone<input type="tel" name="phone" required autocomplete="tel" maxlength="30"></label>
+<label>Email <i>optional</i><input type="email" name="email" autocomplete="email" maxlength="160"></label>
+<label>City<input type="text" name="city" required maxlength="80"></label>
+<label>Number of machines <i>optional</i><input type="text" name="machines" maxlength="80" placeholder="e.g. 4 VMC, 2 CNC lathes"></label>
+</div>
+<fieldset><legend>What your shop does</legend><div class="checks">
+<label class="check"><input type="checkbox" name="processes" value="CNC turning">CNC turning</label>
+<label class="check"><input type="checkbox" name="processes" value="VMC / milling">VMC / milling</label>
+<label class="check"><input type="checkbox" name="processes" value="5-axis">5-axis</label>
+<label class="check"><input type="checkbox" name="processes" value="Sheet metal and fabrication">Sheet metal and fabrication</label>
+<label class="check"><input type="checkbox" name="processes" value="Casting or forging">Casting or forging</label>
+<label class="check"><input type="checkbox" name="processes" value="Assembly">Assembly</label>
+<label class="check"><input type="checkbox" name="processes" value="Other">Other</label>
+</div></fieldset>
+<label>Certifications <i>optional</i><input type="text" name="certifications" maxlength="160" placeholder="e.g. ISO 9001, IATF 16949"></label>
+<label>Anything else we should know <i>optional</i><textarea name="details" rows="4" maxlength="5000"></textarea></label>
+<div class="fend"><button class="btn" type="submit">Send application</button><p class="fmsg" role="status" aria-live="polite"></p></div>
+<p class="note">Sharing your details doesn't guarantee orders. Work is offered job by job. See the <a href="/privacy/">privacy notice</a>.</p>
+</form>
+<aside class="fside">
+<h3>What you get</h3>
+<ul class="ticks">
+<li>Orders for your spare machine hours</li>
+<li>Payment within 15 days</li>
+<li>A free {{FLOOR}} login to run your shop</li>
+</ul>
+<p class="note">Prefer to talk first? <a href="{{CAL}}">Book a call</a> or ring <a href="tel:{{PHONE_HREF}}">{{PHONE}}</a>.</p>
+</aside>
+</div></section>

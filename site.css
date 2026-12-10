@@ -289,3 +289,40 @@ footer{padding-bottom:40px}
 @media (max-width:900px){.phead{padding:48px 0 44px}.phead .bgdraw{display:block;opacity:.16;right:-190px}.phead.side .wrap{grid-template-columns:1fr;gap:32px}.phead.side .bgdraw{display:none}.cols3{grid-template-columns:1fr}.cols3 p,.cols3 p+p{padding:20px 0 0;border-left:0}.cols3 p+p{margin-top:20px;border-top:1px solid rgba(255,255,255,.38)}}
 @media (max-width:760px){.row{grid-template-columns:1fr;gap:12px;padding:24px 20px}.tiers{grid-template-columns:1fr}.ticks.two{grid-template-columns:1fr}.scale{padding:22px 20px}.scale li{grid-template-columns:1fr;gap:6px}.tier{padding:24px 22px 8px}}
 @media (max-width:520px){.actions .btn{flex:1 1 100%}.pairs li{flex-direction:column;gap:2px}.pairs li span{text-align:left}}
+/* forms: quote, shop application, careers */
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:start}
+.fform{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:32px;display:grid;gap:20px}
+.fform h2{font-size:28px}
+.fform label,.fform legend{display:block;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fform label i{font:400 12.5px var(--body);letter-spacing:0;text-transform:none;color:#7386A0}
+.fform input:not([type=checkbox]),.fform select,.fform textarea{font:400 16px var(--body);letter-spacing:0;text-transform:none;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:3px;padding:12px 13px;width:100%}
+.fform input:not([type=checkbox]),.fform select,.fform textarea{display:block;margin-top:8px}
+.fform textarea{resize:vertical;min-height:110px}
+.fform input[type=file]{padding:9px;background:#F6F9FC}
+.fform input:focus,.fform select:focus,.fform textarea:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+.fform .bad{border-color:#B3402E}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fform fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}.fform legend{padding:0;margin-bottom:10px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 22px}
+.fform label.check{display:flex;align-items:center;gap:9px;font:400 15.5px var(--body);letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.fform .check input{width:17px;height:17px;accent-color:var(--primary);margin:0}
+.fend{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.fform button[disabled]{opacity:.6;cursor:progress}
+.fmsg{font-size:15px;color:#B3402E;flex:1 1 220px}
+.fdone{padding:8px 0}.fdone h3{font-size:24px;margin-bottom:10px}.fdone p{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fside h3{margin-bottom:8px}.fside .seq,.fside .ticks{margin-top:14px}.fside .seq{grid-template-columns:1fr}
+body:not(.portal) .p-only,body.portal .q-only{display:none}
+.roles{border-top:1px solid var(--rule)}
+.role{border-bottom:1px solid var(--rule)}
+.role summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 4px;cursor:pointer;list-style:none}
+.role summary::-webkit-details-marker{display:none}
+.role summary h3{font-size:22px}
+.role summary span{font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.role summary span::after{content:" +";color:var(--primary);font-size:15px}.role[open] summary span::after{content:" \2212"}
+.role .body{padding:0 4px 26px;max-width:46em;color:#3D4F66}
+.role .body h3,.role .body h2,.role .body h4{font-size:17px;margin:20px 0 6px;color:var(--ink)}
+.role .body p{margin-top:8px}.role .body ul,.role .body ol{margin:8px 0 0;padding-left:20px}.role .body li{margin-top:4px}
+.role .body .btn{margin-top:22px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:560px){.f2{grid-template-columns:1fr}.fform{padding:22px 18px}.role summary{flex-direction:column;align-items:flex-start;gap:6px}}

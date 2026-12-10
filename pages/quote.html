@@ -1,0 +1,39 @@
+<!--{"path":"/quote/","nav":"quote","title":"Get a quote | OrderShed","description":"Send your drawing and quantities. OrderShed replies with a quote in 48 hours.","close":"none"}-->
+<section class="phead"><svg class="bgdraw" viewBox="0 0 430 330" aria-hidden="true"><use href="#d-flange"/></svg><div class="wrap">
+<div class="eyebrow" data-portal="Buyer portal">Get a quote</div>
+<h1 data-portal="Request buyer portal access">Send a drawing</h1>
+<p class="lede" data-portal="Tell us who you are and we will set up your login.">You get a quote in 48 hours.</p>
+</div></section>
+
+<section class="band"><div class="wrap fgrid">
+<form class="fform" data-floor="lead" novalidate>
+<input type="hidden" name="kind" value="quote">
+<p class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+<div class="f2">
+<label>Your name<input type="text" name="name" required autocomplete="name" maxlength="120"></label>
+<label>Company<input type="text" name="company" required autocomplete="organization" maxlength="120"></label>
+<label>Work email<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
+<label>Phone <i>optional</i><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+</div>
+<div class="f2 q-only">
+<label>Process<select name="process"><option value="">Not sure yet</option><option>CNC machining</option><option>Sheet metal and fabrication</option><option>Castings and forgings</option><option>Mechanical assembly</option><option>Other</option></select></label>
+<label>Material <i>optional</i><input type="text" name="material" maxlength="120" placeholder="e.g. SS 316, Al 6061"></label>
+<label>Quantity<input type="text" name="quantity" maxlength="80" placeholder="e.g. 240 pieces, monthly"></label>
+<label>Needed by <i>optional</i><input type="text" name="needed_by" maxlength="80" placeholder="e.g. end of January"></label>
+</div>
+<label><span class="q-only">What do you need made?</span><span class="p-only">What do you buy, and how often?</span><textarea name="details" rows="5" maxlength="5000" required></textarea></label>
+<label class="q-only">Drawing <i>optional, up to 4 MB: PDF, STEP, IGES, DXF, DWG, ZIP or an image</i><input type="file" name="drawing" accept=".pdf,.step,.stp,.iges,.igs,.dxf,.dwg,.zip,.png,.jpg,.jpeg"></label>
+<label class="check q-only"><input type="checkbox" name="nda" value="yes">Handle my files under your mutual NDA</label>
+<div class="fend"><button class="btn" type="submit">Send request</button><p class="fmsg" role="status" aria-live="polite"></p></div>
+<p class="note">We use what you send to prepare your quote. See the <a href="/privacy/">privacy notice</a>.</p>
+</form>
+<aside class="fside">
+<h3>What happens next</h3>
+<ol class="seq">
+<li><b>We read the drawing</b>An engineer checks it and asks about anything unclear.</li>
+<li><b>You get a quote</b>Within 48 hours, with price, lead time and inspection tier.</li>
+<li><b>You decide</b>Nothing is ordered until you accept the quote.</li>
+</ol>
+<p class="note">Larger files? Send the request without them and reply to our email with a link. Or write to <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>.</p>
+</aside>
+</div></section>

@@ -30,4 +30,105 @@
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') m.removeAttribute('open'); });
     document.addEventListener('click', function(e){ if (m.hasAttribute('open') && !m.contains(e.target)) m.removeAttribute('open'); });
   }
+  // ---- forms: they post to the company's Floor through /api/floor/ -----------------------
+  var API = '/api/floor/';
+  var MAX = 4 * 1024 * 1024;
+  var portal = /[?&]for=buyer-portal\b/.test(location.search) && document.querySelector('form[data-floor="lead"] [name="kind"][value="quote"]');
+  if (portal){
+    document.body.classList.add('portal');
+    portal.value = 'portal';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-portal]'), function(el){ el.textContent = el.getAttribute('data-portal'); });
+    document.title = 'Request buyer portal access | OrderShed';
+  }
+  function cameFrom(){
+    try { var r = new URL(document.referrer); if (r.host === location.host && r.pathname !== location.pathname) return ' (from ' + r.pathname + ')'; } catch (e) {}
+    return '';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-floor]'), function(form){
+    var msg = form.querySelector('.fmsg'), btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      msg.textContent = '';
+      var bad = null;
+      Array.prototype.forEach.call(form.querySelectorAll('input,select,textarea'), function(f){
+        var hidden = f.offsetParent === null;
+        var ok = hidden || f.checkValidity();
+        f.classList.toggle('bad', !ok);
+        if (!ok && !bad) bad = f;
+      });
+      if (bad){ msg.textContent = 'Please fill in the highlighted fields.'; bad.focus(); return; }
+      var file = form.querySelector('input[type="file"]');
+      if (file && file.files[0] && file.files[0].size > MAX){ msg.textContent = 'That file is larger than 4 MB. Please send a smaller one.'; return; }
+      var data = new FormData();
+      var many = {};
+      Array.prototype.forEach.call(form.elements, function(f){
+        if (!f.name || f.type === 'submit') return;
+        if (f.offsetParent === null && f.type !== 'hidden' && f.name !== 'website') return;
+        if (f.type === 'checkbox'){ if (f.checked) (many[f.name] = many[f.name] || []).push(f.value); return; }
+        if (f.type === 'file'){ if (f.files[0]) data.append(f.name, f.files[0]); return; }
+        data.append(f.name, f.value);
+      });
+      Object.keys(many).forEach(function(k){ if (k !== 'nda') data.append(k, many[k].join(', ')); });
+      if (many.nda){ data.set('details', (data.get('details') || '') + '\n\nAsked for files to be handled under the mutual NDA.'); }
+      data.append('page', location.pathname + cameFrom());
+      btn.disabled = true;
+      var label = btn.textContent; btn.textContent = 'Sending';
+      fetch(API + form.getAttribute('data-floor') + '/', { method: 'POST', body: data })
+        .then(function(r){ return r.json().catch(function(){ return { ok: false }; }); })
+        .then(function(res){
+          if (res && res.ok){
+            var done = document.createElement('div');
+            done.className = 'fform fdone'; done.setAttribute('role', 'status'); done.tabIndex = -1;
+            var isJob = form.getAttribute('data-floor') === 'apply';
+            done.innerHTML = '<h3></h3><p></p>';
+            done.firstChild.textContent = isJob ? (res.already ? 'We already have your application' : 'Application received') : 'Thank you. We have it.';
+            done.lastChild.textContent = isJob ? 'Someone from the team will read it and write to you if there is a fit.'
+              : (portal ? 'We will write to you about your login.' : form.querySelector('[name="kind"]').value === 'floor' ? 'We will call you to arrange a visit.' : 'You will hear from us within 48 hours.');
+            form.replaceWith(done); done.focus();
+            if (window.va) window.va('event', { name: 'form_sent', data: { form: isJob ? 'job' : form.querySelector('[name="kind"]').value } });
+            return;
+          }
+          throw new Error(res && res.error ? res.error : '');
+        })
+        .catch(function(err){
+          btn.disabled = false; btn.textContent = label;
+          msg.textContent = (err && err.message) || 'That did not go through. Please try again, or email office@nautomationlabs.com.';
+        });
+    });
+  });
+  // ---- careers: open roles come live from Floor's Recruitment ----------------------------
+  var roles = document.getElementById('roles');
+  if (roles){
+    var select = document.getElementById('roleSelect');
+    var clean = function(html){
+      var t = document.createElement('template'); t.innerHTML = html;
+      Array.prototype.forEach.call(t.content.querySelectorAll('script,style,iframe,object,embed,form,img,link,meta'), function(n){ n.remove(); });
+      Array.prototype.forEach.call(t.content.querySelectorAll('*'), function(n){
+        Array.prototype.slice.call(n.attributes).forEach(function(a){
+          if (a.name === 'href' && /^(https?:|mailto:)/i.test(a.value)) return;
+          n.removeAttribute(a.name);
+        });
+      });
+      return t.content;
+    };
+    fetch(API + 'jobs/').then(function(r){ return r.json(); }).then(function(res){
+      if (!res.ok) throw new Error();
+      roles.textContent = '';
+      if (!res.jobs.length){ roles.innerHTML = '<p class="note">No open roles right now. You can still write to us at office@nautomationlabs.com.</p>'; return; }
+      res.jobs.forEach(function(j){
+        var d = document.createElement('details'); d.className = 'role';
+        var s = document.createElement('summary'), h = document.createElement('h3'), m = document.createElement('span');
+        h.textContent = j.name; m.textContent = 'Details';
+        s.appendChild(h); s.appendChild(m); d.appendChild(s);
+        var b = document.createElement('div'); b.className = 'body';
+        b.appendChild(clean(j.description || ''));
+        var a = document.createElement('a'); a.className = 'btn'; a.href = '#apply'; a.textContent = 'Apply for this role';
+        a.addEventListener('click', function(){ select.value = String(j.id); });
+        b.appendChild(a); d.appendChild(b); roles.appendChild(d);
+        var o = document.createElement('option'); o.value = j.id; o.textContent = j.name; select.appendChild(o);
+      });
+    }).catch(function(){
+      roles.innerHTML = '<p class="note">The list of roles did not load. Please refresh, or write to us at office@nautomationlabs.com.</p>';
+    });
+  }
 })();
