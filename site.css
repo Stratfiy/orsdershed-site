@@ -448,3 +448,15 @@ footer h4{font:600 13px var(--body);letter-spacing:.06em;color:#8FA9C6}
 .x-sub{margin-top:18px;font-size:15px}.x-sub a{color:#DCE6F5;text-underline-offset:3px}
 .fform.x-card{box-shadow:0 18px 40px rgba(11,31,58,.08)}
 .seq.one{grid-template-columns:1fr!important}
+.card-page{background:var(--sand)}
+.vcard{max-width:520px;margin:0 auto;text-align:center;padding:36px 28px}
+.vcard .vlogo{height:34px;width:auto;margin:0 auto 22px;display:block}
+.vcard h1{font-size:clamp(32px,6vw,44px)}
+.vrole{color:var(--muted);margin-top:6px;font-size:18px}
+.vlinks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+.vlinks .btn:first-child{grid-column:1/-1}
+.vdl{display:grid;gap:0;margin:0 0 22px;text-align:left}
+.vdl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;gap:12px}
+.vdl dt{color:var(--muted)}.vdl dd{margin:0;font-weight:600;word-break:break-all}
+.vqr{display:grid;justify-items:center;gap:6px;color:var(--muted);font-size:14px}
+.vabout{color:var(--muted);font-size:15px;margin-top:20px}

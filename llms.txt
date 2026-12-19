@@ -9,6 +9,9 @@
 - [Import and export](https://www.ordershed.com/import-export/): exports from India and imports into India, papers and duty
 - [Quality](https://www.ordershed.com/quality-compliance/): inspection, documents and drawing confidentiality
 - [Industries](https://www.ordershed.com/industries/): machine builders, automation and robotics, electrical equipment, EV and energy
+- [Inspection and documents](https://www.ordershed.com/documents/): inspection options, sample inspection report, certificate of conformance, packing list
+- [Standards](https://www.ordershed.com/standards/): default tolerances (ISO 2768-m / -f), threads, edges, finish
+- [Materials and finishes](https://www.ordershed.com/materials/)
 - [FAQ](https://www.ordershed.com/faq/): minimums, quotes, inspection, NDA, payment, defects, exports, duty
 - [Get a quote](https://www.ordershed.com/quote/): send a drawing or a list, NDA on request
 
