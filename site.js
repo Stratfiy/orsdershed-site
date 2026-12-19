@@ -31,6 +31,29 @@
     document.addEventListener('click', function(e){ if (m.hasAttribute('open') && !m.contains(e.target)) m.removeAttribute('open'); });
   }
   // ---- forms: they post to the company's Floor through /api/floor/ -----------------------
+
+  // ---- Excel and CSV lists: Floor takes ZIP, so wrap them in a ZIP before sending ----------
+  var CRC = (function(){ var t = [], c, n, k; for (n = 0; n < 256; n++){ c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b){ var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zipOne(name, data){
+    var nm = new TextEncoder().encode(name), crc = crc32(data), sz = data.length;
+    var lh = new DataView(new ArrayBuffer(30)), ch = new DataView(new ArrayBuffer(46)), end = new DataView(new ArrayBuffer(22));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint32(14, crc, true); lh.setUint32(18, sz, true); lh.setUint32(22, sz, true); lh.setUint16(26, nm.length, true);
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint32(16, crc, true); ch.setUint32(20, sz, true); ch.setUint32(24, sz, true); ch.setUint16(28, nm.length, true);
+    var cdOff = 30 + nm.length + sz, cdLen = 46 + nm.length;
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, 1, true); end.setUint16(10, 1, true); end.setUint32(12, cdLen, true); end.setUint32(16, cdOff, true);
+    return new Blob([lh, nm, data, ch, nm, end], { type: 'application/zip' });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[type="file"]'), function(inp){
+    inp.addEventListener('change', function(){
+      var f = inp.files[0];
+      if (!f || !/\.(xlsx|xls|csv)$/i.test(f.name) || !window.DataTransfer) return;
+      f.arrayBuffer().then(function(buf){
+        var z = new File([zipOne(f.name, new Uint8Array(buf))], f.name.replace(/\.[^.]+$/, '') + '.zip', { type: 'application/zip' });
+        var dt = new DataTransfer(); dt.items.add(z); inp.files = dt.files;
+      });
+    });
+  });
   var API = '/api/floor/';
   var MAX = 4 * 1024 * 1024;
   var portal = /[?&]for=buyer-portal\b/.test(location.search) && document.querySelector('form[data-floor="lead"] [name="kind"][value="quote"]');
