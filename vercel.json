@@ -38,8 +38,8 @@
       "permanent": false
     },
     {
-      "source": "/industries/:path(.*)",
-      "destination": "/capabilities/",
+      "source": "/industries/:path(.+)",
+      "destination": "/industries/",
       "permanent": false
     },
     {
