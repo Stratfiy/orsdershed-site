@@ -31,8 +31,8 @@ const T = {
   PHONE_HREF: '+917338871878',
 };
 
-const nav = [['/floor/', 'Floor', 'floor'], ['/capabilities/', 'What we make', 'capabilities'], ['/quality-compliance/', 'Quality', 'quality'], ['/factories-as-a-service/', 'Factories', 'faas'], ['/about/', 'About', 'about']];
-const menu = [...nav, ['/for-manufacturers/', 'For machine shops', 'shops'], ['/contact/', 'Contact', 'contact']];
+const nav = [['/capabilities/', 'What we make', 'capabilities'], ['/catalogue/', 'Catalogue', 'catalogue'], ['/how-it-works/', 'How it works', 'how'], ['/import-export/', 'Import and export', 'trade'], ['/quality-compliance/', 'Quality', 'quality'], ['/about/', 'About', 'about']];
+const menu = [...nav, ['/floor/', 'OrderShed Floor', 'floor'], ['/for-manufacturers/', 'For machine shops', 'shops'], ['/contact/', 'Contact', 'contact']];
 const links = (list, cur) => list.map(([h, t, k]) => `<a href="${h}"${k && k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
 // ---- footage slots -----------------------------------------------------------------------
@@ -69,7 +69,6 @@ const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 const dwg = `<svg class="dwg" viewBox="0 0 430 330" aria-hidden="true"><use href="#d-flange"/><text x="178" y="320">Ø 240</text><text x="302" y="24">6 × Ø 20</text><text x="302" y="90">Ø 92 H7</text></svg>`;
 const band = (eyebrow, h2, p, buttons) => `<section class="imgband cta">
 {{cta_media}}<div class="shade"></div>
-${dwg}
 <div class="wrap"><div class="eyebrow">${eyebrow}</div><h2>${h2}</h2>${p ? `<p>${p}</p>` : ''}
 <div class="ctas">${buttons}</div></div>
 </section>`;
@@ -95,7 +94,7 @@ const page = (m, body) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${m.title}</title>
 <meta name="description" content="${m.description}">
-<meta name="theme-color" content="#EDF3FA">
+<meta name="theme-color" content="#07152B">
 ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${m.path}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OrderShed">
@@ -108,15 +107,15 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/site.css">${m.path === '/' ? `
 <script type="application/ld+json">${ld}</script>` : ''}
 </head>
 <body>
 ${sprite}
-<div class="util"><div class="wrap"><span class="l">A business of NAutomation Labs Private Limited</span><a href="/for-manufacturers/">Machine shops: make parts for OrderShed</a></div></div>
+<div class="util"><div class="wrap"><span class="l">Custom parts · Catalogue parts · Import and export</span><a href="/for-manufacturers/">Machine shops: make parts for OrderShed</a></div></div>
 <header class="top"><div class="wrap">
-<a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a>
+<a class="logo" href="/" aria-label="OrderShed home"><img src="/logo-on-dark.svg" alt="" width="174" height="40"></a>
 <nav aria-label="Main">${links(nav, m.nav)}</nav>
 <div class="right"><a class="btn sm" href="${T.QUOTE}">Get a quote</a></div>
 <details class="menu"><summary>Menu</summary><div>${links(menu, m.nav)}<a href="${T.QUOTE}">Get a quote</a></div></details>
@@ -126,10 +125,10 @@ ${body}
 ${close[m.close ?? 'buyer']}
 </main>
 <footer><div class="wrap"><div class="cols">
-<div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo-on-dark.svg" alt="" width="174" height="40"></a><p class="about">Custom parts, made to drawing, through a qualified network of factories across India. Based in Hosur, Tamil Nadu.</p></div>
-<div><h4>Buyers</h4><ul><li><a href="/capabilities/">What we make</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/factories-as-a-service/">Factories as a service</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
+<div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo-on-dark.svg" alt="" width="174" height="40"></a><p class="about">One place for every part your product needs: custom parts made to drawing in qualified factories across India, catalogue parts from authorised sellers, delivered to your dock.</p></div>
+<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/factories-as-a-service/">Factories as a service</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
 <div><h4>Machine shops</h4><ul><li><a href="/floor/">${T.FLOOR}</a></li><li><a href="/for-manufacturers/">Make parts for OrderShed</a></li><li><a href="${T.FLOOR_APPLY}">Apply to join</a></li><li><a href="${T.FLOOR_LOGIN}">Sign in to Floor</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="${T.CAREERS}">Careers</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/about/">Our story and roadmap</a></li><li><a href="/contact/">Contact</a></li><li><a href="${T.CAREERS}">Careers</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
 </div>
 <div class="base"><span>© ${new Date().getFullYear()} OrderShed, a product of NAutomation Labs Private Limited. Sourced locally from India.</span><span><a href="mailto:${T.EMAIL}">${T.EMAIL}</a> · <a href="tel:${T.PHONE_HREF}">${T.PHONE}</a></span></div>
 </div></footer>
@@ -156,7 +155,7 @@ for (const f of D(join(here, 'pages')).filter(f => f.endsWith('.html')).sort()) 
   W(join(dir, 'index.html'), html);
   if (!m.noindex) made.push(m.path);
 }
-for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg']) C(join(here, f), join(out, f));
+for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {
   const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg)$/i.test(f));
   if (files.length) { M(join(out, 'media'), { recursive: true }); for (const f of files) C(join(here, 'media', f), join(out, 'media', f)); }

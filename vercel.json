@@ -48,11 +48,6 @@
       "permanent": false
     },
     {
-      "source": "/how-it-works/",
-      "destination": "/#how",
-      "permanent": false
-    },
-    {
       "source": "/buying-models/",
       "destination": "/factories-as-a-service/",
       "permanent": false
