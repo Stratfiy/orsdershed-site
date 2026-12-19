@@ -445,3 +445,6 @@ footer h4{font:600 13px var(--body);letter-spacing:.06em;color:#8FA9C6}
 .x-hero .eyebrow{text-align:center}
 .x-hero .ctas{margin-top:36px}
 .x-tags span{display:inline-flex;align-items:center;gap:8px}
+.x-sub{margin-top:18px;font-size:15px}.x-sub a{color:#DCE6F5;text-underline-offset:3px}
+.fform.x-card{box-shadow:0 18px 40px rgba(11,31,58,.08)}
+.seq.one{grid-template-columns:1fr!important}

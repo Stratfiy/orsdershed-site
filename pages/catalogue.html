@@ -1,25 +1,57 @@
-<!--{"path":"/catalogue/","nav":"catalogue","title":"Catalogue parts | OrderShed","description":"Bearings, fasteners, motion, electrical and pneumatic parts from authorised sellers, added to the same order as your custom parts. Price on quote within 48 hours.","close":"buyer"}-->
+<!--{"path":"/catalogue/","nav":"catalogue","title":"Catalogue and requirements | OrderShed","description":"Bearings, fasteners, linear and motion parts, power transmission, seals, springs, machine hardware, raw material, electrical, pneumatic and tooling, on the same order as your custom parts. Send a requirement and get a price within 48 hours.","close":"buyer"}-->
 <section class="phead"><div class="wrap">
 <div class="eyebrow">Catalogue</div>
-<h1>Standard parts, on the same order.</h1>
-<p class="lede">Send a part number or a bill of materials. We buy from authorised sellers and ship the standard parts with your custom ones, on one invoice.</p>
-<div class="ctas"><a class="btn" href="{{QUOTE}}">Send a part list</a></div>
+<h1>Every part on your BOM, on one order.</h1>
+<p class="lede">Standard parts from authorised sellers, shipped with your custom parts on one invoice. Send a list or a part number and get a price within 48 hours.</p>
+<div class="ctas"><a class="btn" href="#requirement">Send a requirement</a><a class="btn alt" href="#categories">See categories</a></div>
 </div></section>
 
-<section class="x-sec"><div class="wrap">
+<section class="x-sec" id="requirement"><div class="wrap x-two" style="align-items:start">
+<div><div class="eyebrow">Send a requirement</div><h2>Can't find it? Send your list.</h2>
+<p class="intro" style="margin-top:14px">Part numbers, a description, a bill of materials or a drawing. Mix standard and custom parts in one request. We price every line and reply within 48 hours.</p>
+<ol class="seq one" style="margin-top:24px">
+<li><b>Any part</b>If it is sold somewhere or can be made to a drawing, ask.</li>
+<li><b>One price</b>Every line priced, delivered to your dock, freight and paperwork included.</li>
+<li><b>Nothing ordered yet</b>Nothing is bought until you approve the quote.</li>
+</ol></div>
+<form class="fform x-card" data-floor="lead" novalidate>
+<input type="hidden" name="kind" value="quote">
+<p class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+<div class="f2">
+<label>Your name<input type="text" name="name" required autocomplete="name" maxlength="120"></label>
+<label>Company<input type="text" name="company" required autocomplete="organization" maxlength="120"></label>
+<label>Work email<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
+<label>Phone <i>optional</i><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+<label>Quantity<input type="text" name="quantity" maxlength="80" placeholder="e.g. 500 pieces, monthly"></label>
+<label>Needed by <i>optional</i><input type="text" name="needed_by" maxlength="80" placeholder="e.g. end of January, Leeds UK"></label>
+</div>
+<label>What do you need?<textarea name="details" rows="5" maxlength="5000" required placeholder="e.g. 6204-2RS bearings × 200, M8 × 25 socket screws × 2000, 20 mm linear shaft × 12"></textarea></label>
+<label>List or drawing <i>optional, up to 4 MB: Excel, CSV, PDF, STEP, DXF, ZIP or an image</i><input type="file" name="drawing" accept=".xlsx,.xls,.csv,.pdf,.step,.stp,.iges,.igs,.dxf,.dwg,.zip,.png,.jpg,.jpeg"></label>
+<div class="fend"><button class="btn" type="submit">Send requirement</button><p class="fmsg" role="status" aria-live="polite"></p></div>
+<p class="note">We use what you send to prepare your quote. See the <a href="/privacy/">privacy notice</a>.</p>
+</form>
+</div></section>
+
+<section class="x-sec sand" id="categories"><div class="wrap">
 <div class="eyebrow">What we source</div><h2>Main categories.</h2>
-<p class="intro" style="margin-top:14px">Prices change with stock and volume, so every line is priced on quote, within 48 hours. Not listed? Ask.</p>
+<p class="intro" style="margin-top:14px">Prices change with stock and volume, so every line is priced on quote. These are the most common. <a href="#requirement">Ask for anything else.</a></p>
 <div class="x-cats">
 <div class="x-card"><h3>Bearings</h3><p>Ball, roller, thrust and housed units.</p><ul><li>Deep-groove ball bearings</li><li>Taper and cylindrical roller bearings</li><li>Pillow blocks and flange units</li></ul></div>
 <div class="x-card"><h3>Fasteners</h3><p>Metric and imperial, steel and stainless.</p><ul><li>Socket and hex screws</li><li>Nuts, washers and inserts</li><li>Pins, circlips and studs</li></ul></div>
-<div class="x-card"><h3>Motion</h3><p>Parts for moving machines.</p><ul><li>Linear guides and blocks</li><li>Ball screws and nuts</li><li>Couplings, pulleys and belts</li></ul></div>
+<div class="x-card"><h3>Linear motion</h3><p>Parts for guided movement.</p><ul><li>Linear shafts and bushings</li><li>Linear guides and blocks</li><li>Ball screws and cam followers</li></ul></div>
+<div class="x-card"><h3>Power transmission</h3><p>Parts that carry torque.</p><ul><li>Gears, sprockets and chains</li><li>Couplings, pulleys and belts</li><li>Keys and shaft collars</li></ul></div>
+<div class="x-card"><h3>Seals and springs</h3><p>Small parts that stop a line.</p><ul><li>O-rings and oil seals</li><li>Compression and tension springs</li><li>Gaskets</li></ul></div>
+<div class="x-card"><h3>Machine hardware</h3><p>Standard parts for building machines.</p><ul><li>Handles, knobs and hinges</li><li>Clamps and levelling feet</li><li>Aluminium profile and fittings</li></ul></div>
+<div class="x-card"><h3>Raw material</h3><p>Cut to size on request.</p><ul><li>Aluminium, steel and stainless bar</li><li>Plate and sheet</li><li>Engineering plastics</li></ul></div>
 <div class="x-card"><h3>Electrical</h3><p>Panel and field parts.</p><ul><li>Connectors and cable glands</li><li>Sensors and limit switches</li><li>Motors and drives</li></ul></div>
-<div class="x-card"><h3>Pneumatics</h3><p>Air and fluid handling.</p><ul><li>Cylinders and valves</li><li>Fittings and tubing</li><li>Air preparation units</li></ul></div>
+<div class="x-card"><h3>Pneumatics</h3><p>Air handling.</p><ul><li>Cylinders</li><li>Fittings and tubing</li><li>Air preparation units</li></ul></div>
+<div class="x-card"><h3>Tools and shop supplies</h3><p>For your production floor.</p><ul><li>Cutting tools and inserts</li><li>Lubricants and adhesives</li><li>Measuring tools</li></ul></div>
 <div class="x-card"><h3>Made to drawing</h3><p>The parts no catalogue has.</p><ul><li>CNC machined and turned parts</li><li>Sheet metal and fabrication</li><li><a href="/capabilities/">See what we make</a></li></ul></div>
+<div class="x-card" style="background:var(--deep);color:#fff;border-color:var(--deep)"><h3 style="color:#fff">Something else?</h3><p style="color:#DCE6F5">If it is sold somewhere or can be made to a drawing, we can quote it.</p><ul style="list-style:none;padding:0"><li><a href="#requirement" style="color:var(--sky)">Send a requirement</a></li></ul></div>
 </div>
 </div></section>
 
-<section class="x-sec sand"><div class="wrap x-two">
+<section class="x-sec"><div class="wrap x-two">
 <div><div class="eyebrow">Why buy them through us</div><h2>Fewer suppliers to manage.</h2></div>
 <ol class="seq">
 <li><b>One order</b>Custom and standard parts are quoted, shipped and invoiced together.</li>
