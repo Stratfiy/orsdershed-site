@@ -103,7 +103,8 @@
       contact: { name: f.name.value, company: f.company.value, email: f.email.value, phone: f.phone.value, country: $('#country').value } })
       .then(function(j){
         $('#step2').hidden = true; $('#step3').hidden = false;
-        $('#ref').textContent = 'Reference ' + j.id + ' · ' + j.lines + ' lines';
+        $('#ref').textContent = 'Reference ' + j.id + ' · ' + j.lines + ' lines' +
+          (j.cart ? ' · also in your cart, marked "Price coming"' : '');
         window.scrollTo(0, $('#up').offsetTop - 80);
         if (window.va) window.va('event', { name: 'bom_sent' });
       }).catch(function(err){ msg2.textContent = err.message; }).then(function(){ f.classList.remove('busy'); });

@@ -1,5 +1,6 @@
 // Saves the confirmed request permanently, then sends it to the team's Floor with links to every file.
 import { getJson, putJson, copy, fileLink, FLOOR, limited, send } from '../lib/common.js';
+import { addToCart } from '../lib/shop.js';
 export const config = { maxDuration: 30 };
 const clip = (v, n) => String(v ?? '').slice(0, n);
 export default async function handler(req, res) {
@@ -39,7 +40,10 @@ export default async function handler(req, res) {
     const j = await r.json().catch(() => ({}));
     floor = !!j.ok; if (!floor) floorError = j.error || `HTTP ${r.status}`;
   } catch (e) { floorError = String(e).slice(0, 200); }
-  await putJson(`received/${b.id}/status.json`, { floor, floorError, at: new Date().toISOString() });
+  // Buyers with a shop login also see the lines in their cart, marked "Price coming".
+  const shop = await addToCart(lines, request);
+  await putJson(`received/${b.id}/status.json`, { floor, floorError, shop, at: new Date().toISOString() });
   if (!floor) console.error('floor', b.id, floorError);
-  send(res, 200, { ok: true, id: b.id, lines: lines.length, floor });
+  if (!shop.cart && !['off', 'not a shop buyer', 'no lines'].includes(shop.reason)) console.error('shop', b.id, shop.reason);
+  send(res, 200, { ok: true, id: b.id, lines: lines.length, floor, cart: shop.cart });
 }
