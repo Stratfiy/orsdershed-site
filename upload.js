@@ -79,11 +79,12 @@
     $('#notes').innerHTML = result.files.map(function(f){ return '<div class="fnote"><b>' + esc(f.name) + ':</b> ' + esc(f.notes) + '</div>'; }).join('');
     lines.forEach(function(l, i){
       var tr = document.createElement('tr');
-      var meta = [l.part_number, l.material, l.finish, l.dimensions].filter(Boolean).join(' · ');
-      tr.innerHTML = '<td>' + (i+1) + '</td><td><b>' + esc(l.description) + '</b>' + (meta ? '<span class="meta">' + esc(meta) + '</span>' : '') +
+      var meta = [l.brand && ('Make: ' + l.brand), l.part_number && ('Part no. ' + l.part_number), l.buyer_ref && ('Your ref ' + l.buyer_ref), l.standard, l.material, l.finish, l.dimensions].filter(Boolean).join(' · ');
+      var extra = [l.spec, l.substitutes === 'allowed' ? 'Equivalent OK' : l.substitutes === 'not allowed' ? 'No substitute' : '', l.notes].filter(Boolean).join(' · ');
+      tr.innerHTML = '<td>' + (i+1) + '</td><td><b>' + esc(l.description) + '</b>' + (meta ? '<span class="meta">' + esc(meta) + '</span>' : '') + (extra ? '<span class="meta">' + esc(extra) + '</span>' : '') +
         '<span class="meta">From ' + esc(l.source) + (l.confidence !== 'high' ? ' · ' + esc(l.confidence) + ' confidence' : '') + '</span>' +
         (l.questions || []).map(function(x){ return '<span class="q">' + esc(x) + '</span>'; }).join('') + '</td>' +
-        '<td><select><option value="made">Made to drawing</option><option value="catalogue">Catalogue</option><option value="unclear">Not sure</option></select></td>' +
+        '<td><select><option value="made">Made to drawing</option><option value="catalogue">Sourced</option><option value="unclear">Not sure</option></select></td>' +
         '<td><input inputmode="decimal" aria-label="Quantity"></td><td><button class="del" type="button" aria-label="Remove line">×</button></td>';
       tr.querySelector('select').value = l.type; tr.querySelector('input').value = l.quantity == null ? '' : l.quantity;
       tr.querySelector('select').addEventListener('change', function(e){ l.type = e.target.value; });

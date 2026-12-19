@@ -15,7 +15,7 @@ export default async function handler(req, res) {
   const lines = (Array.isArray(b.lines) ? b.lines : saved.lines).slice(0, 500).map(l => ({
     description: clip(l.description, 200), part_number: clip(l.part_number, 80), quantity: l.quantity === null || l.quantity === '' ? null : Number(l.quantity) || clip(l.quantity, 20),
     unit: clip(l.unit || 'pcs', 12), type: clip(l.type, 12), category: clip(l.category, 40), material: clip(l.material, 80), finish: clip(l.finish, 80),
-    dimensions: clip(l.dimensions, 120), confidence: clip(l.confidence, 8), questions: (l.questions || []).slice(0, 5).map(q => clip(q, 200)), source: clip(l.source, 120) }));
+    dimensions: clip(l.dimensions, 120), brand: clip(l.brand, 60), buyer_ref: clip(l.buyer_ref, 60), standard: clip(l.standard, 60), spec: clip(l.spec, 160), substitutes: clip(l.substitutes, 12), notes: clip(l.notes, 200), confidence: clip(l.confidence, 8), questions: (l.questions || []).slice(0, 5).map(q => clip(q, 200)), source: clip(l.source, 120) }));
   const files = [];
   for (const f of saved.files.filter(f => f.key)) {
     const dest = f.key.replace(/^uploads\//, 'received/');
@@ -26,8 +26,8 @@ export default async function handler(req, res) {
   const request = { id: b.id, received_at: new Date().toISOString(), contact, notes: clip(b.notes, 3000), nda: !!b.nda, needed_by: clip(b.needed_by, 80), files, lines, typed_text: saved.text };
   await putJson(`received/${b.id}/request.json`, request);
   const made = lines.filter(l => l.type === 'made').length, cat = lines.filter(l => l.type === 'catalogue').length;
-  const table = lines.map((l, i) => `${i + 1}. [${l.type === 'made' ? 'MADE' : l.type === 'catalogue' ? 'CATALOGUE' : '?'}] ${l.description}${l.part_number ? ' (' + l.part_number + ')' : ''} × ${l.quantity ?? '?'} ${l.unit}${l.material ? ' · ' + l.material : ''}${l.finish ? ' · ' + l.finish : ''}${l.dimensions ? ' · ' + l.dimensions : ''}${l.confidence !== 'high' ? ' · confidence ' + l.confidence : ''}${l.questions.length ? '\n   Q: ' + l.questions.join(' | ') : ''}`).join('\n');
-  const details = [`BOM upload ${b.id}: ${lines.length} lines (${made} made to drawing, ${cat} catalogue).`,
+  const table = lines.map((l, i) => `${i + 1}. [${l.type === 'made' ? 'MADE' : l.type === 'catalogue' ? 'SOURCED' : '?'}] ${l.buyer_ref ? l.buyer_ref + ' · ' : ''}${l.brand ? l.brand + ' ' : ''}${l.description}${l.part_number ? ' (' + l.part_number + ')' : ''}${l.standard ? ' · ' + l.standard : ''}${l.substitutes === 'allowed' ? ' · equivalent OK' : l.substitutes === 'not allowed' ? ' · NO substitute' : ''}${l.notes ? ' · ' + l.notes : ''} × ${l.quantity ?? '?'} ${l.unit}${l.material ? ' · ' + l.material : ''}${l.finish ? ' · ' + l.finish : ''}${l.dimensions ? ' · ' + l.dimensions : ''}${l.confidence !== 'high' ? ' · confidence ' + l.confidence : ''}${l.questions.length ? '\n   Q: ' + l.questions.join(' | ') : ''}`).join('\n');
+  const details = [`BOM upload ${b.id}: ${lines.length} lines (${made} made to drawing, ${cat} sourced).`,
     request.notes && `Buyer notes: ${request.notes}`, contact.country && `Deliver to: ${contact.country}`, request.nda && 'Asked for files to be handled under the mutual NDA.',
     '', 'LINES', table, '', 'FILES (links do not expire)', ...files.map(f => `- ${f.name}: ${f.link}${f.read ? '' : '  [not read automatically]'}`),
     request.typed_text && '\nTYPED BY BUYER\n' + request.typed_text].filter(Boolean).join('\n').slice(0, 4900);

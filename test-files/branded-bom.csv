@@ -1,0 +1,10 @@
+Line,Our item code,Description,Make,Qty,UOM,Remarks
+10,NR-0101,BEARING 6205-2RSH,SKF,40,NOS,
+20,NR-0102,Pneumatic cylinder 25 bore 100 stroke DSNU-25-100-PPV-A,FESTO,12,NOS,equivalent ok
+30,NR-0103,Proximity sensor E2E-X5ME1 2M,OMRON,30,NOS,no substitute
+40,NR-0104,Linear shaft PSFJ20-200,MISUMI,8,NOS,
+50,NR-0105,Linear block HGH15CA,HIWIN,16,NOS,
+60,NR-0106,SHCS M8x30 DIN 912 12.9 zinc,,400,NOS,any make
+70,NR-0107,Timing belt HTD 5M 450 15mm,Gates,10,NOS,
+80,NR-0108,Mounting plate as per drg NR-MP-220 rev B,,20,NOS,AL 6082 anodised
+90,NR-0109,Servo motor 400W,,4,NOS,Delta or Yaskawa
