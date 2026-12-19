@@ -1,0 +1,53 @@
+<!--{"path":"/upload/","nav":"","title":"Upload a BOM or drawing | OrderShed","description":"Upload a bill of materials, drawing, scan, sketch or photo. OrderShed breaks it into part lines for you to check.","close":"none","noindex":true}-->
+<section class="phead"><div class="wrap">
+<div class="eyebrow">Send a requirement · test</div>
+<h1>What do you need?</h1>
+<p class="lede">Upload a BOM, drawing, scanned page, hand sketch or photo. We read it and break it into part lines for you to check before anything is sent.</p>
+</div></section>
+
+<section class="x-sec" id="up"><div class="wrap">
+<div id="step1">
+<label class="drop" id="drop" for="files">
+<input type="file" id="files" multiple accept=".xlsx,.xls,.csv,.tsv,.pdf,.jpg,.jpeg,.png,.webp,.step,.stp,.iges,.igs,.dxf,.dwg,.txt">
+<b>Drop files here, or choose files</b>
+<span>Excel, CSV, PDF, scans, photos, sketches, STEP or DXF · up to 25 MB each · up to 10 files</span>
+</label>
+<ul class="flist" id="flist"></ul>
+<label class="lab2">Or type your parts<textarea id="typed" rows="4" placeholder="6204-2RS bearing × 240&#10;M6 × 16 socket screw, A2 × 960&#10;Motor housing to drawing rev C × 120"></textarea></label>
+<div class="row2"><label class="lab2" style="max-width:320px">Deliver to<input id="country" value="" placeholder="Country"></label>
+<button class="btn" id="go" type="button">Break it down</button></div>
+<p class="fmsg" id="msg1" role="status" aria-live="polite"></p>
+</div>
+
+<div id="step2" hidden>
+<div class="row2"><div><div class="eyebrow">Step 2</div><h2>Here's what we found.</h2></div><button class="btn alt" id="again" type="button">Start again</button></div>
+<div class="sums" id="sums"></div>
+<div id="notes"></div>
+<div class="x-card tbl-wrap"><table class="x-table" id="tbl"><thead><tr><th>#</th><th>Part</th><th>Type</th><th>Qty</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="note">Check each line. Fix quantities, change the type, or remove lines. Questions in amber need an answer: add it in the notes below.</p>
+
+<form class="fform x-card" id="send" novalidate style="margin-top:28px">
+<h3>Send it to our team</h3>
+<p class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+<div class="f2">
+<label>Your name<input name="name" required autocomplete="name" maxlength="120"></label>
+<label>Company<input name="company" required autocomplete="organization" maxlength="120"></label>
+<label>Work email<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
+<label>Phone <i>optional</i><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+<label>Needed by <i>optional</i><input name="needed_by" maxlength="80" placeholder="e.g. end of February"></label>
+</div>
+<label>Notes and answers <i>optional</i><textarea name="notes" rows="3" maxlength="3000"></textarea></label>
+<label class="check"><input type="checkbox" name="nda" value="yes">Handle my files under your mutual NDA</label>
+<div class="fend"><button class="btn" type="submit">Send request</button><p class="fmsg" id="msg2" role="status" aria-live="polite"></p></div>
+<p class="note">Your files are stored in India and shared only with the team preparing your quote. See the <a href="/privacy/">privacy notice</a>.</p>
+</form>
+</div>
+
+<div id="step3" hidden class="x-card" style="max-width:720px">
+<span class="pill g">Request sent</span>
+<h2 style="margin-top:12px">Your request is with our team.</h2>
+<p class="intro" id="ref"></p>
+<p>We'll check every line and come back with one delivered price. Someone from our team will write to you soon.</p>
+</div>
+</div></section>
+<script src="/upload.js" defer></script>

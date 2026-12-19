@@ -72,5 +72,13 @@
       "source": "/api/floor/:name",
       "destination": "https://nautomationlabs.floor.ordershed.com/site/v1/:name"
     }
-  ]
+  ],
+  "functions": {
+    "api/parse.js": {
+      "maxDuration": 60
+    },
+    "api/submit.js": {
+      "maxDuration": 30
+    }
+  }
 }

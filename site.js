@@ -44,7 +44,7 @@
     end.setUint32(0, 0x06054b50, true); end.setUint16(8, 1, true); end.setUint16(10, 1, true); end.setUint32(12, cdLen, true); end.setUint32(16, cdOff, true);
     return new Blob([lh, nm, data, ch, nm, end], { type: 'application/zip' });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('input[type="file"]'), function(inp){
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-floor] input[type="file"]'), function(inp){
     inp.addEventListener('change', function(){
       var f = inp.files[0];
       if (!f || !/\.(xlsx|xls|csv)$/i.test(f.name) || !window.DataTransfer) return;

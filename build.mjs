@@ -162,7 +162,7 @@ for (const f of D(join(here, 'pages')).filter(f => f.endsWith('.html')).sort()) 
   W(join(dir, 'index.html'), html);
   if (!m.noindex) made.push(m.path);
 }
-for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt']) C(join(here, f), join(out, f));
+for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {
   const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg|pdf|vcf)$/i.test(f));
   if (files.length) { M(join(out, 'media'), { recursive: true }); for (const f of files) C(join(here, 'media', f), join(out, 'media', f)); }

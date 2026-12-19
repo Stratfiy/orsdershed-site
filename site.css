@@ -460,3 +460,23 @@ footer h4{font:600 13px var(--body);letter-spacing:.06em;color:#8FA9C6}
 .vdl dt{color:var(--muted)}.vdl dd{margin:0;font-weight:600;word-break:break-all}
 .vqr{display:grid;justify-items:center;gap:6px;color:var(--muted);font-size:14px}
 .vabout{color:var(--muted);font-size:15px;margin-top:20px}
+/* upload test page */
+.drop{display:grid;justify-items:center;gap:8px;text-align:center;border:2px dashed #9DB6D6;border-radius:16px;background:#F4F7FB;padding:44px 20px;cursor:pointer}
+.drop.over{background:#EDF3FA;border-color:var(--primary)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop b{font-size:19px}.drop span{color:var(--muted);font-size:15px}
+.flist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.flist li{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.flist li span{color:var(--muted)}
+.lab2{display:grid;gap:6px;font-weight:600;font-size:14px;margin-top:16px}
+.lab2 textarea,.lab2 input{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1px solid #C9D5E4;border-radius:10px}
+.row2{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:8px}
+.sums{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.fnote{background:var(--sand);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:8px}
+.tbl-wrap{overflow-x:auto;padding:8px 16px;margin-top:12px}
+#tbl td{vertical-align:top}
+#tbl .q{display:block;margin-top:6px;background:#FFF1D6;color:#7A4B00;border-radius:8px;padding:4px 8px;font-size:13px}
+#tbl .meta{display:block;color:var(--muted);font-size:13px}
+#tbl input,#tbl select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid #C9D5E4;border-radius:8px;max-width:110px}
+#tbl .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1}
+.busy{opacity:.6;pointer-events:none}
