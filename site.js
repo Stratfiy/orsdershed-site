@@ -115,7 +115,7 @@
             done.innerHTML = '<h3></h3><p></p>';
             done.firstChild.textContent = isJob ? (res.already ? 'We already have your application' : 'Application received') : 'Thank you. We have it.';
             done.lastChild.textContent = isJob ? 'Someone from the team will read it and write to you if there is a fit.'
-              : (portal ? 'We will write to you about your login.' : form.querySelector('[name="kind"]').value === 'floor' ? 'We will call you to arrange a visit.' : 'You will hear from us within 48 hours.');
+              : (portal ? 'We will write to you about your login.' : form.querySelector('[name="kind"]').value === 'floor' ? 'We will call you to arrange a visit.' : 'Someone from our team will write to you soon.');
             form.replaceWith(done); done.focus();
             if (window.va) window.va('event', { name: 'form_sent', data: { form: isJob ? 'job' : form.querySelector('[name="kind"]').value } });
             return;

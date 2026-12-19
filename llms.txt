@@ -1,16 +1,16 @@
 # OrderShed
 
-> OrderShed is a one-stop procurement service for industrial parts. Buyers send one request (a drawing, part numbers or a bill of materials) and get one delivered price within 48 hours. OrderShed makes custom parts to drawing in qualified partner machine shops across India, sources standard catalogue parts from authorised sellers, inspects every custom order, and delivers everything with one invoice, in India or abroad (UK, Europe, US). OrderShed is a business of NAutomation Labs Private Limited, Tamil Nadu, India.
+> OrderShed is a one-stop procurement service for industrial parts. Buyers send one request (a drawing, part numbers or a bill of materials) and get one delivered price. OrderShed makes custom parts to drawing in qualified partner machine shops across India, sources standard catalogue parts from authorised sellers, inspects every custom order, and delivers everything with one invoice, in India or abroad (UK, Europe, US). OrderShed is a business of NAutomation Labs Private Limited, Tamil Nadu, India.
 
 ## Buyers
 - [How it works](https://www.ordershed.com/how-it-works/): the six steps of one order, from request to delivery, and buyer FAQs
 - [Custom parts](https://www.ordershed.com/capabilities/): CNC machining, turning, sheet metal and fabrication
-- [Catalogue and requirements](https://www.ordershed.com/catalogue/): bearings, fasteners, linear motion, power transmission, seals and springs, machine hardware, raw material, electrical, pneumatics, tools; send any requirement for a price in 48 hours
+- [Catalogue and requirements](https://www.ordershed.com/catalogue/): bearings, fasteners, linear motion, power transmission, seals and springs, machine hardware, raw material, electrical, pneumatics, tools; send any requirement
 - [Import and export](https://www.ordershed.com/import-export/): exports from India and imports into India, papers and duty
 - [Quality](https://www.ordershed.com/quality-compliance/): inspection, documents and drawing confidentiality
 - [Industries](https://www.ordershed.com/industries/): machine builders, automation and robotics, electrical equipment, EV and energy
 - [FAQ](https://www.ordershed.com/faq/): minimums, quotes, inspection, NDA, payment, defects, exports, duty
-- [Get a quote](https://www.ordershed.com/quote/): quote within 48 hours, NDA on request
+- [Get a quote](https://www.ordershed.com/quote/): send a drawing or a list, NDA on request
 
 ## Company
 - [Our story and roadmap](https://www.ordershed.com/about/)

@@ -75,7 +75,7 @@ const band = (eyebrow, h2, p, buttons) => `<section class="imgband cta">
 const close = {
   none: '',
   home: band('Start here', 'Have a part in mind?', 'Send the drawing. We will take it from there.', `<a class="btn" href="{{QUOTE}}">Get a quote</a><a class="btn alt" href="/for-manufacturers/">I run a machine shop</a>`),
-  buyer: band('Start here', 'Send a drawing. Get a quote in 48 hours.', '', `<a class="btn" href="{{QUOTE}}">Upload a drawing</a><a class="btn alt" href="/contact/">Talk to us</a>`),
+  buyer: band('Start here', 'Send a drawing. Get parts delivered.', '', `<a class="btn" href="{{QUOTE}}">Upload a drawing</a><a class="btn alt" href="/contact/">Talk to us</a>`),
   shop: band('For machine shops', "Spare machine hours? Let's talk.", '', `<a class="btn" href="{{FLOOR_APPLY}}">Apply to join</a><a class="btn alt" href="{{CAL}}">Book a call</a>`),
   floor: band('See it running', 'See Floor running a real shop.', '', `<a class="btn" href="{{DEMO}}">Book a demo</a><a class="btn alt" href="{{FLOOR_DEMO}}">Open the demo login</a>`),
 };
@@ -83,13 +83,15 @@ const close = {
 const ld = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Organization', name: 'OrderShed', url: SITE + '/',
   email: T.EMAIL, telephone: T.PHONE,
-  logo: SITE + '/logo.svg', slogan: 'Procurement simplified.',
+  alternateName: ['Order Shed', 'Ordershed'], logo: SITE + '/logo.svg', slogan: 'Procurement simplified.',
   description: 'One supplier for every part on your BOM: custom parts made to drawing in qualified factories across India, and standard parts from authorised sellers, delivered with one invoice in India, the UK, Europe and the US.',
   areaServed: ['IN', 'GB', 'EU', 'US'],
   knowsAbout: ['CNC machining', 'Sheet metal fabrication', 'Castings and forgings', 'Bearings', 'Fasteners', 'Linear motion components', 'Industrial procurement', 'Export from India'],
   address: { '@type': 'PostalAddress', addressLocality: 'Hosur', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
   parentOrganization: { '@type': 'Organization', name: 'NAutomation Labs Private Limited', url: 'https://nautomationlabs.com/' },
 });
+
+const ldSite = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'OrderShed', alternateName: ['Order Shed', 'Ordershed', 'ordershed.com'], url: SITE + '/', publisher: { '@type': 'Organization', name: 'OrderShed' } });
 
 const page = (m, body) => `<!DOCTYPE html>
 <html lang="en">
@@ -113,7 +115,8 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/site.css">${m.path === '/' ? `
-<script type="application/ld+json">${ld}</script>` : ''}
+<script type="application/ld+json">${ld}</script>
+<script type="application/ld+json">${ldSite}</script>` : ''}
 </head>
 <body>
 ${sprite}
