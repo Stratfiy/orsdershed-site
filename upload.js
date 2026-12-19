@@ -80,7 +80,7 @@
     lines.forEach(function(l, i){
       var tr = document.createElement('tr');
       var meta = [l.brand && ('Make: ' + l.brand), l.part_number && ('Part no. ' + l.part_number), l.buyer_ref && ('Your ref ' + l.buyer_ref), l.standard, l.material, l.finish, l.dimensions].filter(Boolean).join(' · ');
-      var extra = [l.spec, l.substitutes === 'allowed' ? 'Equivalent OK' : l.substitutes === 'not allowed' ? 'No substitute' : '', l.notes].filter(Boolean).join(' · ');
+      var extra = [l.substitutes === 'allowed' ? 'Equivalent OK' : l.substitutes === 'not allowed' ? 'No substitute' : '', l.notes].filter(Boolean).join(' · ');
       tr.innerHTML = '<td>' + (i+1) + '</td><td><b>' + esc(l.description) + '</b>' + (meta ? '<span class="meta">' + esc(meta) + '</span>' : '') + (extra ? '<span class="meta">' + esc(extra) + '</span>' : '') +
         '<span class="meta">From ' + esc(l.source) + (l.confidence !== 'high' ? ' · ' + esc(l.confidence) + ' confidence' : '') + '</span>' +
         (l.questions || []).map(function(x){ return '<span class="q">' + esc(x) + '</span>'; }).join('') + '</td>' +
