@@ -12,7 +12,8 @@ export default async function handler(req, res) {
   const jobs = list.map(async f => {
     try {
       const r = await parseFile(await getBytes(f.key), f.name);
-      return { name: f.name, key: f.key, ok: true, notes: r.file_notes, lines: (r.lines || []).map(l => ({ ...l, source: l.source || f.name })) };
+      const cad = /\.(step|stp|iges|igs|dxf|dwg)$/i.test(f.name);
+      return { name: f.name, key: f.key, ok: true, notes: r.file_notes, lines: (r.lines || []).map(l => ({ ...l, source: l.source || f.name, questions: (l.questions || []).filter(q => cad || !/3D model/i.test(q)) })) };
     } catch (e) {
       console.error('parse', f.name, e);
       return { name: f.name, key: f.key, ok: false, notes: 'We could not read this file automatically. It will still be sent to our engineer.', lines: [] };
