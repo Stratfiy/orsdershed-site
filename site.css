@@ -564,3 +564,36 @@ footer{background:#071D40}
 .sv.nv .x-tags{justify-content:center}
 .sv.nv .x-tags span{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}
 .sv.nv .x-tags .soon{color:#C9D6EC}
+
+/* ===== Wise-style pass (20 Dec 2026): our blue, pale blue canvas, white rounded cards, black-weight tight headlines ===== */
+:root{--canvas:#EEF3FA;--tint2:#DCE6F5;--muted:#4A5A70}
+body{font-weight:500;font-size:17px;line-height:1.55;color:var(--deep)}
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:.9;color:var(--deep)}
+h3{line-height:1.05;letter-spacing:-.02em}
+.sv h2{font-size:clamp(42px,6.4vw,84px);line-height:.88}
+.sv-hero h1{font-size:clamp(60px,11vw,140px);line-height:.85;letter-spacing:-.05em}
+.eyebrow{font:700 15px var(--body);letter-spacing:0;text-transform:none}
+.btn{font:700 16px var(--body);border-radius:999px;padding:16px 28px;letter-spacing:0}
+.btn.alt{background:var(--tint2);color:var(--deep);border:2px solid var(--tint2)}
+.btn.alt:hover{background:#C9D8EE;border-color:#C9D8EE}
+.sv.nv .btn.alt{background:rgba(255,255,255,.12);color:#fff;border-color:transparent}
+.sv.wh,body{background:var(--canvas)}
+.seam.nw{background:linear-gradient(var(--deep) 50%,var(--canvas) 50%)}
+.seam.wn{background:linear-gradient(var(--canvas) 50%,var(--deep) 50%)}
+.x-card,.sv-photos a,.sv-wide{border:0;border-radius:24px}
+.x-card{box-shadow:none}
+.sv-float,.sv-photos a,.sv-wide{box-shadow:0 24px 48px -24px rgba(11,42,91,.35)}
+.x-compare>div{border-radius:24px}.x-compare .them{background:#fff}
+.x-bubble{background:var(--canvas);border-radius:18px}
+.x-row.line{border-color:var(--canvas)}
+.x-bar{background:var(--canvas)}
+.x-tags span{border-radius:999px}
+.pill{font-weight:700}
+.phead{padding:96px 0 88px}.phead h1{font-size:clamp(48px,8vw,104px);line-height:.88;letter-spacing:-.045em}
+.sv-close{background:var(--canvas)}
+.fform input:not([type=checkbox]),.fform select,.fform textarea{border-radius:14px;border:2px solid var(--tint2);background:#fff;font-weight:500}
+.fform input:focus,.fform select:focus,.fform textarea:focus{border-color:var(--deep);outline:0}
+@media (max-width:520px){.sv-hero h1{font-size:64px}.sv h2{font-size:44px}}
+.fform label:not(.check),.fform legend{font:700 15px var(--body);letter-spacing:0;text-transform:none;color:var(--deep)}
+@media (max-width:520px){.sv-hero h1{font-size:clamp(44px,13vw,58px)}.phead h1{font-size:clamp(40px,11.5vw,54px)}}
+html,body{overflow-x:clip}
