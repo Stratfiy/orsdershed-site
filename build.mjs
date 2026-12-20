@@ -113,7 +113,7 @@ const page = (m, body) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${m.title}</title>
 <meta name="description" content="${m.description}">
-<meta name="theme-color" content="#07152B">
+<meta name="theme-color" content="#0B2A5B">
 ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${m.path}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OrderShed">
