@@ -788,3 +788,16 @@ section{padding:88px 0}
 .sv-sc>a b{font:900 22px/1.1 var(--display);letter-spacing:-.02em;padding:20px 22px 4px}.sv-sc>a span{padding:0 22px 24px;color:var(--muted);font-size:15.5px}.sv-sc>a img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 section:not(.sv) .sv-two h2{margin-left:0}
 .x-step .n{width:auto!important;min-width:44px;padding:0 14px;white-space:nowrap}
+
+/* Shorter home (20 Dec 2026): 3-step strip, 4 smaller cards */
+.sv-3{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s3}
+.sv-3 li{background:#fff;border-radius:24px;padding:24px;display:grid;gap:8px;counter-increment:s3}
+.sv-3 li::before{content:counter(s3);width:40px;height:40px;border-radius:999px;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:900}
+.sv-3 b{font:900 24px/1 var(--display);letter-spacing:-.02em}.sv-3 span{color:var(--muted)}
+.sv-sc4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sv-sc4>a img{aspect-ratio:16/9}
+.sv-sc4>a b{font-size:19px;padding:16px 18px 4px}.sv-sc4>a span{padding:0 18px 20px;font-size:14.5px}
+@media (min-width:901px){.sv-procs a img{height:230px}}
+.sv-xpl{max-width:460px;justify-self:center;width:100%}
+@media (max-width:900px){.sv-3{grid-template-columns:1fr}.sv-sc4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sv-sc4{grid-template-columns:1fr 1fr;gap:10px}.sv-sc4>a b{font-size:16px;padding:12px 12px 2px}.sv-sc4>a span{display:none}.sv-procs img{aspect-ratio:2/1!important}}
