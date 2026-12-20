@@ -7,18 +7,31 @@
 
 <section class="x-sec"><div class="wrap">
 <div class="x-steps" style="margin-top:0">
-<div class="x-step"><div><span class="n">01 · You</span><h3>Send your request</h3><p>Upload a drawing (STEP, DXF or PDF), paste part numbers, or attach a bill of materials. Tell us the quantity and the date you need it by. If you want an NDA first, we sign one before you share anything.</p></div>
+<div class="x-step" data-stage="Requested"><div><span class="n">01 · You</span><h3>Send your request</h3><p>Upload a drawing (STEP, DXF or PDF), paste part numbers, or attach a bill of materials. Tell us the quantity and the date you need it by. If you want an NDA first, we sign one before you share anything.</p></div>
 <div class="x-card"><div class="x-row line"><span>Drawings</span><b>STEP, IGES, DXF, PDF</b></div><div class="x-row line"><span>Lists</span><b>Excel, CSV, part numbers</b></div><div class="x-row"><span>Smallest order</span><b>One part</b></div></div></div>
-<div class="x-step flip"><div><span class="n">02 · Us</span><h3>An engineer checks it</h3><p>We read the drawing for anything that adds cost or risk, such as tight tolerances, hard-to-get material or finishes. If a small change saves money, we tell you before we price it.</p></div>
+<div class="x-step flip" data-stage="Checked"><div><span class="n">02 · Us</span><h3>An engineer checks it</h3><p>We read the drawing for anything that adds cost or risk, such as tight tolerances, hard-to-get material or finishes. If a small change saves money, we tell you before we price it.</p></div>
 <div class="x-card"><div class="x-bubble dark">Note on the housing: the 0.01 flatness on face B is tighter than the fit needs. At 0.02 the price drops by about 12%. Your call.</div></div></div>
-<div class="x-step"><div><span class="n">03 · You</span><h3>Get one price, approve once</h3><p>You get one quote covering every line, freight, duty and paperwork. Approve it, pay the advance, and the order starts.</p></div>
+<div class="x-step" data-stage="Approved"><div><span class="n">03 · You</span><h3>Get one price, approve once</h3><p>You get one quote covering every line, freight, duty and paperwork. Approve it, pay the advance, and the order starts.</p></div>
 <div class="x-card"><div class="x-row line"><span>Delivered price</span><b>All lines included</b></div><div class="x-row line"><span>Payment</span><b>Advance, balance on dispatch</b></div><div class="x-row"><span>If a part is wrong</span><b>Report it within 30 days</b></div></div></div>
-<div class="x-step flip"><div><span class="n">04 · Us</span><h3>We make and source the parts</h3><p>Custom parts go to a partner shop matched to the process, material and size. Catalogue parts are bought from authorised sellers. You follow progress online.</p></div>
+<div class="x-step flip" data-stage="Making"><div><span class="n">04 · Us</span><h3>We make and source the parts</h3><p>Custom parts go to a partner shop matched to the process, material and size. Catalogue parts are bought from authorised sellers. You follow progress online.</p></div>
 <div class="x-card"><div class="x-row"><span>Housings in machining</span><span>62%</span></div><div class="x-bar"><i></i></div><div class="x-row"><span>Bearings and fasteners</span><span class="pill g">In our store</span></div></div></div>
-<div class="x-step"><div><span class="n">05 · Us</span><h3>We inspect every custom order</h3><p>Parts are measured against your drawing before dispatch: sampled from every batch on the standard tier, critical features on every part on the precision tier. <a href="/quality-compliance/">See the tiers</a>. Parts that fail are remade at our cost, not shipped.</p></div>
+<div class="x-step" data-stage="Inspected"><div><span class="n">05 · Us</span><h3>We inspect every custom order</h3><p>Parts are measured against your drawing before dispatch: sampled from every batch on the standard tier, critical features on every part on the precision tier. <a href="/quality-compliance/">See the tiers</a>. Parts that fail are remade at our cost, not shipped.</p></div>
 <div class="x-card"><div class="x-row line"><span>Bore Ø 47 H7</span><span class="pill g">Pass</span></div><div class="x-row line"><span>Thread M6 × 1</span><span class="pill g">Pass</span></div><div class="x-row"><span>Report</span><span>Sent with the parts</span></div></div></div>
-<div class="x-step flip"><div><span class="n">06 · Us</span><h3>We deliver to your dock</h3><p>Packed for the journey and labelled by line. Abroad, we handle the export papers, freight and customs. You get one invoice.</p></div>
+<div class="x-step flip" data-stage="Delivered"><div><span class="n">06 · Us</span><h3>We deliver to your dock</h3><p>Packed for the journey and labelled by line. Abroad, we handle the export papers, freight and customs. You get one invoice.</p></div>
 <div class="x-card"><div class="x-row"><span>Order OS-2041</span><span class="pill g">Delivered</span></div><div class="x-row" style="color:var(--muted)"><span>Invoice · inspection report · certificates · packing list</span></div></div></div>
+</div>
+</div></section>
+
+<section class="sv nv sv-label-sec" data-stage="Delivered"><div class="wrap sv-two">
+<div class="rv"><div class="eyebrow">At your dock</div><h2>Scan the label. Know the box.</h2>
+<p class="sv-p">Every carton carries a label with a barcode. Your stores team scans it and sees the order, what is inside and the inspection report for those parts.</p>
+<ul class="sv-ticks light"><li>Matched to your PO line by line</li><li>Report and certificates linked to the carton</li><li>One invoice for the whole order</li></ul></div>
+<div class="sv-label rv" aria-label="Sample carton label">
+<div class="sv-label-hd"><img src="/logo.svg" alt="OrderShed" width="120" height="28"><span>Carton 1 of 3</span></div>
+<div class="sv-label-to"><small>Ship to</small><b>Your company · Goods inward</b></div>
+<div class="sv-label-grid"><div><small>Order</small><b>OS-2041</b></div><div><small>Your PO</small><b>PO-88213</b></div><div><small>Contents</small><b>Housing AL 6061-T6 × 40</b></div><div><small>Inspection</small><b>Passed · IR-2041-1</b></div></div>
+<img class="sv-bc" src="/media/barcode-os-2041.svg" alt="Barcode for carton OS-2041-C01" width="488" height="120">
+<div class="sv-label-ft"><span>OS-2041-C01</span><span>Sample label</span></div>
 </div>
 </div></section>
 
@@ -32,3 +45,5 @@
 <details><summary>Can I order standard parts only?</summary><p>Yes, though most buyers add them to an order with custom parts so everything arrives together. See the <a href="/catalogue/">catalogue</a>.</p></details>
 </div>
 </div></section>
+
+<div class="sv-progress" aria-hidden="true"><i></i><b>Order OS-2041</b><span data-progress-stage>Requested</span><em data-progress-pct>0%</em></div>

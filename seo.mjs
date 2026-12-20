@@ -29,9 +29,9 @@ export const processes = {
 };
 
 export const cities = {
-  hosur: { name: 'Hosur', state: 'Tamil Nadu', near: 'the SIPCOT industrial areas', note: 'Hosur is one of the clusters our partner shops work in, so parts made and delivered here travel the shortest distance.', buyers: 'automotive, two-wheeler and electrical equipment makers' },
-  chennai: { name: 'Chennai', state: 'Tamil Nadu', near: 'Ambattur, Guindy, Sriperumbudur and Oragadam', note: 'Chennai buyers usually get parts by road from our partner shops in Hosur and Tamil Nadu.', buyers: 'automotive, electronics and heavy engineering companies' },
-  bengaluru: { name: 'Bengaluru', state: 'Karnataka', near: 'Peenya, Bommasandra and Whitefield', note: 'Peenya is one of the clusters our partner shops work in, so most Bengaluru orders are made close by.', buyers: 'aerospace, electronics, machine-building and hardware start-ups' },
+  hosur: { name: 'Hosur', state: 'Tamil Nadu', near: 'the SIPCOT industrial areas', note: 'Parts for Hosur buyers are made in vetted partner shops and delivered by road, checked before they leave.', buyers: 'automotive, two-wheeler and electrical equipment makers' },
+  chennai: { name: 'Chennai', state: 'Tamil Nadu', near: 'Ambattur, Guindy, Sriperumbudur and Oragadam', note: 'Chennai buyers usually get parts by road from our vetted partner shops, checked before they leave.', buyers: 'automotive, electronics and heavy engineering companies' },
+  bengaluru: { name: 'Bengaluru', state: 'Karnataka', near: 'Peenya, Bommasandra and Whitefield', note: 'Bengaluru orders are made in vetted partner shops and delivered by road, checked before they leave.', buyers: 'aerospace, electronics, machine-building and hardware start-ups' },
   pune: { name: 'Pune', state: 'Maharashtra', near: 'Chakan, Bhosari, Ranjangaon and Talegaon', note: 'Pune buyers get parts from our partner shops across India, delivered by road with GST paperwork done.', buyers: 'automotive, machine-tool and industrial equipment makers' },
   coimbatore: { name: 'Coimbatore', state: 'Tamil Nadu', near: 'SIDCO, Ganapathy and Kurichi', note: 'Coimbatore buyers get parts from our partner shops in Tamil Nadu and Karnataka.', buyers: 'pump, motor, textile machinery and foundry customers' },
 };

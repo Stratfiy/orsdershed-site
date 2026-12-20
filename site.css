@@ -783,3 +783,8 @@ section{padding:88px 0}
 @media (prefers-reduced-motion:reduce){.sv-xpl{--e:1!important}.xp,.tilt,.sv-procs a{transition:none!important;transform:none!important}}
 @media (max-width:560px){.sv-ba{aspect-ratio:1/1}.sv-ba-draw svg{width:88%}}
 @media (min-width:901px){.sv-procs a b{white-space:normal;font-size:19px;line-height:1.1}.sv-procs a:hover b,.sv-procs a:focus-visible b,.sv-procs:not(:hover):not(:focus-within) a:first-child b{font-size:24px}}
+
+.sv-sc>a{background:#fff;border-radius:24px;overflow:hidden;display:grid;align-content:start;text-decoration:none;color:inherit;transition:transform .2s}.sv-sc>a:hover{transform:translateY(-3px)}
+.sv-sc>a b{font:900 22px/1.1 var(--display);letter-spacing:-.02em;padding:20px 22px 4px}.sv-sc>a span{padding:0 22px 24px;color:var(--muted);font-size:15.5px}.sv-sc>a img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+section:not(.sv) .sv-two h2{margin-left:0}
+.x-step .n{width:auto!important;min-width:44px;padding:0 14px;white-space:nowrap}
