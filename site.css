@@ -622,3 +622,80 @@ footer .base a{color:#0B2A5B}
 .phead{background:linear-gradient(rgba(11,42,91,.84),rgba(11,42,91,.92)),url(/media/made.jpg) center/cover no-repeat,var(--deep)}
 .sv.nv.sv-hero{background:linear-gradient(rgba(11,42,91,.74),rgba(11,42,91,.86)),url(/media/cta.jpg) center 40%/cover no-repeat,#0B2A5B}
 main .phead,.phead{background:linear-gradient(rgba(11,42,91,.80),rgba(11,42,91,.90)),url(/media/made.jpg) center/cover no-repeat,#0B2A5B!important}
+
+/* ===== Home v7 (20 Dec 2026): trust strip, process cards, comparison, shop network, carton label, supply chain, AI, scroll motion ===== */
+.sv-trust-wrap{padding:40px 0 8px}
+.sv-trust{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sv-trust li{background:#fff;border-radius:18px;padding:16px 18px;display:grid;gap:2px}
+.sv-trust b{font-weight:800;font-size:15px;color:var(--deep)}.sv-trust span{font-size:13.5px;color:var(--muted)}
+.sv-procs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sv-procs a{position:relative}
+.sv-procs .sv-soon em{position:absolute;top:14px;left:14px;font-style:normal;font-size:12.5px;font-weight:800;background:#fff;color:var(--deep);border-radius:999px;padding:6px 12px}
+.sv-procs .sv-soon img{filter:saturate(.75)}
+.sv-vs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.sv-vs>div{background:#fff;border-radius:24px;padding:26px 24px;display:grid;gap:10px;align-content:start}
+.sv-vs b{font:900 24px/1.05 var(--display);letter-spacing:-.02em}
+.sv-vs q{display:block;font-size:15.5px;color:var(--muted);font-style:italic;margin:4px 0 8px;quotes:"\201C" "\201D"}
+.sv-vs span{font-size:15px;padding-left:22px;position:relative}
+.sv-vs span::before{content:"–";position:absolute;left:4px;color:var(--muted)}
+.sv-vs .sv-vs-us{background:var(--deep);color:#fff}
+.sv-vs .sv-vs-us b{color:#fff}.sv-vs .sv-vs-us q{color:#C9D6EC}
+.sv-vs .sv-vs-us span::before{content:"✓";color:#BFD3F2;left:0}
+.sv-net{padding-top:24px}
+.sv-netimg{margin:0;border-radius:28px;overflow:hidden;box-shadow:0 24px 48px -24px rgba(11,42,91,.35)}
+.sv-netimg img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.sv-ticks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.sv-ticks li{position:relative;padding-left:32px;font-size:16.5px;color:var(--muted)}
+.sv-ticks li b{color:var(--deep)}
+.sv-ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:999px;background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.sv-ticks.light li{color:#C9D6EC}.sv-ticks.light li::before{background-color:rgba(255,255,255,.16)}
+.sv-label{background:#fff;color:var(--deep);border-radius:24px;padding:24px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5);display:grid;gap:16px;max-width:460px;justify-self:center;width:100%}
+.sv-label-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed var(--tint2);padding-bottom:14px}
+.sv-label-hd img{height:26px;width:auto}.sv-label-hd span{font-weight:800}
+.sv-label small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.sv-label b{font-weight:800;font-size:15.5px}
+.sv-label-to b{font-size:19px}
+.sv-label-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.sv-bc{display:block;width:100%;height:84px}
+.sv-label-ft{display:flex;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.sv-sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.sv-sc>div{background:#fff;border-radius:24px;overflow:hidden;display:grid;align-content:start}
+.sv-sc img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.sv-sc b{font:900 22px/1.1 var(--display);letter-spacing:-.02em;padding:20px 22px 4px}
+.sv-sc span{padding:0 22px 24px;color:var(--muted);font-size:15.5px}
+.sv-ai{max-width:460px;justify-self:center;width:100%;color:var(--deep);display:grid;gap:12px;font-size:15px}
+.x-nums-light .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.x-nums-light .grid>div{background:#fff;border-radius:24px;padding:26px 24px}
+.x-nums-light .grid b{display:block;font:900 clamp(40px,4.6vw,64px)/1 var(--display);letter-spacing:-.04em;color:var(--deep)}
+.x-nums-light .grid span{display:block;margin-top:10px;color:var(--muted)}
+.x-nums-light .fn{font-size:13.5px;color:var(--muted);margin-top:28px;max-width:900px}
+
+/* scroll motion: gentle fade-up, off when the visitor asks for less motion */
+.rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(24px)}
+@media (prefers-reduced-motion:reduce){.rv,.rv.pre{opacity:1;transform:none;transition:none}}
+
+/* order progress bar that fills as you scroll */
+.sv-progress{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:40;width:min(560px,calc(100% - 24px));background:#fff;color:var(--deep);border-radius:999px;box-shadow:0 14px 36px -12px rgba(11,42,91,.45);display:flex;align-items:center;gap:12px;padding:12px 20px;font-size:14px;overflow:hidden;transition:transform .4s ease}
+.sv-progress.on{transform:translate(-50%,0)}
+.sv-progress i{position:absolute;left:0;top:0;height:3px;width:var(--p,0%);background:var(--deep);transition:width .15s linear}
+.sv-progress b{font-weight:800}.sv-progress span{flex:1;color:var(--muted);font-weight:600}.sv-progress em{font-style:normal;font-weight:800}
+@media (prefers-reduced-motion:reduce){.sv-progress{transition:none}}
+
+@media (max-width:900px){
+.sv-trust{grid-template-columns:1fr 1fr}.sv-trust li:last-child{grid-column:1/-1}
+.sv-procs{grid-template-columns:1fr 1fr}.sv-procs a:last-child{grid-column:auto}.sv-procs a:last-child img{aspect-ratio:4/3}
+.sv-vs{grid-template-columns:1fr 1fr}
+.sv-sc{grid-template-columns:1fr}
+.x-nums-light .grid{grid-template-columns:1fr 1fr;gap:12px}
+}
+@media (max-width:560px){
+.sv-vs{grid-template-columns:1fr}
+.sv-procs{grid-template-columns:1fr}
+.sv-procs img{aspect-ratio:16/9!important}
+.sv-label{padding:18px}
+.sv-progress{bottom:10px;padding:10px 16px;font-size:13px}
+}
+.sv-progress{visibility:hidden;opacity:0}
+.sv-progress.on{visibility:visible;opacity:1}
+@media (max-width:560px){.x-nums-light .grid b{font-size:36px}.x-nums-light .grid>div{padding:20px 18px}}
