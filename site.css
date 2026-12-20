@@ -480,3 +480,16 @@ footer h4{font:600 13px var(--body);letter-spacing:.06em;color:#8FA9C6}
 #tbl input,#tbl select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid #C9D5E4;border-radius:8px;max-width:110px}
 #tbl .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1}
 .busy{opacity:.6;pointer-events:none}
+
+/* catalogue live prices */
+.pq{margin:22px 0 14px}.pq input{width:100%;max-width:520px;padding:12px 14px;border:1px solid var(--line,#cfd8e3);border-radius:10px;font:inherit}
+.ptab{overflow-x:auto}.ptab table{width:100%;border-collapse:collapse}.ptab th,.ptab td{padding:10px 8px;border-bottom:1px solid var(--line,#e3e8ef);text-align:left;vertical-align:top}
+.ptab .n{text-align:right;white-space:nowrap}.ptab small{color:var(--muted,#5b6b80)}.ptab td:last-child{text-align:right}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* guides */
+.gtab{overflow-x:auto;margin-top:18px;border:1px solid var(--rule);border-radius:4px;background:var(--card)}
+.gtab table{width:100%;border-collapse:collapse;font-size:15.5px}.gtab th,.gtab td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.gtab th{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--tint)}
+.gtab tbody tr:last-child td{border-bottom:0}
+@media print{.util,header.top,footer,.imgband,.noprint,form,.x-sec.sand{display:none!important}.phead{padding:0 0 12px}.gtab{border:0}}

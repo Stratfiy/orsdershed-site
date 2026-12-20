@@ -4,6 +4,7 @@
 import { readFileSync as R, writeFileSync as W, mkdirSync as M, readdirSync as D, copyFileSync as C, existsSync as E, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { seoPages } from './seo.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'dist');
@@ -133,7 +134,7 @@ ${close[m.close ?? 'buyer']}
 </main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo-on-dark.svg" alt="" width="174" height="40"></a><p class="about">One place for every part your product needs: custom parts made to drawing in qualified factories across India, catalogue parts from authorised sellers, delivered to your dock.</p></div>
-<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/industries/">Industries</a></li><li><a href="/resources/">Resources</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/factories-as-a-service/">Factories as a service</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
+<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/industries/">Industries</a></li><li><a href="/resources/">Resources</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/factories-as-a-service/">Factories as a service</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
 <div><h4>Machine shops</h4><ul><li><a href="/floor/">${T.FLOOR}</a></li><li><a href="/for-manufacturers/">Make parts for OrderShed</a></li><li><a href="${T.FLOOR_APPLY}">Apply to join</a></li><li><a href="${T.FLOOR_LOGIN}">Sign in to Floor</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about/">Our story and roadmap</a></li><li><a href="/contact/">Contact</a></li><li><a href="${T.CAREERS}">Careers</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
 </div>
@@ -161,6 +162,13 @@ for (const f of D(join(here, 'pages')).filter(f => f.endsWith('.html')).sort()) 
   M(dir, { recursive: true });
   W(join(dir, 'index.html'), html);
   if (!m.noindex) made.push(m.path);
+}
+for (const { m, body } of seoPages()) {
+  const dir = join(out, m.path);
+  if (E(join(dir, 'index.html'))) throw new Error('Search page clashes with a page: ' + m.path);
+  M(dir, { recursive: true });
+  W(join(dir, 'index.html'), fill(page(m, body)));
+  made.push(m.path);
 }
 for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {

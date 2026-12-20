@@ -56,6 +56,35 @@
   });
   var API = '/api/floor/';
   var MAX = 4 * 1024 * 1024;
+
+  // ---- catalogue: live prices from Floor; the section stays hidden if Floor does not answer -----
+  var pbox = document.querySelector('[data-prices]');
+  if (pbox){
+    var pin = pbox.querySelector('#pq'), pbody = pbox.querySelector('tbody'), pnone = pbox.querySelector('.pnone'), ptimer;
+    var inr = function(v){ return '\u20B9' + Number(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var cell = function(tr, text, cls){ var td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; };
+    var loadPrices = function(q, first){
+      fetch(API + 'prices/?q=' + encodeURIComponent(q || ''))
+        .then(function(r){ return r.ok ? r.json() : { ok: false }; })
+        .then(function(res){
+          if (!res || !res.ok) return;
+          if (first && !res.items.length) return;
+          pbox.hidden = false;
+          pbody.textContent = '';
+          res.items.forEach(function(it){
+            var tr = document.createElement('tr');
+            var td = cell(tr, it.name); var sm = document.createElement('small'); sm.textContent = [it.code, it.hsn && 'HSN ' + it.hsn].filter(Boolean).join(' \u00B7 '); td.appendChild(document.createElement('br')); td.appendChild(sm);
+            cell(tr, inr(it.price) + (it.gst ? ' + ' + it.gst + '% GST' : ''), 'n');
+            cell(tr, it.stock === null ? 'On order' : it.stock > 0 ? it.stock.toLocaleString('en-IN') + ' \u00B7 ships in ' + it.ships_in + 'd' : 'Made on order', 'n');
+            var a = document.createElement('a'); a.href = it.url; a.className = 'btn sm'; a.textContent = 'Buy'; a.rel = 'noopener'; cell(tr, '').appendChild(a);
+            pbody.appendChild(tr);
+          });
+          pnone.hidden = res.items.length > 0;
+        }).catch(function(){});
+    };
+    loadPrices('', true);
+    pin.addEventListener('input', function(){ clearTimeout(ptimer); ptimer = setTimeout(function(){ loadPrices(pin.value); }, 300); });
+  }
   var portal = /[?&]for=buyer-portal\b/.test(location.search) && document.querySelector('form[data-floor="lead"] [name="kind"][value="quote"]');
   if (portal){
     document.body.classList.add('portal');
