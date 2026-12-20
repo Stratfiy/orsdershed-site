@@ -244,6 +244,9 @@
 // Home: sections below the fold fade up as they arrive; a small order bar fills as you scroll.
 (function(){
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.querySelector('.sv-hero')) {
+    [].slice.call(document.querySelectorAll('main section:not(.phead) > .wrap > *, main .rows > .row, main .seq > li, main .x-faq > details')).forEach(function(el){ el.classList.add('rv'); });
+  }
   var items = [].slice.call(document.querySelectorAll('.rv'));
   if (items.length && 'IntersectionObserver' in window && !calm) {
     var h = window.innerHeight;
@@ -277,4 +280,30 @@
   }
   window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }, {passive: true});
   update();
+})();
+
+// Effects: exploded view opens with scroll, drawing-to-part slider, gentle tilt on desktop.
+(function(){
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var xpl = document.querySelector('.sv-xpl');
+  if (xpl && !calm) {
+    var t = false;
+    var run = function(){ t = false; var r = xpl.getBoundingClientRect(), h = window.innerHeight;
+      var e = Math.max(0, Math.min(1, (h - r.top) / (h * 0.9) - 0.15)); xpl.style.setProperty('--e', e.toFixed(3)); };
+    window.addEventListener('scroll', function(){ if (!t) { t = true; requestAnimationFrame(run); } }, {passive: true}); run();
+  } else if (xpl) { xpl.style.setProperty('--e', 1); }
+  [].forEach.call(document.querySelectorAll('.sv-ba'), function(ba){
+    var input = ba.querySelector('input');
+    var set = function(){ ba.style.setProperty('--x', input.value + '%'); };
+    input.addEventListener('input', set); set();
+  });
+  if (!calm && window.matchMedia('(pointer: fine)').matches) {
+    [].forEach.call(document.querySelectorAll('.sv-label, .x-order'), function(el){
+      el.classList.add('tilt');
+      el.addEventListener('pointermove', function(ev){ var r = el.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+        el.style.transform = 'perspective(900px) rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)'; });
+      el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+    });
+  }
 })();

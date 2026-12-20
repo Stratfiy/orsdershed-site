@@ -35,8 +35,8 @@ const T = {
   PHONE_HREF: '+917338871878',
 };
 
-const nav = [['/capabilities/', 'What we make', 'capabilities'], ['/catalogue/', 'Catalogue', 'catalogue'], ['/how-it-works/', 'How it works', 'how'], ['/import-export/', 'Import and export', 'trade'], ['/quality-compliance/', 'Quality', 'quality'], ['/about/', 'About', 'about']];
-const menu = [...nav, ['/floor/', 'OrderShed Floor', 'floor'], ['/for-manufacturers/', 'For suppliers', 'shops'], ['/contact/', 'Contact', 'contact']];
+const nav = [['/capabilities/', 'What we make', 'capabilities'], ['/catalogue/', 'Catalogue', 'catalogue'], ['/supply-chain/', 'Supply chain', 'supply'], ['/how-it-works/', 'How it works', 'how'], ['/quality-compliance/', 'Quality', 'quality'], ['/for-manufacturers/', 'For suppliers', 'shops']];
+const menu = [...nav, ['/shop-network/', 'Our shop network', 'network'], ['/import-export/', 'Import and export', 'trade'], ['/floor/', 'OrderShed Floor', 'floor'], ['/about/', 'About', 'about'], ['/contact/', 'Contact', 'contact']];
 const links = (list, cur) => list.map(([h, t, k]) => `<a href="${h}"${k && k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
 // ---- footage slots -----------------------------------------------------------------------
@@ -79,9 +79,9 @@ const band = (eyebrow, h2, p, buttons) => `<section class="imgband cta">
 const close = {
   none: '',
   home: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Tell us what you need.</h2><div class="ctas"><a class="btn" href="{{QUOTE}}">Send a requirement</a></div></div></section>`,
-  buyer: band('Start here', 'Send a drawing. Get parts delivered.', '', `<a class="btn" href="{{QUOTE}}">Upload a drawing</a><a class="btn alt" href="/contact/">Talk to us</a>`),
-  shop: band('For suppliers', 'Sell on OrderShed.', 'Distributors list their catalogue. Manufacturers quote jobs.', `<a class="btn" href="{{SUPPLIER_JOIN}}">Sign up free</a><a class="btn alt" href="{{CAL}}">Book a call</a>`),
-  floor: band('See it running', 'See Floor running a real shop.', '', `<a class="btn" href="{{DEMO}}">Book a demo</a><a class="btn alt" href="{{FLOOR_DEMO}}">Open the demo login</a>`),
+  buyer: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Tell us what you need.</h2><p class="sv-p">Start with one part. We reply with one price, delivered to your dock.</p><div class="ctas"><a class="btn" href="{{QUOTE}}">Send a requirement</a><a class="btn alt" href="/contact/">Talk to us</a></div></div></section>`,
+  shop: `<section class="sv nv sv-close"><div class="wrap sv-c"><div class="eyebrow">For suppliers</div><h2>Sell on OrderShed.</h2><p class="sv-p">Distributors list their catalogue. Manufacturers quote jobs.</p><div class="ctas"><a class="btn" href="{{SUPPLIER_JOIN}}">Sign up free</a><a class="btn alt" href="{{CAL}}">Book a call</a></div></div></section>`,
+  floor: `<section class="sv nv sv-close"><div class="wrap sv-c"><div class="eyebrow">See it running</div><h2>See Floor running a real shop.</h2><div class="ctas"><a class="btn" href="{{DEMO}}">Book a demo</a><a class="btn alt" href="{{FLOOR_DEMO}}">Open the demo login</a></div></div></section>`,
 };
 
 const ld = JSON.stringify({
@@ -97,6 +97,15 @@ const ld = JSON.stringify({
 
 const ldSite = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'OrderShed', alternateName: ['Order Shed', 'Ordershed', 'ordershed.com'], url: SITE + '/', publisher: { '@type': 'Organization', name: 'OrderShed' } });
 
+const photoFor = {
+  '/capabilities/': 'shop-floor.jpg', '/catalogue/': 'sourced.jpg', '/how-it-works/': 'made.jpg', '/quality-compliance/': 'made.jpg',
+  '/import-export/': 'port.jpg', '/industries/': 'shop-floor.jpg', '/materials/': 'sheet-metal.jpg', '/for-manufacturers/': 'shop-floor.jpg',
+  '/floor/': 'shop-floor.jpg', '/about/': 'cta.jpg', '/documents/': 'delivered.jpg', '/factories-as-a-service/': 'shop-floor.jpg',
+  '/supply-chain/': 'warehouse.jpg', '/supply-chain/procurement/': 'delivered.jpg', '/supply-chain/quality-traceability/': 'made.jpg',
+  '/supply-chain/stock-and-kits/': 'warehouse.jpg', '/shop-network/': 'shop-floor.jpg', '/capabilities/injection-moulding/': 'moulding.jpg',
+  '/capabilities/3d-printing/': 'printing.jpg', '/ai-quoting/': 'made.jpg', '/upload/': 'made.jpg', '/quote/': 'cta.jpg',
+};
+const withPhoto = (m, body) => body.replace('<section class="phead', `<section style="--ph:url(/media/${m.photo || photoFor[m.path] || 'cta.jpg'})" class="phead`);
 const page = (m, body) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -132,12 +141,12 @@ ${sprite}
 <details class="menu"><summary>Menu</summary><div>${links(menu, m.nav)}<a href="${T.QUOTE}">Get a quote</a></div></details>
 </div></header>
 <main id="top">
-${body}
+${withPhoto(m, body)}
 ${close[m.close ?? 'buyer']}
 </main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a><p class="about">One place for every part your product needs: custom parts made to drawing in qualified factories across India, catalogue parts from authorised sellers, delivered to your dock.</p></div>
-<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/industries/">Industries</a></li><li><a href="/resources/">Resources</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/factories-as-a-service/">Factories as a service</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
+<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/supply-chain/">Supply chain</a></li><li><a href="/shop-network/">Our shop network</a></li><li><a href="/capabilities/injection-moulding/">Injection moulding</a></li><li><a href="/capabilities/3d-printing/">3D printing</a></li><li><a href="/ai-quoting/">AI-read quotes</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/industries/">Industries</a></li><li><a href="/resources/">Resources</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/factories-as-a-service/">Factories as a service</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
 <div><h4>Suppliers</h4><ul><li><a href="/for-manufacturers/">Sell on OrderShed</a></li><li><a href="${T.SUPPLIER_JOIN}">Sign up</a></li><li><a href="${T.SUPPLIER_JOBS}">Jobs to quote</a></li><li><a href="/floor/">${T.FLOOR}</a></li><li><a href="${T.FLOOR_LOGIN}">Sign in to Floor</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about/">Our story and roadmap</a></li><li><a href="/contact/">Contact</a></li><li><a href="${T.CAREERS}">Careers</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
 </div>
