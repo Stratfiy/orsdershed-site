@@ -43,7 +43,7 @@
       "permanent": false
     },
     {
-      "source": "/capabilities/:path(.+)",
+      "source": "/capabilities/:path((?!3d-printing|injection-moulding).+)",
       "destination": "/capabilities/",
       "permanent": false
     },
