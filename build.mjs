@@ -78,7 +78,7 @@ const band = (eyebrow, h2, p, buttons) => `<section class="imgband cta">
 </section>`;
 const close = {
   none: '',
-  home: band('Start here', 'Have a part in mind?', 'Send the drawing. We will take it from there.', `<a class="btn" href="{{QUOTE}}">Get a quote</a><a class="btn alt" href="/for-manufacturers/">I run a machine shop</a>`),
+  home: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Tell us what you need.</h2><div class="ctas"><a class="btn" href="{{QUOTE}}">Send a requirement</a></div></div></section>`,
   buyer: band('Start here', 'Send a drawing. Get parts delivered.', '', `<a class="btn" href="{{QUOTE}}">Upload a drawing</a><a class="btn alt" href="/contact/">Talk to us</a>`),
   shop: band('For suppliers', 'Sell on OrderShed.', 'Distributors list their catalogue. Manufacturers quote jobs.', `<a class="btn" href="{{SUPPLIER_JOIN}}">Sign up free</a><a class="btn alt" href="{{CAL}}">Book a call</a>`),
   floor: band('See it running', 'See Floor running a real shop.', '', `<a class="btn" href="{{DEMO}}">Book a demo</a><a class="btn alt" href="{{FLOOR_DEMO}}">Open the demo login</a>`),
@@ -117,7 +117,7 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/site.css">${m.path === '/' ? `
 <script type="application/ld+json">${ld}</script>
 <script type="application/ld+json">${ldSite}</script>` : ''}
