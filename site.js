@@ -96,6 +96,8 @@
     try { var r = new URL(document.referrer); if (r.host === location.host && r.pathname !== location.pathname) return ' (from ' + r.pathname + ')'; } catch (e) {}
     return '';
   }
+  var sellType = document.querySelector('form[data-floor="seller"] [name="type"]'), wanted = /[?&]type=(manufacturer|distributor)\b/.exec(location.search);
+  if (sellType && wanted) sellType.value = wanted[1];
   Array.prototype.forEach.call(document.querySelectorAll('form[data-floor]'), function(form){
     var msg = form.querySelector('.fmsg'), btn = form.querySelector('button[type="submit"]');
     form.addEventListener('submit', function(e){
@@ -139,6 +141,14 @@
               done.lastChild.textContent = (res.when ? res.when + '. ' : '') + 'A confirmation is on its way to your email.';
               form.replaceWith(done); done.focus();
               if (window.va) window.va('event', { name: 'form_sent', data: { form: 'booking' } });
+              return;
+            }
+            if (form.getAttribute('data-floor') === 'seller'){
+              done.innerHTML = '<h3></h3><p></p>';
+              done.firstChild.textContent = res.already ? 'We already have your details' : 'You are signed up';
+              done.lastChild.textContent = 'We will check your company and write to you at the email you gave. Enquiries in your categories come to the same address.';
+              form.replaceWith(done); done.focus();
+              if (window.va) window.va('event', { name: 'form_sent', data: { form: 'seller' } });
               return;
             }
             done.innerHTML = '<h3></h3><p></p>';

@@ -19,8 +19,8 @@ const T = {
   // Same form; ?for=buyer-portal files the enquiry under the tag "Buyer portal".
   PORTAL_ACCESS: '/quote/?for=buyer-portal',
   FLOOR_APPLY: '/apply/',
-  // Suppliers sign up themselves on the company's Floor and are logged in at once.
-  SUPPLIER_JOIN: 'https://nautomationlabs.floor.ordershed.com/suppliers/join',
+  // Suppliers sign up on this site (/sell/); the form posts to Floor. They do not see Floor yet.
+  SUPPLIER_JOIN: '/sell/',
   SUPPLIER_JOBS: 'https://nautomationlabs.floor.ordershed.com/jobs-for-suppliers',
   SUPPLIER_LOGIN: 'https://nautomationlabs.floor.ordershed.com/web/login',
   BUYER_JOIN: 'https://nautomationlabs.floor.ordershed.com/buyers/join',
