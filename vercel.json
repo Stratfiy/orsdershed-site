@@ -38,7 +38,7 @@
       "permanent": false
     },
     {
-      "source": "/industries/:path(.+)",
+      "source": "/industries/:path((?!packaging-machinery-spares|food-processing-machinery-spares).+)",
       "destination": "/industries/",
       "permanent": false
     },
