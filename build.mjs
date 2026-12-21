@@ -11,6 +11,7 @@ const out = join(here, 'dist');
 
 // ---- addresses and names used across the site: change them here only -------------------
 const SITE = 'https://www.ordershed.com';
+export const INDEXNOW_KEY = 'd292135e1343cc3e3886485add26ab1b';
 // Forms live on this site and post to the company's own OrderShed Floor through /api/floor/
 // (a rewrite in vercel.json). Quote requests and shop applications become enquiries in Floor;
 // job applications become applicants in Floor's Recruitment.
@@ -95,7 +96,8 @@ const ld = JSON.stringify({
   areaServed: ['IN', 'GB', 'EU', 'US'],
   knowsAbout: ['CNC machining', 'Sheet metal fabrication', 'Castings and forgings', 'Bearings', 'Fasteners', 'Linear motion components', 'Industrial procurement', 'Export from India'],
   address: { '@type': 'PostalAddress', addressLocality: 'Hosur', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
-  parentOrganization: { '@type': 'Organization', name: 'NAutomation Labs Private Limited', url: 'https://nautomationlabs.com/' },
+  sameAs: ['https://www.linkedin.com/showcase/ordershed/'],
+  parentOrganization: { '@type': 'Organization', name: 'NAutomation Labs Private Limited', url: 'https://nautomationlabs.com/', sameAs: ['https://www.linkedin.com/company/nautomationlabs/'] },
 });
 
 const ldSite = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'OrderShed', alternateName: ['Order Shed', 'Ordershed', 'ordershed.com'], url: SITE + '/', publisher: { '@type': 'Organization', name: 'OrderShed' } });
@@ -132,7 +134,8 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/site.css">${m.path === '/' ? `
 <script type="application/ld+json">${ld}</script>
-<script type="application/ld+json">${ldSite}</script>` : ''}
+<script type="application/ld+json">${ldSite}</script>` : ''}${(m.ld || []).map(o => `
+<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('')}
 </head>
 <body>
 ${sprite}
@@ -192,5 +195,8 @@ if (E(join(here, 'media'))) {
 }
 made.sort((a, b) => a.length - b.length || a.localeCompare(b));
 W(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${made.map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-W(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+const aiBots = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
+W(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\n# Search and AI answer engines are welcome to read and cite this site.\n${aiBots.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nSitemap: ${SITE}/sitemap.xml\n`);
+// IndexNow: lets Bing and other engines pick up new pages as soon as they are published (tools/indexnow.mjs).
+W(join(out, INDEXNOW_KEY + '.txt'), INDEXNOW_KEY);
 console.log(`Built ${made.length} pages + 404 into dist/`);

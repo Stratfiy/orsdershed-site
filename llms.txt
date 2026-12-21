@@ -15,6 +15,13 @@
 - [FAQ](https://www.ordershed.com/faq/): minimums, quotes, inspection, NDA, payment, defects, exports, duty
 - [Get a quote](https://www.ordershed.com/quote/): send a drawing or a list, NDA on request
 
+## Buying guides and spares
+- [Industrial fasteners](https://www.ordershed.com/catalogue/industrial-fasteners/): bolt grades (8.8, 10.9, 12.9, A2-70, A4-80), ISO/DIN/IS standards, BIS quality control orders for fasteners in India
+- [Harmonic reducers](https://www.ordershed.com/catalogue/harmonic-reducers/): how strain wave gears work, sizes and ratios, harmonic vs cycloidal vs planetary for robot joints
+- [Excavator undercarriage parts](https://www.ordershed.com/catalogue/excavator-undercarriage-parts/): track chains, shoes, rollers, idlers, sprockets, and how to measure undercarriage wear
+- [Spares for imported packaging machines](https://www.ordershed.com/industries/packaging-machinery-spares/): sealing jaws, knives, PTFE belts, change parts made to drawing in India
+- [Spares for imported food processing machines](https://www.ordershed.com/industries/food-processing-machinery-spares/): food-grade seals, belts, blades, screens; FDA, EU 1935/2004 and H1 basics
+
 ## Company
 - [Our story and roadmap](https://www.ordershed.com/about/)
 - [For machine shops](https://www.ordershed.com/for-manufacturers/): partner shops can apply to make parts
