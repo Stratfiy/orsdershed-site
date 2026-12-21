@@ -49,7 +49,12 @@
     },
     {
       "source": "/buying-models/",
-      "destination": "/factories-as-a-service/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/factories-as-a-service/",
+      "destination": "/",
       "permanent": false
     },
     {
