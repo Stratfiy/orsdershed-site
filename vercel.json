@@ -61,6 +61,11 @@
       "source": "/responsible-sourcing/",
       "destination": "/for-manufacturers/",
       "permanent": false
+    },
+    {
+      "source": "/floor/",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [
