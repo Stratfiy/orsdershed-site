@@ -244,7 +244,7 @@
 (function(){
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!document.querySelector('.sv-hero')) {
-    [].slice.call(document.querySelectorAll('main section:not(.phead) > .wrap > *, main .rows > .row, main .seq > li, main .x-faq > details')).forEach(function(el){ el.classList.add('rv'); });
+    [].slice.call(document.querySelectorAll('main section:not(.phead) > .wrap > *, main .rows > .row, main .seq > li, main .x-faq > details, main .ct, main .gd, main .in')).forEach(function(el){ if (!/^(cts|ins|gds)\b/.test(el.className)) el.classList.add('rv'); });
   }
   var items = [].slice.call(document.querySelectorAll('.rv'));
   if (items.length && 'IntersectionObserver' in window && !calm) {
@@ -305,4 +305,16 @@
       el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
     });
   }
+})();
+
+// Catalogue: tapping a category starts the request with its name, without replacing anything typed.
+(function(){
+  var box = document.querySelector('#requirement textarea[name=details]'), put = '';
+  if (!box) return;
+  [].forEach.call(document.querySelectorAll('[data-want]'), function(a){
+    a.addEventListener('click', function(){
+      if (box.value && box.value !== put) return;
+      box.value = put = a.getAttribute('data-want') + ': ';
+    });
+  });
 })();

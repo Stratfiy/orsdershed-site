@@ -117,10 +117,13 @@ const ldSite = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebS
 
 const photoFor = {
   '/capabilities/': 'shop-floor.jpg', '/catalogue/': 'sourced.jpg', '/how-it-works/': 'made.jpg', '/quality-compliance/': 'made.jpg',
-  '/import-export/': 'port.jpg', '/industries/': 'shop-floor.jpg', '/materials/': 'sheet-metal.jpg', '/for-manufacturers/': 'shop-floor.jpg',
+  '/import-export/': 'port.jpg', '/industries/': 'ind-machine-builders.jpg', '/materials/': 'sheet-metal.jpg', '/for-manufacturers/': 'shop-floor.jpg',
   '/floor/': 'shop-floor.jpg', '/about/': 'cta.jpg', '/documents/': 'delivered.jpg',
   '/supply-chain/': 'warehouse.jpg', '/supply-chain/procurement/': 'delivered.jpg', '/supply-chain/quality-traceability/': 'made.jpg',
   '/supply-chain/stock-and-kits/': 'warehouse.jpg', '/shop-network/': 'shop-floor.jpg', '/capabilities/injection-moulding/': 'moulding.jpg',
+  '/catalogue/industrial-fasteners/': 'cat-fasteners.jpg', '/catalogue/harmonic-reducers/': 'ind-automation.jpg',
+  '/catalogue/excavator-undercarriage-parts/': 'ind-excavator.jpg', '/industries/packaging-machinery-spares/': 'ind-packaging.jpg',
+  '/industries/food-processing-machinery-spares/': 'ind-food.jpg',
   '/capabilities/3d-printing/': 'printing.jpg', '/ai-quoting/': 'made.jpg', '/upload/': 'made.jpg', '/quote/': 'cta.jpg',
 };
 const withPhoto = (m, body) => body.replace('<section class="phead', `<section style="--ph:url(/media/${m.photo || photoFor[m.path] || 'cta.jpg'})" class="phead`);
