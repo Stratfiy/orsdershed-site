@@ -110,7 +110,7 @@
         f.classList.toggle('bad', !ok);
         if (!ok && !bad) bad = f;
       });
-      if (bad){ msg.textContent = 'Please fill in the highlighted fields.'; bad.focus(); return; }
+      if (bad){ if (window.osTrack) window.osTrack('form_blocked', { form: form.getAttribute('data-floor'), field: bad.name }); msg.textContent = 'Please fill in the highlighted fields.'; bad.focus(); return; }
       if (form.getAttribute('data-floor') === 'book' && !form.elements.start.value){ msg.textContent = 'Please choose a day and a time.'; return; }
       var file = form.querySelector('input[type="file"]');
       if (file && file.files[0] && file.files[0].size > MAX){ msg.textContent = 'That file is larger than 4 MB. Please send a smaller one.'; return; }
@@ -140,7 +140,7 @@
               done.firstChild.textContent = 'Your call is booked';
               done.lastChild.textContent = (res.when ? res.when + '. ' : '') + 'A confirmation is on its way to your email.';
               form.replaceWith(done); done.focus();
-              if (window.va) window.va('event', { name: 'form_sent', data: { form: 'booking' } });
+              if (window.va) window.va('event', { name: 'form_sent', data: { form: 'booking' } }); if (window.osTrack) window.osTrack('form_sent', { form: form.getAttribute('data-floor'), kind: (form.querySelector('[name="kind"]') || {}).value });
               return;
             }
             if (form.getAttribute('data-floor') === 'seller'){
@@ -148,7 +148,7 @@
               done.firstChild.textContent = res.already ? 'We already have your details' : 'You are signed up';
               done.lastChild.textContent = 'We will check your company and write to you at the email you gave. Enquiries in your categories come to the same address.';
               form.replaceWith(done); done.focus();
-              if (window.va) window.va('event', { name: 'form_sent', data: { form: 'seller' } });
+              if (window.va) window.va('event', { name: 'form_sent', data: { form: 'seller' } }); if (window.osTrack) window.osTrack('form_sent', { form: form.getAttribute('data-floor'), kind: (form.querySelector('[name="kind"]') || {}).value });
               return;
             }
             done.innerHTML = '<h3></h3><p></p>';
@@ -156,13 +156,14 @@
             done.lastChild.textContent = isJob ? 'Someone from the team will read it and write to you if there is a fit.'
               : (portal ? 'We will write to you about your login.' : form.querySelector('[name="kind"]').value === 'floor' ? 'We will call you to arrange a visit.' : 'Someone from our team will write to you soon.');
             form.replaceWith(done); done.focus();
-            if (window.va) window.va('event', { name: 'form_sent', data: { form: isJob ? 'job' : form.querySelector('[name="kind"]').value } });
+            if (window.va) window.va('event', { name: 'form_sent', data: { form: isJob ? 'job' : form.querySelector('[name="kind"]').value } }); if (window.osTrack) window.osTrack('form_sent', { form: form.getAttribute('data-floor'), kind: (form.querySelector('[name="kind"]') || {}).value });
             return;
           }
           throw new Error(res && res.error ? res.error : '');
         })
         .catch(function(err){
           btn.disabled = false; btn.textContent = label;
+          if (window.osTrack) window.osTrack('form_failed', { form: form.getAttribute('data-floor') });
           msg.textContent = (err && err.message) || 'That did not go through. Please try again, or email office@nautomationlabs.com.';
         });
     });

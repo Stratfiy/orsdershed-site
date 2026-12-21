@@ -106,7 +106,7 @@
         $('#ref').textContent = 'Reference ' + j.id + ' · ' + j.lines + ' lines' +
           (j.cart ? ' · also in your cart, marked "Price coming"' : '');
         window.scrollTo(0, $('#up').offsetTop - 80);
-        if (window.va) window.va('event', { name: 'bom_sent' });
+        if (window.va) window.va('event', { name: 'bom_sent' }); if (window.osTrack) window.osTrack('bom_sent', {});
       }).catch(function(err){ msg2.textContent = err.message; }).then(function(){ f.classList.remove('busy'); });
   });
 })();

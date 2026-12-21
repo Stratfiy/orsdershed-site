@@ -39,6 +39,19 @@ const T = {
   PHONE_HREF: '+917075701878',
 };
 
+// ---- PostHog (visits and form drop-off) ---------------------------------------------------
+// Paste the project key here, or set POSTHOG_KEY in Vercel. It is the public "phc_" project key,
+// never a personal "phx_" key. Without a key nothing is loaded and the privacy page does not mention PostHog.
+const PH_KEY = (process.env.POSTHOG_KEY || '').trim();
+const PH_HOST = (process.env.POSTHOG_HOST || 'https://eu.i.posthog.com').trim().replace(/\/$/, '');
+if (PH_KEY && !/^phc_[A-Za-z0-9_-]+$/.test(PH_KEY)) throw new Error('POSTHOG_KEY must be the public project key that starts with phc_');
+if (!/^https:\/\/(eu|us)\.i\.posthog\.com$/.test(PH_HOST)) throw new Error('POSTHOG_HOST must be https://eu.i.posthog.com or https://us.i.posthog.com');
+T.ANALYTICS_NOTE = PH_KEY
+  ? `We use Vercel Web Analytics and PostHog (data held in the ${PH_HOST.includes('//eu.') ? 'EU' : 'US'}) to count page visits and clicks and to see where people stop filling in a form. They do not use cookies here, we do not record your screen, and what you type in a form is not sent to them.`
+  : 'We use Vercel Web Analytics to count page visits. It does not use cookies or build a profile of you.';
+const posthog = PH_KEY ? `
+<script src="/analytics.js" data-key="${PH_KEY}" data-host="${PH_HOST}" defer></script>` : '';
+
 const nav = [['/capabilities/', 'What we make', 'capabilities'], ['/catalogue/', 'Catalogue', 'catalogue'], ['/supply-chain/', 'Supply chain', 'supply'], ['/how-it-works/', 'How it works', 'how'], ['/quality-compliance/', 'Quality', 'quality'], ['/for-manufacturers/', 'For suppliers', 'shops']];
 const menu = [...nav, ['/shop-network/', 'Our shop network', 'network'], ['/import-export/', 'Import and export', 'trade'], ['/about/', 'About', 'about'], ['/contact/', 'Contact', 'contact']];
 const links = (list, cur) => list.map(([h, t, k]) => `<a href="${h}"${k && k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
@@ -158,7 +171,7 @@ ${close[m.close ?? 'buyer']}
 </div>
 <div class="base"><span>© ${new Date().getFullYear()} OrderShed, a product of NAutomation Labs Private Limited. Sourced locally from India.</span><span><a href="mailto:${T.EMAIL}">${T.EMAIL}</a> · <a href="tel:${T.PHONE_HREF}">${T.PHONE}</a></span></div>
 </div></footer>
-<script src="/site.js" defer></script>
+${posthog ? posthog.trim() + "\n" : ""}<script src="/site.js" defer></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
@@ -188,7 +201,7 @@ for (const { m, body } of seoPages()) {
   W(join(dir, 'index.html'), fill(page(m, body)));
   made.push(m.path);
 }
-for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js']) C(join(here, f), join(out, f));
+for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js', 'analytics.js']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {
   const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg|pdf|vcf)$/i.test(f));
   if (files.length) { M(join(out, 'media'), { recursive: true }); for (const f of files) C(join(here, 'media', f), join(out, 'media', f)); }
