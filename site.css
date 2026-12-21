@@ -877,6 +877,6 @@ main .phead,.phead{position:relative;background:#0B2A5B!important}
 @keyframes ph-in{from{transform:scale(1.14)}to{transform:none}}
 @keyframes ph-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .phead .btn:not(.alt){background:#fff;color:var(--deep);border-color:#fff}.phead .btn:not(.alt):hover{background:#DCE6F5;border-color:#DCE6F5}
-.phead .ctas{margin-top:28px}
+.phead .ctas{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
 .ct::after{background:linear-gradient(rgba(7,29,64,.05) 25%,rgba(7,29,64,.78) 68%,rgba(7,29,64,.95))}
 @media (max-width:760px){#requirement .seq li{padding:14px 18px;min-height:0}#requirement .seq li::before{display:none}}
