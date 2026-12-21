@@ -203,53 +203,41 @@
       roles.innerHTML = '<p class="note">The list of roles did not load. Please refresh, or write to us at office@nautomationlabs.com.</p>';
     });
   }
-  // ---- booking: free slots come live from the Floor calendar -----------------------------
-  var bookDays = document.getElementById('bookDays');
-  if (bookDays){
-    var bform = bookDays.closest('form'), bookTimes = document.getElementById('bookTimes');
-    if (/[?&]for=demo\b/.test(location.search)){
-      bform.elements.kind.value = 'demo';
-      Array.prototype.forEach.call(document.querySelectorAll('[data-demo]'), function(el){ el.textContent = el.getAttribute('data-demo'); });
-      document.title = 'Book a Floor demo | OrderShed';
-    }
-    var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    document.getElementById('bookZone').textContent = zone ? 'shown in your time, ' + zone.replace(/_/g, ' ') : '';
-    var chip = function(label, small, on){
-      var c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.setAttribute('role', 'radio'); c.setAttribute('aria-checked', 'false');
-      if (small){ var sm = document.createElement('small'); sm.textContent = small; c.appendChild(sm); }
-      c.appendChild(document.createTextNode(label));
-      c.addEventListener('click', function(){
-        Array.prototype.forEach.call(c.parentNode.children, function(x){ x.setAttribute('aria-checked', String(x === c)); });
-        on();
-      });
-      return c;
-    };
-    var showTimes = function(list){
-      bookTimes.textContent = ''; bform.elements.start.value = '';
-      list.forEach(function(iso){
-        var d = new Date(iso);
-        bookTimes.appendChild(chip(d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), '', function(){ bform.elements.start.value = iso; }));
-      });
-    };
-    fetch(API + 'slots/').then(function(r){ return r.json(); }).then(function(res){
-      if (!res.ok || !res.slots.length) throw new Error();
-      var byDay = {}, order = [];
-      res.slots.forEach(function(iso){
-        var d = new Date(iso), k = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
-        if (!byDay[k]){ byDay[k] = []; order.push(k); }
-        byDay[k].push(iso);
-      });
-      bookDays.textContent = '';
-      order.forEach(function(k, i){
-        var d = new Date(byDay[k][0]);
-        var c = chip(d.toLocaleDateString([], { day: 'numeric', month: 'short' }), d.toLocaleDateString([], { weekday: 'short' }), function(){ showTimes(byDay[k]); });
-        bookDays.appendChild(c);
-        if (i === 0) c.click();
-      });
-    }).catch(function(){
-      bookDays.innerHTML = '<p class="note">Free times did not load. Please refresh, or email office@nautomationlabs.com to arrange a call.</p>';
+  // ---- call booking: Calendly -------------------------------------------------------------
+  // /book/ shows the calendar on the page. Every other link to /book/ opens it as a popup.
+  // Calendly's files load only when someone goes to book, so no other visit touches Calendly.
+  var CALL = 'https://calendly.com/nautomationlabs/nautomationlabs-discovery-call';
+  var callUrl = CALL + '?utm_source=ordershed.com&utm_content=' + encodeURIComponent(location.pathname), callReady;
+  function loadCalendly(){
+    return callReady = callReady || new Promise(function(ok, no){
+      var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(c);
+      var s = document.createElement('script'); s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true;
+      s.onload = function(){ window.Calendly ? ok() : no(); }; s.onerror = no; document.head.appendChild(s);
+      setTimeout(no, 8000);
     });
   }
+  var callBox = document.getElementById('callBox');
+  if (callBox){
+    loadCalendly().then(function(){
+      callBox.textContent = '';
+      window.Calendly.initInlineWidget({ url: callUrl, parentElement: callBox, resize: true });
+    }).catch(function(){});   // the plain link inside the box stays
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('main a[href^="/book/"], footer a[href^="/book/"]'), function(a){
+    a.addEventListener('click', function(e){
+      if (callBox || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      loadCalendly().then(function(){
+        window.Calendly.initPopupWidget({ url: callUrl });
+        if (window.osTrack) window.osTrack('call_opened', {});
+      }).catch(function(){ location.href = a.href; });
+    });
+  });
+  window.addEventListener('message', function(e){
+    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+    if (window.va) window.va('event', { name: 'form_sent', data: { form: 'booking' } });
+    if (window.osTrack) window.osTrack('call_booked', {});
+  });
 })();
 
 // Home: sections below the fold fade up as they arrive; a small order bar fills as you scroll.

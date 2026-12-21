@@ -33,7 +33,8 @@ when the production branch changes or a preview is promoted.
 | Address | Goes to |
 | --- | --- |
 | `www.ordershed.com` | This site |
-| Quote form, shop application, call booking, careers | The Odoo site (`PORTAL` in `build.mjs`, and the two quote redirects in `vercel.json`). Form links carry `?from=<page>` so the CRM lead notes show which page the visitor came from. |
+| Call booking | Calendly (`CALL` in `site.js`): shown on `/book/`, a popup from every other "Book a call" link. |
+| Quote form, shop application, careers | The Odoo site (`PORTAL` in `build.mjs`, and the two quote redirects in `vercel.json`). Form links carry `?from=<page>` so the CRM lead notes show which page the visitor came from. |
 | Visitor numbers | Vercel Web Analytics (cookieless), loaded by the two script tags at the end of every page |
 | PostHog | `analytics.js`, loaded only when `POSTHOG_KEY` (public `phc_` key) is set in Vercel, and only on ordershed.com. Cookieless; no recordings; form field names are sent, never what people type. |
 | `floor.ordershed.com`, `<shop>.floor.ordershed.com` | The OrderShed Floor servers. Not part of this site. |

@@ -27,7 +27,7 @@ const T = {
   BUYER_JOIN: 'https://nautomationlabs.floor.ordershed.com/buyers/join',
   BUYER_LOGIN: 'https://nautomationlabs.floor.ordershed.com/web/login?redirect=/my/requests',
   CAREERS: '/careers/',
-  // Call booking: free slots come from the Floor calendar; a booking creates the meeting and an enquiry.
+  // Call booking: Calendly, set up in site.js.
   CAL: '/book/',
   DEMO: '/book/?for=demo',
   FLOOR: 'OrderShed Floor',
