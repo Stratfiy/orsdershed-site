@@ -81,6 +81,22 @@
     {
       "source": "/api/floor/:name",
       "destination": "https://nautomationlabs.floor.ordershed.com/site/v1/:name"
+    },
+    {
+      "source": "/blog/preview/",
+      "destination": "/api/blog?preview=1"
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/api/blog?slug=:slug"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/api/blog"
+    },
+    {
+      "source": "/blog-sitemap.xml",
+      "destination": "/api/blog?sitemap=1"
     }
   ],
   "functions": {
@@ -89,6 +105,10 @@
     },
     "api/submit.js": {
       "maxDuration": 30
+    },
+    "api/blog.js": {
+      "maxDuration": 20,
+      "includeFiles": "{lib/blog-shell.html,posts/*.html}"
     }
   }
 }

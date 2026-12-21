@@ -168,7 +168,7 @@ ${close[m.close ?? 'buyer']}
 </main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a><p class="about">One place for every part your product needs: custom parts made to drawing in qualified factories across India, catalogue parts from authorised sellers, delivered to your dock.</p></div>
-<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/supply-chain/">Supply chain</a></li><li><a href="/shop-network/">Our shop network</a></li><li><a href="/capabilities/injection-moulding/">Injection moulding</a></li><li><a href="/capabilities/3d-printing/">3D printing</a></li><li><a href="/ai-quoting/">AI-read quotes</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/industries/">Industries</a></li><li><a href="/resources/">Resources</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
+<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/supply-chain/">Supply chain</a></li><li><a href="/shop-network/">Our shop network</a></li><li><a href="/capabilities/injection-moulding/">Injection moulding</a></li><li><a href="/capabilities/3d-printing/">3D printing</a></li><li><a href="/ai-quoting/">AI-read quotes</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/industries/">Industries</a></li><li><a href="/resources/">Resources</a></li><li><a href="/blog/">Blog</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
 <div><h4>Suppliers</h4><ul><li><a href="/for-manufacturers/">Sell on OrderShed</a></li><li><a href="${T.SUPPLIER_JOIN}">Sign up</a></li><li><a href="${T.CAL}">Book a call</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about/">Our story and roadmap</a></li><li><a href="/contact/">Contact</a></li><li><a href="${T.CAREERS}">Careers</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
 </div>
@@ -204,6 +204,9 @@ for (const { m, body } of seoPages()) {
   W(join(dir, 'index.html'), fill(page(m, body)));
   made.push(m.path);
 }
+// The blog is drawn on request from Floor (lib/blog.js); this is the page around each post.
+const shellHtml = fill(page({ path: '/%%PATH%%/', nav: '', close: 'buyer', title: '%%TITLE%%', description: '%%DESC%%' }, '%%BODY%%'));
+W(join(here, 'lib', 'blog-shell.html'), shellHtml);
 for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js', 'analytics.js']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {
   const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg|pdf|vcf)$/i.test(f));
@@ -212,7 +215,7 @@ if (E(join(here, 'media'))) {
 made.sort((a, b) => a.length - b.length || a.localeCompare(b));
 W(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${made.map(p => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 const aiBots = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
-W(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\n# Search and AI answer engines are welcome to read and cite this site.\n${aiBots.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nSitemap: ${SITE}/sitemap.xml\n`);
+W(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\n# Search and AI answer engines are welcome to read and cite this site.\n${aiBots.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/blog-sitemap.xml\n`);
 // IndexNow: lets Bing and other engines pick up new pages as soon as they are published (tools/indexnow.mjs).
 W(join(out, INDEXNOW_KEY + '.txt'), INDEXNOW_KEY);
 console.log(`Built ${made.length} pages + 404 into dist/`);
