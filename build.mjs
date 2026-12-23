@@ -53,7 +53,7 @@ const posthog = PH_KEY ? `
 <script src="/analytics.js" data-key="${PH_KEY}" data-host="${PH_HOST}" defer></script>` : '';
 
 const nav = [['/capabilities/', 'What we make', 'capabilities'], ['/catalogue/', 'Catalogue', 'catalogue'], ['/supply-chain/', 'Supply chain', 'supply'], ['/how-it-works/', 'How it works', 'how'], ['/quality-compliance/', 'Quality', 'quality'], ['/for-manufacturers/', 'For suppliers', 'shops']];
-const menu = [...nav, ['/shop-network/', 'Our shop network', 'network'], ['/import-export/', 'Import and export', 'trade'], ['/about/', 'About', 'about'], ['/contact/', 'Contact', 'contact']];
+const menu = [...nav, ['/industries/', 'Industries', 'industries'], ['/shop-network/', 'Our shop network', 'network'], ['/import-export/', 'Import and export', 'trade'], ['/about/', 'About', 'about'], ['/contact/', 'Contact', 'contact']];
 const links = (list, cur) => list.map(([h, t, k]) => `<a href="${h}"${k && k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
 // ---- footage slots -----------------------------------------------------------------------
@@ -107,7 +107,7 @@ const ld = JSON.stringify({
   alternateName: ['Order Shed', 'Ordershed'], logo: SITE + '/logo.svg', slogan: 'Procurement simplified.',
   description: 'One supplier for every part on your BOM: custom parts made to drawing in qualified factories across India, and standard parts from authorised sellers, delivered with one invoice in India, the UK, Europe and the US.',
   areaServed: ['IN', 'GB', 'EU', 'US'],
-  knowsAbout: ['CNC machining', 'Sheet metal fabrication', 'Castings and forgings', 'Bearings', 'Fasteners', 'Linear motion components', 'Industrial procurement', 'Export from India'],
+  knowsAbout: ['CNC machining', 'Sheet metal fabrication', 'Castings and forgings', 'Bearings', 'Fasteners', 'Linear motion components', 'Electronic components', 'Connectors', 'Procurement for hardware startups', 'Industrial procurement', 'Export from India'],
   address: { '@type': 'PostalAddress', addressLocality: 'Hosur', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
   sameAs: ['https://www.linkedin.com/showcase/ordershed/'],
   parentOrganization: { '@type': 'Organization', name: 'NAutomation Labs Private Limited', url: 'https://nautomationlabs.com/', sameAs: ['https://www.linkedin.com/company/nautomationlabs/'] },
@@ -168,7 +168,7 @@ ${close[m.close ?? 'buyer']}
 </main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a><p class="about">One place for every part your product needs: custom parts made to drawing in qualified factories across India, catalogue parts from authorised sellers, delivered to your dock.</p></div>
-<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/supply-chain/">Supply chain</a></li><li><a href="/shop-network/">Our shop network</a></li><li><a href="/capabilities/injection-moulding/">Injection moulding</a></li><li><a href="/capabilities/3d-printing/">3D printing</a></li><li><a href="/ai-quoting/">AI-read quotes</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/industries/">Industries</a></li><li><a href="/resources/">Resources</a></li><li><a href="/blog/">Blog</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
+<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/supply-chain/">Supply chain</a></li><li><a href="/shop-network/">Our shop network</a></li><li><a href="/capabilities/injection-moulding/">Injection moulding</a></li><li><a href="/capabilities/3d-printing/">3D printing</a></li><li><a href="/ai-quoting/">AI-read quotes</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/industries/">Industries</a></li><li><a href="/industries/deep-tech/">Deep tech and startups</a></li><li><a href="/catalogue/electronic-components/">Electronic components</a></li><li><a href="/resources/">Resources</a></li><li><a href="/blog/">Blog</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
 <div><h4>Suppliers</h4><ul><li><a href="/for-manufacturers/">Sell on OrderShed</a></li><li><a href="${T.SUPPLIER_JOIN}">Sign up</a></li><li><a href="${T.CAL}">Book a call</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about/">Our story and roadmap</a></li><li><a href="/contact/">Contact</a></li><li><a href="${T.CAREERS}">Careers</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
 </div>
@@ -209,7 +209,7 @@ const shellHtml = fill(page({ path: '/%%PATH%%/', nav: '', close: 'buyer', title
 W(join(here, 'lib', 'blog-shell.html'), shellHtml);
 for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js', 'analytics.js']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {
-  const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg|pdf|vcf)$/i.test(f));
+  const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg|pdf|vcf|csv)$/i.test(f));
   if (files.length) { M(join(out, 'media'), { recursive: true }); for (const f of files) C(join(here, 'media', f), join(out, 'media', f)); }
 }
 made.sort((a, b) => a.length - b.length || a.localeCompare(b));

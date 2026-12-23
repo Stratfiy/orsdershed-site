@@ -909,3 +909,6 @@ main .phead,.phead{position:relative;background:#0B2A5B!important}
 .bprev{margin:0;background:#FFE9A8;color:#3B2D00;text-align:center;font-weight:800;padding:12px}
 @media (max-width:600px){.bpost{padding-top:44px}.bcover img{aspect-ratio:4/3;border-radius:22px}.btext{margin-top:32px;font-size:17.5px}.btext th,.btext td{padding:11px 12px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.bp-ph img{transition:none;transform:none!important}}
+.dt-gds .gd{border:1px solid #E3E8EF}
+@media (min-width:1001px){.gds.dt-four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#deep-tech .sv-c .btn{margin:6px}

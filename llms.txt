@@ -15,6 +15,16 @@
 - [FAQ](https://www.ordershed.com/faq/): minimums, quotes, inspection, NDA, payment, defects, exports, duty
 - [Get a quote](https://www.ordershed.com/quote/): send a drawing or a list, NDA on request
 
+## Deep tech and hardware startups
+- [Procurement for deep tech and hardware startups](https://www.ordershed.com/industries/deep-tech/): one parts list, one price, one contact
+- [Drone parts](https://www.ordershed.com/industries/drones/)
+- [Robotics parts](https://www.ordershed.com/industries/robotics/)
+- [Space and aerospace parts](https://www.ordershed.com/industries/space-and-aerospace/)
+- [Wearable and medical device parts](https://www.ordershed.com/industries/wearables-and-medical-devices/)
+- [Electronic components and connectors](https://www.ordershed.com/catalogue/electronic-components/): MOQ, reels, lifecycle and alternatives
+- [DigiKey or a sourcing partner](https://www.ordershed.com/guides/distributor-or-sourcing-partner/)
+- [Parts list template](https://www.ordershed.com/guides/parts-list-template/): free CSV
+
 ## Buying guides and spares
 - [Industrial fasteners](https://www.ordershed.com/catalogue/industrial-fasteners/): bolt grades (8.8, 10.9, 12.9, A2-70, A4-80), ISO/DIN/IS standards, BIS quality control orders for fasteners in India
 - [Harmonic reducers](https://www.ordershed.com/catalogue/harmonic-reducers/): how strain wave gears work, sizes and ratios, harmonic vs cycloidal vs planetary for robot joints

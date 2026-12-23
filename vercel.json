@@ -38,7 +38,7 @@
       "permanent": false
     },
     {
-      "source": "/industries/:path((?!packaging-machinery-spares|food-processing-machinery-spares).+)",
+      "source": "/industries/:path((?!packaging-machinery-spares|food-processing-machinery-spares|deep-tech|drones|robotics|space-and-aerospace|wearables-and-medical-devices).+)",
       "destination": "/industries/",
       "permanent": false
     },
