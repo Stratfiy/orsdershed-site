@@ -43,6 +43,13 @@ when the production branch changes or a preview is promoted.
 
 Publish only what is verified. Sample data on the home page is labelled as sample data.
 
+## AKBAR (the drone chat)
+
+`akbar.js` is the chat on every page. It talks to Floor's add-ons `floor_akbar` and `ordershed_akbar` through `/api/floor/akbar/`
+(the existing rewrite). If Floor has it switched off or cannot be reached, the drone does not appear, so either side can be deployed first.
+The file is an exact copy of `addons/floor_akbar/static/src/akbar.js` in `ordershed-floor`: change it there, then copy it here.
+What it may say about the company is edited in Floor (app "AKBAR", Answers), not in this repo.
+
 ## Blog
 
 Posts are written in Floor (app "Blog", module `floor_blog`). `api/blog.js` + `lib/blog.js` draw `/blog/`, `/blog/<post>/` and `/blog-sitemap.xml` on request, cached for a minute, so publishing needs no deploy. `build.mjs` writes `lib/blog-shell.html`, the page around each post. `posts/*.html` are the starter posts: shown only while Floor has no Blog app or cannot be reached.
