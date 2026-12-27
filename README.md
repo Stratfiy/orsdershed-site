@@ -43,10 +43,10 @@ when the production branch changes or a preview is promoted.
 
 Publish only what is verified. Sample data on the home page is labelled as sample data.
 
-## Osprey (the drone chat)
+## Osprey (the chat assistant)
 
 `akbar.js` is the chat on every page. It talks to Floor's add-ons `floor_akbar` and `ordershed_akbar` through `/api/floor/akbar/`
-(the existing rewrite). If Floor has it switched off or cannot be reached, the drone does not appear, so either side can be deployed first.
+(the existing rewrite). If Floor has it switched off or cannot be reached, the chat button does not appear, so either side can be deployed first.
 The file is an exact copy of `addons/floor_akbar/static/src/akbar.js` in `ordershed-floor`: change it there, then copy it here.
 What it may say about the company is edited in Floor (app "Osprey", Answers), not in this repo.
 
