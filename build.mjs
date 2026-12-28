@@ -146,6 +146,7 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/media/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/fonts/special-gothic-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">${m.path === '/' ? `
 <script type="application/ld+json">${ld}</script>
 <script type="application/ld+json">${ldSite}</script>` : ''}${(m.ld || []).map(o => `

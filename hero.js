@@ -29,7 +29,7 @@
       var k = calm ? 1 : Math.min(1, Math.max(0, (t - t0 - 350) / 2600)), s = scrolled(); mx += (mouse - mx) * .06;
       var idle = k === 1 && !calm && !small ? .035 * (Math.sin((t - t0 - 2950) / 1500 - Math.PI / 2) + 1) + .05 * mx : 0;
       var want = calm ? rest : (rest * k - idle) * (1 - s); now += (want - now) * (k < 1 ? 1 : .22);
-      paint(now); box.classList.toggle('open', now > rest * .84); end.classList.toggle('on', s > .8);
+      paint(now); if (!small) box.style.transform = 'translateX(' + (23 * (1 - Math.min(1, now / rest))).toFixed(2) + '%)'; box.classList.toggle('open', now > rest * .84); end.classList.toggle('on', s > .8);
       if (!calm) requestAnimationFrame(tick);
     };
     var go = function(){ size(); box.classList.add('live'); requestAnimationFrame(tick); };
