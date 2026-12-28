@@ -134,7 +134,7 @@ const page = (m, body) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${m.title}</title>
 <meta name="description" content="${m.description}">
-<meta name="theme-color" content="#0B2A5B">
+<meta name="theme-color" content="#ECEDEF">
 ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${m.path}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OrderShed">
@@ -145,9 +145,7 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
+<link rel="preload" href="/media/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">${m.path === '/' ? `
 <script type="application/ld+json">${ld}</script>
 <script type="application/ld+json">${ldSite}</script>` : ''}${(m.ld || []).map(o => `
@@ -157,7 +155,7 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 ${sprite}
 <div class="util"><div class="wrap"><span class="l">AI-powered procurement for hardware teams</span><a href="/for-manufacturers/">Suppliers: sell on OrderShed</a></div></div>
 <header class="top"><div class="wrap">
-<a class="logo" href="/" aria-label="OrderShed home"><img src="/logo-on-dark.svg" alt="" width="174" height="40"></a>
+<a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a>
 <nav aria-label="Main">${links(nav, m.nav)}</nav>
 <div class="right"><a class="signin" href="${T.BUYER_LOGIN}">Sign in</a><a class="btn sm" href="${T.QUOTE}">Get one price</a></div>
 <details class="menu"><summary>Menu</summary><div>${links(menu, m.nav)}<a href="${T.BUYER_LOGIN}">Sign in</a><a href="${T.QUOTE}">Get one price</a></div></details>
@@ -211,6 +209,7 @@ const shellHtml = fill(page({ path: '/%%PATH%%/', nav: '', close: 'buyer', title
 W(join(here, 'lib', 'blog-shell.html'), shellHtml);
 for (const f of ['site.css', 'site.js', 'akbar.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js', 'analytics.js', 'hero.js']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {
+  if (E(join(here, 'media/fonts'))) { M(join(here, 'dist/media/fonts'), { recursive: true }); for (const f of D(join(here, 'media/fonts'))) C(join(here, 'media/fonts', f), join(here, 'dist/media/fonts', f)); }
   for (const d of ['hero', 'hero/s']) if (E(join(here, 'media', d))) { M(join(here, 'dist/media', d), { recursive: true }); for (const f of D(join(here, 'media', d)).filter(f => f.endsWith('.webp'))) C(join(here, 'media', d, f), join(here, 'dist/media', d, f)); }
   const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg|pdf|vcf|csv)$/i.test(f));
   if (files.length) { M(join(out, 'media'), { recursive: true }); for (const f of files) C(join(here, 'media', f), join(out, 'media', f)); }
