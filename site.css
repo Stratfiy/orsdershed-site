@@ -912,3 +912,60 @@ main .phead,.phead{position:relative;background:#0B2A5B!important}
 .dt-gds .gd{border:1px solid #E3E8EF}
 @media (min-width:1001px){.gds.dt-four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #deep-tech .sv-c .btn{margin:6px}
+
+/* ===== Positioning (28 Dec 2026): split hero with a work log, who does what, price card, product screens ===== */
+.sv-hero.hx{text-align:left;padding:84px 0 92px}
+.hx-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center}
+.hx h1{font-size:clamp(44px,6.1vw,84px)!important;line-height:.94!important;letter-spacing:-.045em}
+.hx .lede{margin:24px 0 0;max-width:31em;font-size:clamp(17px,1.5vw,20px)}
+.hx .ctas{justify-content:flex-start}
+.hx-for{font-weight:700;color:#BFD3F2;margin-bottom:16px}
+.hx-note{margin-top:18px;color:#C9D6EC;font-size:15px}
+.wlog,.pcard,.scr2{background:#fff;color:var(--ink);border-radius:20px;padding:22px 24px}
+.wlog{box-shadow:0 30px 60px -28px rgba(0,8,28,.7)}
+.wlog-hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid #E3E8EF}
+.wlog-hd b{font-weight:800;font-size:18px;color:var(--deep)}.wlog-hd span{font-size:13px;color:var(--muted);white-space:nowrap}
+.wlog ol{list-style:none;margin:0;padding:6px 0}
+.wlog li{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:9px 0;align-items:start;font-size:15px;line-height:1.4}
+.wlog li i{font-style:normal;font-weight:800;font-size:12.5px;border-radius:999px;padding:3px 0;text-align:center}
+.wlog .u i{background:#E3E8EF;color:var(--deep)}.wlog .o i{background:#CFE0F7;color:#0B2A5B}.wlog .t i{background:var(--deep);color:#fff}
+.wlog-ft{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#EEF3FA;border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--deep)}
+.x-compare .them b,.x-compare .us b{margin-bottom:4px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.who>div{border-radius:20px;padding:26px 26px 28px;background:rgba(255,255,255,.08);color:#fff}
+.who>.who-o{background:#fff;color:var(--ink)}
+.who b{font:900 26px/1 var(--display);letter-spacing:-.02em}.who-o b{color:var(--deep)}
+.who ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.who li{padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:16px}.who-o li{border-color:#E3E8EF}
+.sv-more{text-align:center;margin:28px auto 0!important}.sv-more a{font-weight:700;color:var(--deep);text-underline-offset:3px}
+.pcard{border:1px solid #DCE3EC}
+.pc-pick{padding:18px 0 16px;display:grid;gap:4px}
+.pc-pick em{font-style:normal;justify-self:start;background:#CFE0F7;color:#0B2A5B;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px}
+.pc-pick b{font:900 clamp(38px,4.4vw,54px)/1 var(--display);letter-spacing:-.04em;color:var(--deep);margin-top:8px}.pc-pick span{color:var(--muted)}
+.pcard dl{margin:0}.pcard dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #E3E8EF;font-size:15.5px}
+.pcard dt{color:var(--muted)}.pcard dd{margin:0;font-weight:700;text-align:right}
+.pc-ft{display:flex;align-items:center;gap:18px;margin-top:14px;font-weight:700;font-size:15px;color:var(--deep)}
+.pc-btn{background:var(--deep);color:#fff!important;border-radius:999px;padding:9px 20px;font-weight:700;font-size:14.5px}
+.prom2{list-style:none;margin:0;padding:0}.prom2 li{display:grid;gap:3px;padding:18px 0;border-top:1px solid rgba(255,255,255,.22)}.prom2 li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.prom2 b{font-weight:800;font-size:19px}.prom2 span{color:#C9D6EC}
+.sup-strip{padding:26px 0!important;background:#fff!important}.sup-strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.signin{font-weight:700;font-size:15px;text-decoration:none;color:#fff;white-space:nowrap}.signin:hover{text-decoration:underline}
+.top .right{display:flex;align-items:center;gap:18px}
+.scrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;margin-top:36px}
+.scrs h3{margin-top:18px;font-weight:900;font-size:22px}.scrs article>p{color:var(--muted);margin-top:4px}
+.scr2{min-height:212px}.scr2>p{color:var(--muted);font-size:14.5px;margin-top:14px}
+.trk{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.trk li::before{content:"";display:block;height:6px;border-radius:9px;background:#E3E8EF;margin-bottom:8px}.trk .d,.trk .n{color:var(--deep)}.trk .d::before{background:var(--deep)}.trk .n::before{background:#5B8BD0}
+.ofr{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #E3E8EF;font-size:14.5px;color:var(--muted)}
+.ofr span b{display:block;color:var(--ink);font-size:16px}.ofr>b{color:var(--deep);font-size:17px;white-space:nowrap}.ofr>b.pc-btn{font-size:13.5px;padding:7px 15px}
+.ofr.on{background:#EEF3FA;margin:10px -12px 0;padding:13px 12px;border-radius:12px;border:0}.ofr.low>b{color:#B3261E}
+@media (max-width:1080px){.top nav{gap:18px;font-size:14.5px}}
+@media (max-width:900px){.hx-grid{grid-template-columns:1fr;gap:40px}.sv-hero.hx{padding:56px 0 60px}.who,.scrs{grid-template-columns:1fr}}
+@media (max-width:520px){.wlog,.pcard,.scr2{padding:18px}.wlog li{grid-template-columns:78px 1fr;gap:10px;font-size:14.5px}.trk{font-size:11px;gap:4px}}
+footer .cols{grid-template-columns:1.5fr repeat(4,1fr)}
+.sv-3 li{align-content:start}
+.scr2{min-height:252px}
+.scrs article{display:grid;align-content:start}
+@media (max-width:900px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>:first-child{grid-column:1/-1}.scr2{min-height:0}}
+@media (max-width:520px){.top .right{display:none}}
+@media (max-width:640px){.osp thead{display:none}.osp table,.osp tbody,.osp tr,.osp td{display:block;width:100%;min-width:0!important;white-space:normal}.osp tr{padding:12px 0;border-bottom:1px solid #E3E8EF}.osp tr:last-child{border:0}.osp td{border:0!important;padding:3px 16px!important}.osp td[data-l]::before{content:attr(data-l) ": ";font-weight:800;color:var(--deep)}}

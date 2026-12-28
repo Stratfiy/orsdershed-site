@@ -52,8 +52,8 @@ T.ANALYTICS_NOTE = PH_KEY
 const posthog = PH_KEY ? `
 <script src="/analytics.js" data-key="${PH_KEY}" data-host="${PH_HOST}" defer></script>` : '';
 
-const nav = [['/capabilities/', 'What we make', 'capabilities'], ['/catalogue/', 'Catalogue', 'catalogue'], ['/supply-chain/', 'Supply chain', 'supply'], ['/how-it-works/', 'How it works', 'how'], ['/quality-compliance/', 'Quality', 'quality'], ['/for-manufacturers/', 'For suppliers', 'shops']];
-const menu = [...nav, ['/industries/', 'Industries', 'industries'], ['/shop-network/', 'Our shop network', 'network'], ['/import-export/', 'Import and export', 'trade'], ['/about/', 'About', 'about'], ['/contact/', 'Contact', 'contact']];
+const nav = [['/product/', 'Product', 'product'], ['/capabilities/', 'What we make', 'capabilities'], ['/how-it-works/', 'How it works', 'how'], ['/quality-compliance/', 'Quality', 'quality'], ['/industries/', 'Industries', 'industries'], ['/for-manufacturers/', 'For suppliers', 'shops']];
+const menu = [...nav, ['/catalogue/', 'Catalogue', 'catalogue'], ['/supply-chain/', 'Supply chain', 'supply'], ['/shop-network/', 'Our shop network', 'network'], ['/import-export/', 'Import and export', 'trade'], ['/about/', 'About', 'about'], ['/contact/', 'Contact', 'contact']];
 const links = (list, cur) => list.map(([h, t, k]) => `<a href="${h}"${k && k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
 // ---- footage slots -----------------------------------------------------------------------
@@ -95,8 +95,8 @@ const band = (eyebrow, h2, p, buttons) => `<section class="imgband cta">
 </section>`;
 const close = {
   none: '',
-  home: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Tell us what you need.</h2><div class="ctas"><a class="btn" href="{{QUOTE}}">Send a requirement</a></div></div></section>`,
-  buyer: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Tell us what you need.</h2><p class="sv-p">Start with one part. We reply with one price, delivered to your dock.</p><div class="ctas"><a class="btn" href="{{QUOTE}}">Send a requirement</a><a class="btn alt" href="/contact/">Talk to us</a></div></div></section>`,
+  home: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Send us one part.</h2><p class="sv-p">See the price before you decide anything else.</p><div class="ctas"><a class="btn" href="{{QUOTE}}">Get one price</a><a class="btn alt" href="{{CAL}}">Book a call</a></div></div></section>`,
+  buyer: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Send us one part.</h2><p class="sv-p">We reply with one price, delivered to your door.</p><div class="ctas"><a class="btn" href="{{QUOTE}}">Get one price</a><a class="btn alt" href="/contact/">Talk to us</a></div></div></section>`,
   shop: `<section class="sv nv sv-close"><div class="wrap sv-c"><div class="eyebrow">For suppliers</div><h2>Sell on OrderShed.</h2><p class="sv-p">Distributors list their catalogue. Manufacturers quote jobs.</p><div class="ctas"><a class="btn" href="{{SUPPLIER_JOIN}}">Sign up free</a><a class="btn alt" href="{{CAL}}">Book a call</a></div></div></section>`,
   floor: `<section class="sv nv sv-close"><div class="wrap sv-c"><div class="eyebrow">See it running</div><h2>See Floor running a real shop.</h2><div class="ctas"><a class="btn" href="{{DEMO}}">Book a demo</a><a class="btn alt" href="{{FLOOR_DEMO}}">Open the demo login</a></div></div></section>`,
 };
@@ -104,8 +104,8 @@ const close = {
 const ld = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Organization', name: 'OrderShed', url: SITE + '/',
   email: T.EMAIL, telephone: T.PHONE,
-  alternateName: ['Order Shed', 'Ordershed'], logo: SITE + '/logo.svg', slogan: 'Procurement simplified.',
-  description: 'One supplier for every part on your BOM: custom parts made to drawing in qualified factories across India, and standard parts from authorised sellers, delivered with one invoice in India, the UK, Europe and the US.',
+  alternateName: ['Order Shed', 'Ordershed'], logo: SITE + '/logo.svg', slogan: 'You build. We get the parts.',
+  description: 'AI-powered procurement for hardware teams. Send a drawing or a parts list and get one price. OrderShed gets the parts made in checked shops across India, inspects them and delivers them with one invoice.',
   areaServed: ['IN', 'GB', 'EU', 'US'],
   knowsAbout: ['CNC machining', 'Sheet metal fabrication', 'Castings and forgings', 'Bearings', 'Fasteners', 'Linear motion components', 'Electronic components', 'Connectors', 'Procurement for hardware startups', 'Industrial procurement', 'Export from India'],
   address: { '@type': 'PostalAddress', addressLocality: 'Hosur', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
@@ -155,20 +155,21 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 </head>
 <body>
 ${sprite}
-<div class="util"><div class="wrap"><span class="l">Custom parts · Catalogue parts · Import and export</span><a href="/for-manufacturers/">Suppliers: sell on OrderShed</a></div></div>
+<div class="util"><div class="wrap"><span class="l">AI-powered procurement for hardware teams</span><a href="/for-manufacturers/">Suppliers: sell on OrderShed</a></div></div>
 <header class="top"><div class="wrap">
 <a class="logo" href="/" aria-label="OrderShed home"><img src="/logo-on-dark.svg" alt="" width="174" height="40"></a>
 <nav aria-label="Main">${links(nav, m.nav)}</nav>
-<div class="right"><a class="btn sm" href="${T.QUOTE}">Get a quote</a></div>
-<details class="menu"><summary>Menu</summary><div>${links(menu, m.nav)}<a href="${T.QUOTE}">Get a quote</a></div></details>
+<div class="right"><a class="signin" href="${T.BUYER_LOGIN}">Sign in</a><a class="btn sm" href="${T.QUOTE}">Get one price</a></div>
+<details class="menu"><summary>Menu</summary><div>${links(menu, m.nav)}<a href="${T.BUYER_LOGIN}">Sign in</a><a href="${T.QUOTE}">Get one price</a></div></details>
 </div></header>
 <main id="top">
 ${withPhoto(m, body)}
 ${close[m.close ?? 'buyer']}
 </main>
 <footer><div class="wrap"><div class="cols">
-<div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a><p class="about">One place for every part your product needs: custom parts made to drawing in qualified factories across India, catalogue parts from authorised sellers, delivered to your dock.</p></div>
-<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/supply-chain/">Supply chain</a></li><li><a href="/shop-network/">Our shop network</a></li><li><a href="/capabilities/injection-moulding/">Injection moulding</a></li><li><a href="/capabilities/3d-printing/">3D printing</a></li><li><a href="/ai-quoting/">AI-read quotes</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/industries/">Industries</a></li><li><a href="/industries/deep-tech/">Deep tech and startups</a></li><li><a href="/catalogue/electronic-components/">Electronic components</a></li><li><a href="/resources/">Resources</a></li><li><a href="/blog/">Blog</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
+<div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a><p class="about">You build. We get the parts. AI-powered procurement for hardware teams, with checked shops across India behind it.</p></div>
+<div><h4>Buyers</h4><ul><li><a href="/product/">Product</a></li><li><a href="/capabilities/">Custom parts</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/shop-network/">Our shop network</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="${T.QUOTE}">Get one price</a></li><li><a href="${T.BUYER_LOGIN}">Sign in</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/industries/">Industries</a></li><li><a href="/industries/deep-tech/">Hardware startups</a></li><li><a href="/catalogue/electronic-components/">Electronic components</a></li><li><a href="/supply-chain/">Supply chain</a></li><li><a href="/ai-quoting/">AI-read quotes</a></li><li><a href="/resources/">Resources</a></li><li><a href="/blog/">Blog</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
 <div><h4>Suppliers</h4><ul><li><a href="/for-manufacturers/">Sell on OrderShed</a></li><li><a href="${T.SUPPLIER_JOIN}">Sign up</a></li><li><a href="${T.CAL}">Book a call</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about/">Our story and roadmap</a></li><li><a href="/contact/">Contact</a></li><li><a href="${T.CAREERS}">Careers</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
 </div>

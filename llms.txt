@@ -1,8 +1,9 @@
 # OrderShed
 
-> OrderShed is a one-stop procurement service for industrial parts. Buyers send one request (a drawing, part numbers or a bill of materials) and get one delivered price. OrderShed makes custom parts to drawing in qualified partner machine shops across India, sources standard catalogue parts from authorised sellers, inspects every custom order, and delivers everything with one invoice, in India or abroad (UK, Europe, US). OrderShed is a business of NAutomation Labs Private Limited, Tamil Nadu, India.
+> You build. We get the parts. OrderShed is AI-powered procurement for hardware teams in robotics, drones and EV. Buyers send a drawing or a parts list and get one price. OrderShed is the seller: it gets custom machined and sheet metal parts made in partner shops it has checked across India, adds standard parts such as bearings and fasteners, inspects every custom order, and delivers with one invoice, in India or abroad (UK, Europe, US). Osprey, its AI agent, reads files, prepares price requests and follows up with shops; a person approves every message, price and order. OrderShed is a business of NAutomation Labs Private Limited, Tamil Nadu, India.
 
 ## Buyers
+- [Product](https://www.ordershed.com/product/): what the buyer app and the Osprey agent do, and what a person always approves
 - [How it works](https://www.ordershed.com/how-it-works/): the six steps of one order, from request to delivery, and buyer FAQs
 - [Custom parts](https://www.ordershed.com/capabilities/): CNC machining, turning, sheet metal and fabrication
 - [Catalogue and requirements](https://www.ordershed.com/catalogue/): bearings, fasteners, linear motion, power transmission, seals and springs, machine hardware, raw material, electrical, pneumatics, tools; send any requirement
