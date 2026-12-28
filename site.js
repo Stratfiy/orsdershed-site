@@ -317,4 +317,35 @@
       box.value = put = a.getAttribute('data-want') + ': ';
     });
   });
+
+})();
+
+(function(){
+  // ---- home: the ask box fills in the quote form (kept in this tab only, never in the address) ----
+  var ask = document.querySelector('[data-ask]');
+  if (ask) ask.addEventListener('submit', function(e){
+    e.preventDefault();
+    try { sessionStorage.setItem('os-ask', ask.querySelector("textarea").value.trim()); } catch (x) {}
+    location.href = ask.getAttribute('action');
+  });
+  var det = document.querySelector('form[data-floor="lead"] [name="details"]');
+  if (det && !det.value) { try { var said = sessionStorage.getItem('os-ask'); if (said) { det.value = said; sessionStorage.removeItem('os-ask'); } } catch (x) {} }
+  // ---- home: sample app ----
+  var app = document.querySelector('[data-app]');
+  if (app) {
+    var ts = [].slice.call(app.querySelectorAll('[role="tab"]'));
+    var show = function(n, focus){
+      ts.forEach(function(t, k){
+        var on = k === n; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on);
+      });
+      if (focus) ts[n].focus({ preventScroll: true });
+    };
+    ts.forEach(function(t, k){
+      t.addEventListener('click', function(){ show(k); });
+      t.addEventListener('keydown', function(e){ var d = /^Arrow(Down|Right)$/.test(e.key) ? 1 : /^Arrow(Up|Left)$/.test(e.key) ? -1 : 0; if (d) { e.preventDefault(); show((k + d + ts.length) % ts.length, true); } });
+    });
+    [].forEach.call(app.querySelectorAll('[data-go]'), function(b){ b.addEventListener('click', function(){ show(+b.getAttribute('data-go') - 1, true); }); });
+  }
+  [].forEach.call(document.querySelectorAll('[data-yr] button'), function(b){ b.addEventListener('click', function(){ var r = b.parentNode, on = r.classList.toggle('done'); b.textContent = on ? 'Approved' : 'Approve'; b.setAttribute('aria-pressed', String(on)); }); });
 })();

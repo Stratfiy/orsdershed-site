@@ -52,8 +52,8 @@ T.ANALYTICS_NOTE = PH_KEY
 const posthog = PH_KEY ? `
 <script src="/analytics.js" data-key="${PH_KEY}" data-host="${PH_HOST}" defer></script>` : '';
 
-const nav = [['/capabilities/', 'What we make', 'capabilities'], ['/catalogue/', 'Catalogue', 'catalogue'], ['/supply-chain/', 'Supply chain', 'supply'], ['/how-it-works/', 'How it works', 'how'], ['/quality-compliance/', 'Quality', 'quality'], ['/for-manufacturers/', 'For suppliers', 'shops']];
-const menu = [...nav, ['/industries/', 'Industries', 'industries'], ['/shop-network/', 'Our shop network', 'network'], ['/import-export/', 'Import and export', 'trade'], ['/about/', 'About', 'about'], ['/contact/', 'Contact', 'contact']];
+const nav = [['/product/', 'Product', 'product'], ['/capabilities/', 'What we make', 'capabilities'], ['/how-it-works/', 'How it works', 'how'], ['/quality-compliance/', 'Quality', 'quality'], ['/industries/', 'Industries', 'industries'], ['/for-manufacturers/', 'For suppliers', 'shops']];
+const menu = [...nav, ['/catalogue/', 'Catalogue', 'catalogue'], ['/supply-chain/', 'Supply chain', 'supply'], ['/shop-network/', 'Our shop network', 'network'], ['/import-export/', 'Import and export', 'trade'], ['/about/', 'About', 'about'], ['/contact/', 'Contact', 'contact']];
 const links = (list, cur) => list.map(([h, t, k]) => `<a href="${h}"${k && k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
 // ---- footage slots -----------------------------------------------------------------------
@@ -95,8 +95,8 @@ const band = (eyebrow, h2, p, buttons) => `<section class="imgband cta">
 </section>`;
 const close = {
   none: '',
-  home: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Tell us what you need.</h2><div class="ctas"><a class="btn" href="{{QUOTE}}">Send a requirement</a></div></div></section>`,
-  buyer: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Tell us what you need.</h2><p class="sv-p">Start with one part. We reply with one price, delivered to your dock.</p><div class="ctas"><a class="btn" href="{{QUOTE}}">Send a requirement</a><a class="btn alt" href="/contact/">Talk to us</a></div></div></section>`,
+  home: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Send us one part.</h2><p class="sv-p">See the price before you decide anything else.</p><div class="ctas"><a class="btn" href="{{QUOTE}}">Get one price</a><a class="btn alt" href="{{CAL}}">Book a call</a></div></div></section>`,
+  buyer: `<section class="sv wh sv-close"><div class="wrap sv-c"><h2>Send us one part.</h2><p class="sv-p">We reply with one price, delivered to your door.</p><div class="ctas"><a class="btn" href="{{QUOTE}}">Get one price</a><a class="btn alt" href="/contact/">Talk to us</a></div></div></section>`,
   shop: `<section class="sv nv sv-close"><div class="wrap sv-c"><div class="eyebrow">For suppliers</div><h2>Sell on OrderShed.</h2><p class="sv-p">Distributors list their catalogue. Manufacturers quote jobs.</p><div class="ctas"><a class="btn" href="{{SUPPLIER_JOIN}}">Sign up free</a><a class="btn alt" href="{{CAL}}">Book a call</a></div></div></section>`,
   floor: `<section class="sv nv sv-close"><div class="wrap sv-c"><div class="eyebrow">See it running</div><h2>See Floor running a real shop.</h2><div class="ctas"><a class="btn" href="{{DEMO}}">Book a demo</a><a class="btn alt" href="{{FLOOR_DEMO}}">Open the demo login</a></div></div></section>`,
 };
@@ -104,8 +104,8 @@ const close = {
 const ld = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Organization', name: 'OrderShed', url: SITE + '/',
   email: T.EMAIL, telephone: T.PHONE,
-  alternateName: ['Order Shed', 'Ordershed'], logo: SITE + '/logo.svg', slogan: 'Procurement simplified.',
-  description: 'One supplier for every part on your BOM: custom parts made to drawing in qualified factories across India, and standard parts from authorised sellers, delivered with one invoice in India, the UK, Europe and the US.',
+  alternateName: ['Order Shed', 'Ordershed'], logo: SITE + '/logo.svg', slogan: 'You build. We get the parts.',
+  description: 'AI-powered procurement for hardware teams. Send a drawing or a parts list and get one price. OrderShed gets the parts made in checked shops across India, inspects them and delivers them with one invoice.',
   areaServed: ['IN', 'GB', 'EU', 'US'],
   knowsAbout: ['CNC machining', 'Sheet metal fabrication', 'Castings and forgings', 'Bearings', 'Fasteners', 'Linear motion components', 'Electronic components', 'Connectors', 'Procurement for hardware startups', 'Industrial procurement', 'Export from India'],
   address: { '@type': 'PostalAddress', addressLocality: 'Hosur', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
@@ -134,7 +134,7 @@ const page = (m, body) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${m.title}</title>
 <meta name="description" content="${m.description}">
-<meta name="theme-color" content="#0B2A5B">
+<meta name="theme-color" content="#ECEDEF">
 ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${m.path}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OrderShed">
@@ -145,9 +145,8 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
+<link rel="preload" href="/media/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/fonts/special-gothic-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">${m.path === '/' ? `
 <script type="application/ld+json">${ld}</script>
 <script type="application/ld+json">${ldSite}</script>` : ''}${(m.ld || []).map(o => `
@@ -155,26 +154,28 @@ ${m.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 </head>
 <body>
 ${sprite}
-<div class="util"><div class="wrap"><span class="l">Custom parts · Catalogue parts · Import and export</span><a href="/for-manufacturers/">Suppliers: sell on OrderShed</a></div></div>
+<div class="util"><div class="wrap"><span class="l">AI-powered procurement for hardware teams</span><a href="/for-manufacturers/">Suppliers: sell on OrderShed</a></div></div>
 <header class="top"><div class="wrap">
-<a class="logo" href="/" aria-label="OrderShed home"><img src="/logo-on-dark.svg" alt="" width="174" height="40"></a>
+<a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a>
 <nav aria-label="Main">${links(nav, m.nav)}</nav>
-<div class="right"><a class="btn sm" href="${T.QUOTE}">Get a quote</a></div>
-<details class="menu"><summary>Menu</summary><div>${links(menu, m.nav)}<a href="${T.QUOTE}">Get a quote</a></div></details>
+<div class="right"><a class="signin" href="${T.BUYER_LOGIN}">Sign in</a><a class="btn sm" href="${T.QUOTE}">Get one price</a></div>
+<details class="menu"><summary>Menu</summary><div>${links(menu, m.nav)}<a href="${T.BUYER_LOGIN}">Sign in</a><a href="${T.QUOTE}">Get one price</a></div></details>
 </div></header>
 <main id="top">
 ${withPhoto(m, body)}
 ${close[m.close ?? 'buyer']}
 </main>
 <footer><div class="wrap"><div class="cols">
-<div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a><p class="about">One place for every part your product needs: custom parts made to drawing in qualified factories across India, catalogue parts from authorised sellers, delivered to your dock.</p></div>
-<div><h4>Buyers</h4><ul><li><a href="/capabilities/">Custom parts</a></li><li><a href="/supply-chain/">Supply chain</a></li><li><a href="/shop-network/">Our shop network</a></li><li><a href="/capabilities/injection-moulding/">Injection moulding</a></li><li><a href="/capabilities/3d-printing/">3D printing</a></li><li><a href="/ai-quoting/">AI-read quotes</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/industries/">Industries</a></li><li><a href="/industries/deep-tech/">Deep tech and startups</a></li><li><a href="/catalogue/electronic-components/">Electronic components</a></li><li><a href="/resources/">Resources</a></li><li><a href="/blog/">Blog</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li><li><a href="${T.QUOTE}">Get a quote</a></li></ul></div>
+<div><a class="logo" href="/" aria-label="OrderShed home"><img src="/logo.svg" alt="" width="174" height="40"></a><p class="about">You build. We get the parts. AI-powered procurement for hardware teams, with checked shops across India behind it.</p></div>
+<div><h4>Buyers</h4><ul><li><a href="/product/">Product</a></li><li><a href="/capabilities/">Custom parts</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/quality-compliance/">Quality</a></li><li><a href="/shop-network/">Our shop network</a></li><li><a href="/import-export/">Import and export</a></li><li><a href="${T.QUOTE}">Get one price</a></li><li><a href="${T.BUYER_LOGIN}">Sign in</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/industries/">Industries</a></li><li><a href="/industries/deep-tech/">Hardware startups</a></li><li><a href="/catalogue/electronic-components/">Electronic components</a></li><li><a href="/supply-chain/">Supply chain</a></li><li><a href="/ai-quoting/">AI-read quotes</a></li><li><a href="/resources/">Resources</a></li><li><a href="/blog/">Blog</a></li><li><a href="/parts/">Parts by city</a></li><li><a href="/documents/">Sample documents</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
 <div><h4>Suppliers</h4><ul><li><a href="/for-manufacturers/">Sell on OrderShed</a></li><li><a href="${T.SUPPLIER_JOIN}">Sign up</a></li><li><a href="${T.CAL}">Book a call</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about/">Our story and roadmap</a></li><li><a href="/contact/">Contact</a></li><li><a href="${T.CAREERS}">Careers</a></li><li><a href="/legal/">Company information</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/website-terms/">Website terms</a></li></ul></div>
 </div>
 <div class="base"><span>© ${new Date().getFullYear()} OrderShed, a product of NAutomation Labs Private Limited. Sourced locally from India.</span><span><a href="mailto:${T.EMAIL}">${T.EMAIL}</a> · <a href="tel:${T.PHONE_HREF}">${T.PHONE}</a></span></div>
 </div></footer>
 ${posthog ? posthog.trim() + "\n" : ""}<script src="/site.js" defer></script>
+<script src="/akbar.js" data-endpoint="/api/floor/akbar/" defer></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
@@ -207,8 +208,10 @@ for (const { m, body } of seoPages()) {
 // The blog is drawn on request from Floor (lib/blog.js); this is the page around each post.
 const shellHtml = fill(page({ path: '/%%PATH%%/', nav: '', close: 'buyer', title: '%%TITLE%%', description: '%%DESC%%' }, '%%BODY%%'));
 W(join(here, 'lib', 'blog-shell.html'), shellHtml);
-for (const f of ['site.css', 'site.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js', 'analytics.js']) C(join(here, f), join(out, f));
+for (const f of ['site.css', 'site.js', 'akbar.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js', 'analytics.js', 'hero.js']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {
+  if (E(join(here, 'media/fonts'))) { M(join(here, 'dist/media/fonts'), { recursive: true }); for (const f of D(join(here, 'media/fonts'))) C(join(here, 'media/fonts', f), join(here, 'dist/media/fonts', f)); }
+  for (const d of ['hero', 'hero/s']) if (E(join(here, 'media', d))) { M(join(here, 'dist/media', d), { recursive: true }); for (const f of D(join(here, 'media', d)).filter(f => f.endsWith('.webp'))) C(join(here, 'media', d, f), join(here, 'dist/media', d, f)); }
   const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg|pdf|vcf|csv)$/i.test(f));
   if (files.length) { M(join(out, 'media'), { recursive: true }); for (const f of files) C(join(here, 'media', f), join(out, 'media', f)); }
 }
