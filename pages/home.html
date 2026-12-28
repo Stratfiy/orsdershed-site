@@ -1,11 +1,11 @@
-<!--{"path":"/","nav":"","title":"OrderShed | You build. We get the parts.","description":"AI procurement for hardware teams. Send a drawing or a parts list. Osprey gets prices, chases the shops and tracks every part. You approve one price, and OrderShed delivers inspected parts.","close":"home"}-->
+<!--{"path":"/","nav":"","title":"OrderShed | You build. We get the parts.","description":"AI procurement for hardware teams. Send a drawing or a parts list. Axel gets prices, chases the shops and tracks every part. You approve one price, and OrderShed delivers inspected parts.","close":"home"}-->
 <section class="hx" id="hx"><div class="hx-st">
 <div class="wrap hx-top"><h1>You build.<br><span>We get the parts.</span></h1></div>
 <div class="hx-pic" id="hxp"><img src="/media/hero/00.webp" alt="A robot joint in machined aluminium, pulled apart into its housing, motor, gears, bearing, flange and screws" width="1600" height="720" fetchpriority="high"><canvas aria-hidden="true"></canvas>
 <ul class="hx-l" aria-label="Sample order: one robot joint">
 <li><b>Output flange</b><span>Being machined</span></li><li class="dn"><b>Bearing</b><span>In stock</span></li><li class="dn"><b>Gear set</b><span>On the way</span></li><li class="dn"><b>Motor</b><span>Ordered</span></li><li class="dn"><b>Housing</b><span>Being machined</span></li>
 </ul></div>
-<div class="wrap hx-bar"><div class="hx-say"><p>OrderShed is the AI procurement tool for hardware teams. Our agent, Osprey, gets the prices, chases the shops and tracks every part. You approve. <small>Sample order shown.</small></p><p class="hx-end">Every part.<br>One order. One price.</p></div>
+<div class="wrap hx-bar"><div class="hx-say"><p>OrderShed is the AI procurement tool for hardware teams. Our agent, Axel, gets the prices, chases the shops and tracks every part. You approve. <small>Sample order shown.</small></p><p class="hx-end">Every part.<br>One order. One price.</p></div>
 <form class="ask" action="{{QUOTE}}" data-ask>
 <label class="vh" for="askbox">What do you need made or bought?</label>
 <textarea id="askbox" rows="1" maxlength="2000" placeholder="50 motor mounts in AL 6061, by 22 January"></textarea>
@@ -17,11 +17,11 @@
 <section class="ax-app"><div class="wrap">
 <div class="ax-h"><h2>One place for every part you’re waiting on.</h2><p>Click through a sample order.</p></div>
 <div class="app" data-app>
-<div class="app-bar"><img src="/logo.svg" alt="OrderShed" width="126" height="29"><span class="app-q">Search requests and orders</span><span class="app-ask">Ask Osprey</span></div>
+<div class="app-bar"><img src="/logo.svg" alt="OrderShed" width="126" height="29"><span class="app-q">Search requests and orders</span><span class="app-ask"><svg class="ax-m" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#1447D4"/><g class="spin"><circle cx="60" cy="60" r="33" fill="none" stroke="#fff" stroke-width="11" pathLength="100" stroke-dasharray="86 14" transform="rotate(-64.8 60 60)"/><circle cx="60" cy="60" r="12.5" fill="#fff"/></g></svg>Ask Axel</span></div>
 <div class="app-in">
 <div class="app-nav" role="tablist" aria-label="Sample order steps" aria-orientation="vertical">
 <button role="tab" id="at1" aria-controls="ap1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-5l-1.500 3h-3L9 16H4z"/></svg>Request</button>
-<button role="tab" id="at2" aria-controls="ap2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>Osprey’s work</button>
+<button role="tab" id="at2" aria-controls="ap2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>Axel’s work</button>
 <button role="tab" id="at3" aria-controls="ap3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.500" cy="8.500" r="1.200"/></svg>Price</button>
 <button role="tab" id="at4" aria-controls="ap4" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></svg>Tracking</button>
 <button role="tab" id="at5" aria-controls="ap5" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>Stock</button>
@@ -30,9 +30,9 @@
 <div class="ap on" role="tabpanel" id="ap1" aria-labelledby="at1"><div class="ap-hd"><h3>New request</h3><span>3 lines found</span></div>
 <p class="ap-file"><b>joint-j2-bom.xlsx</b> and 2 drawings, sent by email</p>
 <table><thead><tr><th>Line</th><th>Qty</th><th>How we get it</th></tr></thead><tbody><tr><td><b>Housing</b>AL 6061-T6, as machined</td><td>50</td><td>Made to drawing</td></tr><tr><td><b>Output flange</b>AL 7075-T6, blue anodise</td><td>50</td><td>Made to drawing</td></tr><tr><td><b>Bearing 6814</b>70 × 90 × 10 mm</td><td>50</td><td>Bought from a seller</td></tr></tbody></table>
-<div class="ap-ft"><p>Osprey read the files. An engineer checks each line.</p><button class="ap-b" data-go="2">Ask for prices</button></div></div>
-<div class="ap" role="tabpanel" id="ap2" aria-labelledby="at2"><div class="ap-hd"><h3>Osprey’s work</h3><span>Housing, 50 pcs</span></div>
-<ol class="ap-log"><li><b>Matched 3 shops</b><span>5-axis, aluminium, free before 22 January</span></li><li><b>Wrote 3 price requests</b><span>Approved by our engineer, then sent</span></li><li><b>2 prices received</b><span>Both include bead blasting</span></li><li><b>Reminded the third shop</b><span>It replied with a later date</span></li><li class="ask-p"><b>Needs a person</b><span>The M4 thread depth isn’t on the drawing. Osprey asked you.</span></li></ol>
+<div class="ap-ft"><p>Axel read the files. An engineer checks each line.</p><button class="ap-b" data-go="2">Ask for prices</button></div></div>
+<div class="ap" role="tabpanel" id="ap2" aria-labelledby="at2"><div class="ap-hd"><h3>Axel’s work</h3><span>Housing, 50 pcs</span></div>
+<ol class="ap-log"><li><b>Matched 3 shops</b><span>5-axis, aluminium, free before 22 January</span></li><li><b>Wrote 3 price requests</b><span>Approved by our engineer, then sent</span></li><li><b>2 prices received</b><span>Both include bead blasting</span></li><li><b>Reminded the third shop</b><span>It replied with a later date</span></li><li class="ask-p"><b>Needs a person</b><span>The M4 thread depth isn’t on the drawing. Axel asked you.</span></li></ol>
 <div class="ap-ft"><p>Every step is logged, with who approved it.</p><button class="ap-b" data-go="3">See the price</button></div></div>
 <div class="ap" role="tabpanel" id="ap3" aria-labelledby="at3"><div class="ap-hd"><h3>Your price</h3><span>All 3 lines, delivered</span></div>
 <div class="ap-offers"><div class="ofr on"><span><b>Our pick</b>Ready by 15 January. Best delivery record</span><b>₹91,840</b></div><div class="ofr"><span><b>Lowest price</b>Ready by 6 February, after your date</span><b>₹78,400</b></div><div class="ofr"><span><b>Fastest</b>Ready by 11 January</span><b>₹1,04,500</b></div></div>
@@ -43,23 +43,23 @@
 <div class="ap-ft"><p>If a date slips, you hear it from us first.</p><button class="ap-b" data-go="5">After delivery</button></div></div>
 <div class="ap" role="tabpanel" id="ap5" aria-labelledby="at5"><div class="ap-hd"><h3>Stock</h3><span>1 item low</span></div>
 <table><tbody><tr><td><b>Bearing 6814</b>Reorder below 20</td><td class="r">50</td></tr><tr><td><b>Housing J2</b>Reorder below 10</td><td class="r">50</td></tr><tr class="low"><td><b>Screw M4 × 12</b>Reorder below 200</td><td class="r">64 left</td></tr></tbody></table>
-<div class="ap-ft"><p>Osprey prepared a reorder for 500 screws. It waits for your yes.</p><button class="ap-b" data-go="1">Start again</button></div></div>
+<div class="ap-ft"><p>Axel prepared a reorder for 500 screws. It waits for your yes.</p><button class="ap-b" data-go="1">Start again</button></div></div>
 </div></div></div>
 </div></section>
 
 <section class="ax-scan"><div class="wrap ax-two">
 <figure class="scan" id="scan"><div class="sc-st"><img class="sc-d" src="/media/hero/housing-drawing.webp" alt="Line drawing of the joint housing" loading="lazy" width="1100" height="932"><div class="sc-p"><img src="/media/hero/housing-part.webp" alt="The same housing, machined in aluminium" loading="lazy" width="1100" height="932"></div><i class="sc-ln" aria-hidden="true"></i><span class="sc-a">Part</span><span class="sc-b">Drawing</span><input type="range" min="4" max="96" value="62" aria-label="Turn the drawing into the part"></div>
 </figure>
-<div><h2>Osprey reads the drawing before a shop does.</h2><p class="ax-p">Drag the line. Osprey picks out what sets the price, and tells you what’s missing before it causes a delay.</p>
+<div><h2>Axel reads the drawing before a shop does.</h2><p class="ax-p">Drag the line. Axel picks out what sets the price, and tells you what’s missing before it causes a delay.</p>
 <dl class="rd"><div data-at="18"><dt>Material</dt><dd>AL 6061-T6</dd></div><div data-at="30"><dt>Holes</dt><dd>8 on the face, 6 inside, 4 mounting</dd></div><div data-at="42"><dt>Tightest fit</dt><dd>Bearing seat, Ø 90 H7</dd></div><div data-at="50"><dt>Finish</dt><dd>As machined, fins bead blasted</dd></div><div data-at="58" class="q"><dt>Missing</dt><dd>Thread depth on the 8 M4 holes</dd></div></dl></div>
 </div></section>
 
 <section class="ax-yes"><div class="wrap ax-two">
-<div><h2>AI does the chasing. A person says yes.</h2><p class="ax-p">Osprey can’t place an order, change a price or make a payment. Our team approves what goes to shops. You approve what you pay.</p><p class="ax-p"><a href="/product/">See what Osprey can and can’t do</a></p></div>
+<div><h2>AI does the chasing. A person says yes.</h2><p class="ax-p">Axel can’t place an order, change a price or make a payment. Our team approves what goes to shops. You approve what you pay.</p><p class="ax-p"><a href="/product/">See what Axel can and can’t do</a></p></div>
 <div class="yes"><div class="ap-hd"><h3>Waiting for you</h3><span>Sample</span></div>
 <div class="yr" data-yr><span><b>Joint J2, 3 lines</b>₹91,840 before GST, ready by 15 January</span><button class="ap-b">Approve</button></div>
 <div class="yr" data-yr><span><b>Reorder 500 screws, M4 × 12</b>64 left, minimum 200</span><button class="ap-b">Approve</button></div>
-<div class="yr" data-yr><span><b>Thread depth on the housing</b>Osprey suggests 10 mm, from the wall thickness</span><button class="ap-b">Approve</button></div>
+<div class="yr" data-yr><span><b>Thread depth on the housing</b>Axel suggests 10 mm, from the wall thickness</span><button class="ap-b">Approve</button></div>
 <p class="yes-ft">Email works too. Slack, Teams and Google Chat are being added.</p></div>
 </div></section>
 
