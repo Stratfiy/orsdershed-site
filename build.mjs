@@ -209,8 +209,9 @@ for (const { m, body } of seoPages()) {
 // The blog is drawn on request from Floor (lib/blog.js); this is the page around each post.
 const shellHtml = fill(page({ path: '/%%PATH%%/', nav: '', close: 'buyer', title: '%%TITLE%%', description: '%%DESC%%' }, '%%BODY%%'));
 W(join(here, 'lib', 'blog-shell.html'), shellHtml);
-for (const f of ['site.css', 'site.js', 'akbar.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js', 'analytics.js', 'parts3d.js']) C(join(here, f), join(out, f));
+for (const f of ['site.css', 'site.js', 'akbar.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js', 'analytics.js', 'hero.js']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {
+  for (const d of ['hero', 'hero/s']) if (E(join(here, 'media', d))) { M(join(here, 'dist/media', d), { recursive: true }); for (const f of D(join(here, 'media', d)).filter(f => f.endsWith('.webp'))) C(join(here, 'media', d, f), join(here, 'dist/media', d, f)); }
   const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg|pdf|vcf|csv)$/i.test(f));
   if (files.length) { M(join(out, 'media'), { recursive: true }); for (const f of files) C(join(here, 'media', f), join(out, 'media', f)); }
 }

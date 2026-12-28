@@ -82,7 +82,7 @@
   function icon(d) { var s = el("span"); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; return s.firstChild; }
 
   var launch = el("button", "launch"); launch.type = "button"; launch.setAttribute("aria-label", "Ask Osprey, the OrderShed assistant");
-  launch.appendChild(bird()); launch.appendChild(el("span", "pad", "Ask Osprey"));
+  launch.appendChild(el("span", "pad", "Ask Osprey"));
   var panel = el("section", "panel"); panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Osprey assistant");
   var top = el("div", "top"), who = el("div", "who"), again = el("button", null, "New chat"), shut = el("button", null, "Close");
   top.appendChild(bird()); who.appendChild(el("b", null, "Osprey")); who.appendChild(el("small", null, inFloor ? "Your Floor assistant" : "Your order assistant"));
