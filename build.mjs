@@ -209,7 +209,7 @@ for (const { m, body } of seoPages()) {
 // The blog is drawn on request from Floor (lib/blog.js); this is the page around each post.
 const shellHtml = fill(page({ path: '/%%PATH%%/', nav: '', close: 'buyer', title: '%%TITLE%%', description: '%%DESC%%' }, '%%BODY%%'));
 W(join(here, 'lib', 'blog-shell.html'), shellHtml);
-for (const f of ['site.css', 'site.js', 'akbar.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js', 'analytics.js']) C(join(here, f), join(out, f));
+for (const f of ['site.css', 'site.js', 'akbar.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'llms.txt', 'upload.js', 'analytics.js', 'parts3d.js']) C(join(here, f), join(out, f));
 if (E(join(here, 'media'))) {
   const files = D(join(here, 'media')).filter(f => /\.(mp4|jpg|jpeg|png|webp|svg|pdf|vcf|csv)$/i.test(f));
   if (files.length) { M(join(out, 'media'), { recursive: true }); for (const f of files) C(join(here, 'media', f), join(out, 'media', f)); }

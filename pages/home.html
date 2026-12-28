@@ -1,92 +1,82 @@
-<!--{"path":"/","nav":"","title":"OrderShed | You build. We get the parts.","description":"Custom machined and sheet metal parts for robotics, drone and EV teams. Send a drawing, get one price. OrderShed gets the part made, inspects it and delivers it, with one invoice.","close":"home"}-->
-<section class="sv nv sv-hero hx"><div class="wrap hx-grid">
-<div class="hx-copy">
-<p class="hx-for">For robotics, drone and EV teams</p>
+<!--{"path":"/","nav":"","title":"OrderShed | You build. We get the parts.","description":"AI procurement for hardware teams. Send a drawing or a parts list. Osprey gets prices, chases the shops and tracks every part. You approve one price, and OrderShed delivers inspected parts.","close":"home"}-->
+<section class="ax-hero"><div class="wrap ax-top">
+<div class="ax-copy">
 <h1>You build.<br>We get the parts.</h1>
-<p class="lede">Send a drawing or a parts list. You get one price. We get the parts made, inspect them and deliver them, and we answer for them if anything is wrong.</p>
-<div class="ctas"><a class="btn" href="{{QUOTE}}">Get one price</a><a class="btn alt" href="/product/">See how it works</a></div>
-<p class="hx-note">Start with a single part. NDA on request.</p>
+<p class="ax-lede">OrderShed is the AI procurement tool for hardware teams. Send a drawing or a parts list. Osprey, our agent, gets the prices, chases the shops and tracks every part. You approve.</p>
+<form class="ask" action="{{QUOTE}}" data-ask>
+<label class="vh" for="askbox">What do you need made or bought?</label>
+<textarea id="askbox" rows="2" maxlength="2000" placeholder="50 motor mounts in AL 6061, clear anodised, by 22 January"></textarea>
+<div class="ask-ft"><a href="{{QUOTE}}">Attach a drawing or list</a><button class="btn" type="submit">Get one price</button></div>
+</form>
+<p class="ax-note">For robotics, drone and EV teams. Start with a single part.</p>
 </div>
-<div class="wlog" role="img" aria-label="Sample order: you send a drawing, Osprey prepares the price requests, our team approves them, you approve one price">
-<div class="wlog-hd"><b>Motor mount, 50 pcs</b><span>Sample order</span></div>
-<ol>
-<li class="u"><i>You</i><p>Sent <b>motor-mount.step</b>, needed by 22 January</p></li>
-<li class="o"><i>Osprey</i><p>Read the drawing: AL 6061-T6, 4 holes, clear anodise</p></li>
-<li class="o"><i>Osprey</i><p>Prepared price requests for 3 matching shops</p></li>
-<li class="t"><i>Our team</i><p>Checked the drawing and sent the requests</p></li>
-<li class="o"><i>Osprey</i><p>Followed up with the shop that had not replied</p></li>
-<li class="t"><i>Our team</i><p>Picked the shop and set your price</p></li>
-</ol>
-<div class="wlog-ft"><span>One price, delivered</span><b>Waiting for your approval</b></div>
+<figure class="joint" id="joint" aria-label="A robot joint pulled apart into six parts. Two are made to drawing and four are bought in, all on one order.">
+<div class="jt-hd"><b>Robot joint J2</b><span><i class="k-m"></i>Made for you</span><span><i class="k-s"></i>Sourced</span><em><b>6 parts</b>, one order</em></div>
+<div class="jt-st"><img class="jt-poster" src="/media/joint.png" alt="" width="662" height="475"><canvas aria-hidden="true"></canvas><ul class="jt-l">
+<li data-part="housing" class="dn"><b>Housing</b><span>Making</span></li>
+<li data-part="screws" class="up"><b>M4 screws × 6</b><span>In stock</span></li>
+<li data-part="gear" class="up hi"><b>Gear, 34 teeth</b><span>On the way</span></li>
+<li data-part="cover" class="dn"><b>Cover plate</b><span>Inspected</span></li>
+<li data-part="shaft" class="dn"><b>Shaft</b><span>Price ready</span></li>
+<li data-part="bearing" class="up"><b>Bearing</b><span>Ordered</span></li>
+</ul></div>
+<label class="jt-ft"><span>Pull it apart</span><input type="range" min="0" max="100" value="92" aria-label="Pull the joint apart"><span>Sample order</span></label>
+</figure>
+</div></section>
+
+<section class="ax-app"><div class="wrap">
+<div class="ax-h"><h2>One place for every part you’re waiting on.</h2><p>Click through a sample order.</p></div>
+<div class="app" data-app>
+<div class="app-bar"><img src="/logo.svg" alt="OrderShed" width="126" height="29"><span class="app-q">Search requests and orders</span><span class="app-ask"><svg class="osp-i" viewBox="0 0 120 120" aria-hidden="true"><g><path d="M17 118C15 91 31 77 60 77s45 14 43 41z" fill="#2F6BAD" stroke="#fff" stroke-width="2.5"/><path d="M41 118c-3-20 4-34 19-34s22 14 19 34z" fill="#fff"/><path d="M27 118c-1-10 1-18 6-25M93 118c1-10-1-18-6-25" fill="none" stroke="#0B2A5B" stroke-width="3" stroke-linecap="round"/><g><path d="M60 95l9.5 5.5v11L60 117l-9.5-5.5v-11z" fill="#F2B233" stroke="#0B2A5B" stroke-width="2.4" stroke-linejoin="round"/><circle cx="60" cy="106" r="4" fill="#fff" stroke="#0B2A5B" stroke-width="2.4"/></g><g><path d="M27 50c0-22 13-34 33-34s33 12 33 34c0 21-14 33-33 33S27 71 27 50z" fill="#fff" stroke="#8FB2E3" stroke-width="2.2"/><path d="M31 48c8-5 18-4 22 4 2 8-4 15-12 15-3 1-5 3-6 6-4-6-6-16-4-25zM89 48c-8-5-18-4-22 4-2 8 4 15 12 15 3 1 5 3 6 6 4-6 6-16 4-25z" fill="#0B2A5B"/><g><circle cx="43" cy="56" r="8" fill="#F2B233"/><circle cx="77" cy="56" r="8" fill="#F2B233"/><g><circle cx="44" cy="56" r="4.8" fill="#0B2A5B"/><circle cx="76" cy="56" r="4.8" fill="#0B2A5B"/><circle cx="45.6" cy="54.4" r="1.8" fill="#fff"/><circle cx="77.6" cy="54.4" r="1.8" fill="#fff"/></g></g><path d="M52 60c4-4 12-4 16 0 1 8-3 14-8 19-5-5-9-11-8-19z" fill="#33445E"/><path d="M52.4 62c4-3 11-3 15.2 0" fill="none" stroke="#F2B233" stroke-width="3" stroke-linecap="round"/><path d="M29 38C29 17 42 6 60 6s31 11 31 32z" fill="#2F6BAD" stroke="#fff" stroke-width="2.4"/><path d="M53 7c0-3 14-3 14 0v24H53z" fill="#BFD3F2"/><path d="M22 40c0-4 3-6 7-6h62c4 0 7 2 7 6s-3 5-7 5C80 41 40 41 29 45c-4 0-7-1-7-5z" fill="#0B2A5B" stroke="#fff" stroke-width="2.2"/></g></g></svg>Ask Osprey</span></div>
+<div class="app-in">
+<div class="app-nav" role="tablist" aria-label="Sample order steps" aria-orientation="vertical">
+<button role="tab" id="at1" aria-controls="ap1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-5l-1.500 3h-3L9 16H4z"/></svg>Request</button>
+<button role="tab" id="at2" aria-controls="ap2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>Osprey’s work</button>
+<button role="tab" id="at3" aria-controls="ap3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.500" cy="8.500" r="1.200"/></svg>Price</button>
+<button role="tab" id="at4" aria-controls="ap4" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></svg>Tracking</button>
+<button role="tab" id="at5" aria-controls="ap5" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>Stock</button>
 </div>
+<div class="app-main">
+<div class="ap on" role="tabpanel" id="ap1" aria-labelledby="at1"><div class="ap-hd"><h3>New request</h3><span>3 lines found</span></div>
+<p class="ap-file"><b>joint-j2-bom.xlsx</b> and 2 drawings, sent by email</p>
+<table><thead><tr><th>Line</th><th>Qty</th><th>How we get it</th></tr></thead><tbody><tr><td><b>Housing</b>AL 6061-T6, blue anodise</td><td>50</td><td>Made to drawing</td></tr><tr><td><b>Shaft</b>EN24, ground to 17 g6</td><td>50</td><td>Made to drawing</td></tr><tr><td><b>Bearing 6203-2RS</b>Sealed</td><td>100</td><td>Bought from a seller</td></tr></tbody></table>
+<div class="ap-ft"><p>Osprey read the files. An engineer checks each line.</p><button class="ap-b" data-go="2">Ask for prices</button></div></div>
+<div class="ap" role="tabpanel" id="ap2" aria-labelledby="at2"><div class="ap-hd"><h3>Osprey’s work</h3><span>Housing, 50 pcs</span></div>
+<ol class="ap-log"><li><b>Matched 3 shops</b><span>5-axis, aluminium, free before 22 January</span></li><li><b>Wrote 3 price requests</b><span>Approved by our engineer, then sent</span></li><li><b>2 prices received</b><span>Both include anodising</span></li><li><b>Reminded the third shop</b><span>It replied with a later date</span></li><li class="ask-p"><b>Needs a person</b><span>The M4 thread depth isn’t on the drawing. Osprey asked you.</span></li></ol>
+<div class="ap-ft"><p>Every step is logged, with who approved it.</p><button class="ap-b" data-go="3">See the price</button></div></div>
+<div class="ap" role="tabpanel" id="ap3" aria-labelledby="at3"><div class="ap-hd"><h3>Your price</h3><span>All 3 lines, delivered</span></div>
+<div class="ap-offers"><div class="ofr on"><span><b>Our pick</b>Ready by 15 January. Best delivery record</span><b>₹91,840</b></div><div class="ofr"><span><b>Lowest price</b>Ready by 6 February, after your date</span><b>₹78,400</b></div><div class="ofr"><span><b>Fastest</b>Ready by 11 January</span><b>₹1,04,500</b></div></div>
+<div class="ap-ft"><p>Before GST. OrderShed is the seller: one invoice.</p><button class="ap-b" data-go="4" data-yes>Approve our pick</button></div></div>
+<div class="ap" role="tabpanel" id="ap4" aria-labelledby="at4"><div class="ap-hd"><h3>Tracking</h3><span class="ap-ok">On time</span></div>
+<ol class="trk"><li class="d">Approved</li><li class="d">Material in</li><li class="n">Making</li><li>Inspected</li><li>Shipped</li><li>Delivered</li></ol>
+<table><tbody><tr><td><b>Housing</b>Second side being machined</td><td class="r">31 of 50</td></tr><tr><td><b>Shaft</b>Waiting for grinding</td><td class="r">50 of 50 turned</td></tr><tr><td><b>Bearing 6203-2RS</b>At our inspection desk</td><td class="r">100 of 100</td></tr></tbody></table>
+<div class="ap-ft"><p>If a date slips, you hear it from us first.</p><button class="ap-b" data-go="5">After delivery</button></div></div>
+<div class="ap" role="tabpanel" id="ap5" aria-labelledby="at5"><div class="ap-hd"><h3>Stock</h3><span>1 item low</span></div>
+<table><tbody><tr><td><b>Bearing 6203-2RS</b>Reorder below 40</td><td class="r">100</td></tr><tr><td><b>Housing J2</b>Reorder below 10</td><td class="r">50</td></tr><tr class="low"><td><b>Screw M4 × 12</b>Reorder below 200</td><td class="r">64 left</td></tr></tbody></table>
+<div class="ap-ft"><p>Osprey prepared a reorder for 500 screws. It waits for your yes.</p><button class="ap-b" data-go="1">Start again</button></div></div>
+</div></div></div>
 </div></section>
 
-<section class="sv wh"><div class="wrap sv-two">
-<div class="rv"><h2>Your engineers shouldn’t be chasing shops.</h2><p class="sv-p">In a young hardware company, the person who designs the part often buys it too. They find the shop, ask for prices, send reminders and hope the part is right when it arrives. That is time taken from the product.</p></div>
-<div class="x-compare rv">
-<div class="them"><b>Doing it yourself</b><span>Find and check each shop</span><span>Compare quotes that don’t match</span><span>Chase updates every week</span><span>Find out about problems at your desk</span></div>
-<div class="us"><b>With OrderShed</b><span>Send one drawing or list</span><span>Approve one price</span><span>See the status online</span><span>Get inspected parts with a report</span></div>
-</div>
+<section class="ax-scan"><div class="wrap ax-two">
+<figure class="scan" id="scan" aria-label="A drag line that turns a drawing of a housing into the finished part">
+<div class="sc-st"><canvas aria-hidden="true"></canvas><i class="sc-ln" aria-hidden="true"></i><span class="sc-a">Part</span><span class="sc-b">Drawing</span><input type="range" min="4" max="96" value="6" aria-label="Turn the drawing into the part"></div>
+</figure>
+<div><h2>Osprey reads the drawing before a shop does.</h2><p class="ax-p">Drag the line. Osprey picks out what sets the price, and tells you what’s missing before it causes a delay.</p>
+<dl class="rd"><div data-at="18"><dt>Material</dt><dd>AL 6061-T6</dd></div><div data-at="32"><dt>Holes</dt><dd>4 mounting, 6 on the ring</dd></div><div data-at="44"><dt>Tightest fit</dt><dd>Bearing seat, Ø 40 H7</dd></div><div data-at="54"><dt>Finish</dt><dd>Blue anodise</dd></div><div data-at="60" class="q"><dt>Missing</dt><dd>Thread depth on the 6 M4 holes</dd></div></dl></div>
 </div></section>
 
-<section class="sv nv"><div class="wrap">
-<div class="sv-c rv"><h2>Osprey does the chasing. People decide.</h2><p class="sv-p">Osprey is the AI agent that runs the paperwork on your order. Nothing goes to a shop, and no price goes to you, until a person has checked it.</p></div>
-<div class="who">
-<div class="rv"><b>You</b><ul><li>Send the drawing or list</li><li>Approve one price</li><li>Receive the parts</li></ul></div>
-<div class="rv who-o"><b>Osprey</b><ul><li>Reads the files into part lines</li><li>Prepares price requests</li><li>Follows up with shops</li><li>Keeps your order status current</li></ul></div>
-<div class="rv"><b>Our team</b><ul><li>Checks every drawing</li><li>Chooses the shop</li><li>Inspects the parts</li><li>Fixes anything that goes wrong</li></ul></div>
-</div>
-<div class="sv-c rv" style="margin-top:32px"><a class="btn" href="/product/">See the product</a></div>
+<section class="ax-yes"><div class="wrap ax-two">
+<div><h2>AI does the chasing. A person says yes.</h2><p class="ax-p">Osprey can’t place an order, change a price or make a payment. Our team approves what goes to shops. You approve what you pay.</p><p class="ax-p"><a href="/product/">See what Osprey can and can’t do</a></p></div>
+<div class="yes"><div class="ap-hd"><h3>Waiting for you</h3><span>Sample</span></div>
+<div class="yr" data-yr><span><b>Joint J2, 3 lines</b>₹91,840 before GST, ready by 15 January</span><button class="ap-b">Approve</button></div>
+<div class="yr" data-yr><span><b>Reorder 500 screws, M4 × 12</b>64 left, minimum 200</span><button class="ap-b">Approve</button></div>
+<div class="yr" data-yr><span><b>Thread depth on the housing</b>Osprey suggests 10 mm, from the wall thickness</span><button class="ap-b">Approve</button></div>
+<p class="yes-ft">Email works too. Slack, Teams and Google Chat are being added.</p></div>
 </div></section>
 
-<section class="sv wh"><div class="wrap">
-<div class="sv-c rv"><h2>What we make.</h2><p class="sv-p">Parts made to your drawing, from one piece to repeat batches. We add the bearings, fasteners and connectors that go with them.</p></div>
-<div class="gds g3 dt-gds">
-<a class="gd rv" href="/capabilities/"><img src="/media/made.jpg" alt="Machined aluminium parts on a drawing" loading="lazy" width="1200" height="900"><b>CNC machining</b><span>Milling, turning and multi-axis work in aluminium, steel, brass and plastics</span></a>
-<a class="gd rv" href="/capabilities/"><img src="/media/sheet-metal.jpg" alt="A cutting head working through a steel sheet" loading="lazy" width="1200" height="743"><b>Sheet metal</b><span>Laser cutting, bending, welding and finishing</span></a>
-<a class="gd rv" href="/catalogue/"><img src="/media/sourced.jpg" alt="Bearings, bolts and nuts" loading="lazy" width="1200" height="900"><b>Parts that go with them</b><span>Bearings, fasteners, connectors and motion parts, on the same order</span></a>
-</div>
-<p class="sv-p sv-more rv">Need <a href="/capabilities/3d-printing/">3D printing</a> or <a href="/capabilities/injection-moulding/">injection moulding</a>? Send it, and we’ll tell you honestly if we can take it.</p>
+<section class="ax-real"><div class="wrap">
+<div class="ax-h"><h2>Software that ends in a part on your desk.</h2><p>We’re the seller, not a list of shops. We visit a shop before its first order, inspect every custom order, and remake or refund a part if it’s our fault.</p></div>
+<div class="real"><a href="/capabilities/"><img src="/media/made.jpg" alt="Machined aluminium parts on a drawing" loading="lazy" width="1200" height="900"><b>CNC machining</b></a><a href="/capabilities/"><img src="/media/sheet-metal.jpg" alt="A cutting head working through a steel sheet" loading="lazy" width="1200" height="743"><b>Sheet metal</b></a><a href="/catalogue/"><img src="/media/sourced.jpg" alt="Bearings, bolts and nuts" loading="lazy" width="1200" height="900"><b>Bearings, fasteners, connectors</b></a></div>
+<p class="ax-links"><a href="/media/sample-inspection-report.pdf">Sample inspection report</a><a href="/industries/robotics/">Robotics</a><a href="/industries/drones/">Drones</a><a href="/industries/">EV and other industries</a><a href="/for-manufacturers/">Run a machine shop?</a></p>
 </div></section>
-
-<section class="sv wh"><div class="wrap sv-two">
-<div class="pcard rv" role="img" aria-label="Sample price: our pick, 18 days, 1,08,371 rupees including GST">
-<div class="wlog-hd"><b>Your price</b><span>Sample</span></div>
-<div class="pc-pick"><em>Our pick</em><b>₹1,08,371</b><span>including GST and delivery</span></div>
-<dl><div><dt>Part</dt><dd>Motor mount, 200 pcs</dd></div><div><dt>Ready in</dt><dd>18 days</dd></div><div><dt>Shop</dt><dd>5-axis, Tamil Nadu, visited by us</dd></div><div><dt>Inspection</dt><dd>Report with the parts</dd></div></dl>
-<div class="pc-ft"><span class="pc-btn">Approve</span><span>Compare other options</span></div>
-</div>
-<div class="rv"><h2>One price. One company to call.</h2><p class="sv-p">We choose the best shop for your part and show you one price. If you want to see a cheaper or a faster option, you can.</p>
-<ul class="sv-ticks"><li>OrderShed is your seller, so there is one invoice</li><li>We visit a shop before its first order</li><li>You see what the shop can do and where it is</li></ul></div>
-</div></section>
-
-<section class="sv nv"><div class="wrap sv-two">
-<div class="rv"><h2>If a part is wrong, it’s our problem.</h2><p class="sv-p">Every custom order is measured against your drawing before it ships. Parts that fail are remade at our cost.</p><div class="ctas"><a class="btn" href="/media/sample-inspection-report.pdf">See a sample report</a><a class="btn alt" href="/quality-compliance/">How we inspect</a></div></div>
-<ul class="prom2 rv">
-<li><b>Before it ships</b><span>Inspected, with the report in the box</span></li>
-<li><b>After it arrives</b><span>30 days to tell us if something is out of tolerance</span></li>
-<li><b>If it’s our fault</b><span>We remake the part or refund you</span></li>
-<li><b>Your drawings</b><span>Shared only with the shops quoting or making your part. NDA on request</span></li>
-</ul>
-</div></section>
-
-<section class="sv wh" id="who"><div class="wrap">
-<div class="sv-c rv"><h2>Built for teams building machines.</h2></div>
-<div class="gds g3 dt-gds">
-<a class="gd rv" href="/industries/robotics/"><img src="/media/ind-automation.jpg" alt="A robot gripper" loading="lazy" width="1000" height="700"><b>Robotics</b><span>Joint housings, brackets, gripper jaws, frames</span></a>
-<a class="gd rv" href="/industries/drones/"><img src="/media/kit-made.jpg" alt="Machined housings with bored pockets" loading="lazy" width="1200" height="743"><b>Drones</b><span>Motor mounts, arms, plates, enclosures</span></a>
-<a class="gd rv" href="/industries/"><img src="/media/ind-ev-energy.jpg" alt="A wall-mounted EV charger" loading="lazy" width="1000" height="700"><b>EV and energy</b><span>Enclosures, battery trays, brackets, frames</span></a>
-</div>
-<p class="sv-p sv-more rv">We also work with <a href="/industries/space-and-aerospace/">space</a>, <a href="/industries/wearables-and-medical-devices/">medical device</a> and <a href="/industries/">machine-building</a> teams.</p>
-</div></section>
-
-<section class="sv wh" id="how"><div class="wrap">
-<div class="sv-c rv"><h2>Start with one part.</h2><p class="sv-p">Try us on something small. If it works, bring the rest of the list.</p></div>
-<ol class="sv-3">
-<li class="rv"><b>Send one drawing</b><span>STEP, DXF or PDF, with the quantity and the date you need it.</span></li>
-<li class="rv"><b>Approve one price</b><span>Work starts when your payment arrives. The terms are on your quote.</span></li>
-<li class="rv"><b>Reorder the good ones</b><span>We keep the drawing, the price history and the inspection report ready for the next batch.</span></li>
-</ol>
-</div></section>
-
-<section class="sup-strip"><div class="wrap"><p><b>Run a machine shop?</b> Get jobs that match your machines, and quote your own price.</p><a class="btn alt" href="/for-manufacturers/">For suppliers</a></div></section>
+<script src="/parts3d.js" defer></script>
